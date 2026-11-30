@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ConsumoRepositoryTest {
 
     @Test
-    void deveCadastrarConsultarAtualizarEExcluirConsumo()
+    void deveCadastrarConsultarEExcluirConsumoNaoPago()
             throws Exception {
 
         String url = System.getenv("DANTE_TEST_DB_URL");
@@ -105,25 +105,13 @@ public class ConsumoRepositoryTest {
             assertEquals(20.00, encontrado.getValor(), 0.001);
             assertFalse(encontrado.getPago());
 
-            // Atualizar consumo.
+            // Consumos são imutáveis; quitação pertence ao recebimento.
             consumo.setQuantidade(3);
-            consumo.setValor(30.00);
-            consumo.setPago(true);
-
-            service.validar(consumo);
-
-            assertTrue(consumos.atualizar(consumo));
-
-            Consumo atualizado = consumos.buscar(
-                codigoCliente,
-                data,
-                sequencia
-            );
-
-            assertNotNull(atualizado);
-            assertEquals(3, atualizado.getQuantidade());
-            assertEquals(30.00, atualizado.getValor(), 0.001);
-            assertTrue(atualizado.getPago());
+            assertThrows(IllegalStateException.class, () -> consumos.atualizar(consumo));
+            Consumo preservado = consumos.buscar(codigoCliente, data, sequencia);
+            assertEquals(2, preservado.getQuantidade());
+            assertEquals(20.00, preservado.getValor(), 0.001);
+            assertFalse(preservado.getPago());
 
             // Confirmar presença na listagem.
             Integer clienteConsultado = codigoCliente;

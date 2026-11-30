@@ -98,7 +98,7 @@ Funcionalidade: Registrar e preservar consumos
       | sequência negativa        | rejeição de sequência inválida |
       | sequência não numérica    | rejeição de sequência inválida |
 
-  @a_refatorar
+  @automatizado
   Esquema do Cenário: Impedir edição manual de um consumo registrado
     Dado que existe um consumo registrado como "<situação>"
     Quando tento alterar manualmente seu "<dado>"
@@ -117,13 +117,14 @@ Funcionalidade: Registrar e preservar consumos
       | pago     | valor      |
       | pago     | situação   |
 
-  @a_refatorar
+  @automatizado
   Cenário: Impedir exclusão de consumo pago
     Dado que existe um consumo pago
     Quando confirmo a exclusão desse consumo
     Então a exclusão deve ser rejeitada por consumo já pago
     E o consumo deve permanecer registrado como pago
 
+  @automatizado
   Cenário: Excluir consumo não pago sem vínculos de sauna
     Dado que existe um consumo não pago sem vínculos de sauna
     Quando confirmo a exclusão desse consumo

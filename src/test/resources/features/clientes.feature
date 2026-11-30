@@ -8,7 +8,7 @@ Funcionalidade: Manter clientes
   Contexto:
     Dado que o sistema está pronto para manter cadastros
 
-  @RN01
+  @RN01 @automatizado
   Cenário: Cadastrar cliente com os dados obrigatórios
     Dado que informei o nome "Ana Souza" sem informar um código
     Quando solicito o cadastro do cliente
@@ -22,7 +22,7 @@ Funcionalidade: Manter clientes
     Quando solicito o cadastro do cliente
     Então o cliente deve ser cadastrado com o código 120
 
-  @RN01
+  @RN01 @automatizado
   Esquema do Cenário: Validar o preenchimento e o tamanho do nome
     Dado que os demais dados do cliente são válidos
     E que o nome informado corresponde a "<nome>"
@@ -92,7 +92,7 @@ Funcionalidade: Manter clientes
       | código não numérico   | indicação de código inválido   |
       | nenhum código         | a relação de clientes comuns   |
 
-  @RN02
+  @RN02 @automatizado
   Esquema do Cenário: Impedir exclusão de cliente com vínculos
     Dado que existe um cliente com "<vínculo>" associado
     Quando confirmo sua exclusão

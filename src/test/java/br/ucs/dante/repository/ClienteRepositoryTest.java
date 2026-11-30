@@ -30,7 +30,11 @@ public class ClienteRepositoryTest {
             assertNotNull(clientes.buscarPorCodigo(cliente.getCodigo()));
         } finally {
             if (pagamento.getSequencia() != null) {
-                pagamentos.excluir(cliente.getCodigo(), pagamento.getData(), pagamento.getSequencia());
+                // Limpeza da fixture sem efeitos financeiros, não operação do produto.
+                try (var connection = database.conectar();
+                     var ps = connection.prepareStatement("DELETE FROM pagamentos WHERE codigo_cliente = ?")) {
+                    ps.setInt(1, cliente.getCodigo()); ps.executeUpdate();
+                }
             }
             if (cliente.getCodigo() != null) { clientes.excluir(cliente.getCodigo()); }
         }

@@ -8,6 +8,7 @@ Funcionalidade: Manter produtos
   Contexto:
     Dado que o sistema está pronto para manter cadastros
 
+  @automatizado
   Cenário: Cadastrar produto com código automático
     Dado que informei descrição "Água", unidade "UN" e preço de 5,00 reais
     E que não informei um código de produto
@@ -20,12 +21,13 @@ Funcionalidade: Manter produtos
     Quando cadastro o produto "Água" com código 50, unidade "UN" e preço de 5,00 reais
     Então devo poder consultar o produto pelo código 50
 
+  @automatizado
   Esquema do Cenário: Validar campos do produto comum
     Dado que informei um produto com os demais dados válidos
-    E que o campo "<campo>" contém "<valor>"
+    E que o campo do produto "<campo>" contém "<valor>"
     Quando solicito o cadastro do produto
-    Então o cadastro deve ser "<resultado>"
-    E o motivo deve corresponder a "<motivo>"
+    Então o cadastro do produto deve ser "<resultado>"
+    E o motivo do produto deve corresponder a "<motivo>"
 
     Exemplos:
       | campo     | valor                 | resultado | motivo                         |
@@ -48,11 +50,13 @@ Funcionalidade: Manter produtos
       | preço     | -0,01                 | rejeitado | preço não negativo obrigatório |
       | preço     | 0,00                  | aceito    | dados válidos                  |
 
+  @automatizado
   Cenário: Rejeitar solicitação sem dados de produto
     Quando solicito o cadastro sem fornecer dados de produto
-    Então o cadastro deve ser rejeitado por ausência de dados
+    Então o cadastro deve ser rejeitado por ausência de dados de produto
     E nenhum produto deve ser criado
 
+  @automatizado
   Esquema do Cenário: Aceitar os separadores decimais documentados
     Dado que informei um produto válido com preço escrito como "<preço>"
     Quando solicito o cadastro do produto
@@ -92,6 +96,7 @@ Funcionalidade: Manter produtos
       | código inválido    | indicação de código inválido      |
       | nenhum código      | a relação dos produtos cadastrados |
 
+  @automatizado
   Cenário: Impedir exclusão de produto com consumo
     Dado que existe um consumo associado ao produto 50
     Quando confirmo a exclusão do produto 50

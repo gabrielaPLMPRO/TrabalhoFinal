@@ -9,7 +9,7 @@ Funcionalidade: Receber pagamentos e quitar consumos
     Dado que o sistema está pronto para receber pagamentos
     E que existe um cliente comum cadastrado
 
-  @a_refatorar @persistencia
+  @automatizado @persistencia
   Cenário: Quitar integralmente os consumos em aberto
     Dado que o cliente possui consumos em aberto que totalizam 100,00 reais
     E que não há desconto nem novos consumos durante o recebimento
@@ -19,7 +19,7 @@ Funcionalidade: Receber pagamentos e quitar consumos
     E o saldo devido desses consumos deve ser de 0,00 reais
     E os consumos de outros clientes devem permanecer inalterados
 
-  @a_refatorar @persistencia
+  @automatizado @persistencia
   Cenário: Receber pagamento parcial sem desconto
     Dado que o cliente possui consumos em aberto que totalizam 100,00 reais
     E que não há desconto nem novos consumos durante o recebimento
@@ -54,8 +54,8 @@ Funcionalidade: Receber pagamentos e quitar consumos
     Então o registro deve ser rejeitado por ausência de dados
     E nenhum pagamento deve ser criado
 
-  @caracterizacao @pendente_regra
-  Esquema do Cenário: Caracterizar validações do indicador atual
+  @caracterizacao @historico
+  Esquema do Cenário: Caracterizar validações do cadastro anterior
     Dado que informei um pagamento com os demais dados válidos
     E que o campo "<campo>" contém "<valor>"
     Quando submeto os dados à validação atual de pagamentos
@@ -96,10 +96,10 @@ Funcionalidade: Receber pagamentos e quitar consumos
       | sequência não positiva    | rejeição de sequência inválida |
       | sequência não numérica    | rejeição de sequência inválida |
 
-  @caracterizacao @pendente_regra
-  Esquema do Cenário: Caracterizar manutenção atual de pagamentos
+  @caracterizacao @historico @substituido_por_estorno
+  Esquema do Cenário: Caracterizar manutenção anterior de pagamentos
     Dado que existe um pagamento registrado e consultado
-    Quando realizo a operação "<operação>" no cadastro atual
+    Quando realizo a operação "<operação>" no cadastro anterior
     Então devo observar "<resultado>"
 
     Exemplos:
@@ -113,7 +113,7 @@ Funcionalidade: Receber pagamentos e quitar consumos
       | atualizar registro já removido   | indicação de não encontrado            |
       | excluir registro já removido    | indicação de não encontrado            |
 
-  @proposta @a_refatorar @persistencia
+  @automatizado @persistencia
   Cenário: Preservar a situação anterior quando a quitação falha
     Dado que o cliente possui consumos não pagos que totalizam 100,00 reais
     E que ocorre uma falha antes da conclusão da quitação
