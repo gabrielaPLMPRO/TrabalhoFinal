@@ -1,0 +1,393 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< br.ucs:dante-squash >-------------------------
+[INFO] Building dante-squash 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ dante-squash ---
+[INFO] Copying 6 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ dante-squash ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ dante-squash ---
+[INFO] Copying 11 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ dante-squash ---
+[INFO] Recompiling the module because of added or removed source files.
+[INFO] Compiling 15 source files with javac [debug release 21 module-path] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ dante-squash ---
+[WARNING] useSystemClassLoader setting has no effect when not forking
+[WARNING] The parameter forkCount should likely not be 0. Forking a JVM for tests improves test accuracy. Ensure to have a <forkCount> >= 1.
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] Running br.ucs.dante.bdd.RunCucumberTest
+
+@US01 @clientes @RN01 @automatizado
+Cen�rio: Cadastrar cliente com os dados obrigat�rios           # features/clientes.feature:12
+  Dado que o sistema est� pronto para manter cadastros         # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei o nome "Ana Souza" sem informar um c�digo  # br.ucs.dante.bdd.ClienteSteps.informarNome(java.lang.String)
+  Quando solicito o cadastro do cliente                        # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Ent�o o cliente deve receber um c�digo positivo dispon�vel   # br.ucs.dante.bdd.ClienteSteps.codigoGerado()
+  E deve aparecer na consulta de clientes com o nome informado # br.ucs.dante.bdd.ClienteSteps.consultar()
+  E seus dados opcionais podem permanecer ausentes             # br.ucs.dante.bdd.ClienteSteps.opcionais()
+
+@US01 @clientes @RN01 @automatizado
+Esquema do Cen�rio: Validar o preenchimento e o tamanho do nome # features/clientes.feature:35
+  Dado que o sistema est� pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que os demais dados do cliente s�o v�lidos               # br.ucs.dante.bdd.ClienteSteps.dadosValidos()
+  E que o nome informado corresponde a "ausente"                # br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)
+  Quando solicito o cadastro do cliente                         # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Ent�o o cadastro deve ser "rejeitado"                         # br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)
+  E o motivo deve corresponder a "nome obrigat�rio"             # br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)
+
+@US01 @clientes @RN01 @automatizado
+Esquema do Cen�rio: Validar o preenchimento e o tamanho do nome # features/clientes.feature:36
+  Dado que o sistema est� pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que os demais dados do cliente s�o v�lidos               # br.ucs.dante.bdd.ClienteSteps.dadosValidos()
+  E que o nome informado corresponde a "vazio"                  # br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)
+  Quando solicito o cadastro do cliente                         # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Ent�o o cadastro deve ser "rejeitado"                         # br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)
+  E o motivo deve corresponder a "nome obrigat�rio"             # br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)
+
+@US01 @clientes @RN01 @automatizado
+Esquema do Cen�rio: Validar o preenchimento e o tamanho do nome # features/clientes.feature:37
+  Dado que o sistema est� pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que os demais dados do cliente s�o v�lidos               # br.ucs.dante.bdd.ClienteSteps.dadosValidos()
+  E que o nome informado corresponde a "apenas espa�os"         # br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)
+  Quando solicito o cadastro do cliente                         # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Ent�o o cadastro deve ser "rejeitado"                         # br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)
+  E o motivo deve corresponder a "nome obrigat�rio"             # br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)
+
+@US01 @clientes @RN01 @automatizado
+Esquema do Cen�rio: Validar o preenchimento e o tamanho do nome # features/clientes.feature:38
+  Dado que o sistema est� pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que os demais dados do cliente s�o v�lidos               # br.ucs.dante.bdd.ClienteSteps.dadosValidos()
+  E que o nome informado corresponde a "1 caractere n�o branco" # br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)
+  Quando solicito o cadastro do cliente                         # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Ent�o o cadastro deve ser "aceito"                            # br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)
+  E o motivo deve corresponder a "dados v�lidos"                # br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)
+
+@US01 @clientes @RN01 @automatizado
+Esquema do Cen�rio: Validar o preenchimento e o tamanho do nome # features/clientes.feature:39
+  Dado que o sistema est� pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que os demais dados do cliente s�o v�lidos               # br.ucs.dante.bdd.ClienteSteps.dadosValidos()
+  E que o nome informado corresponde a "50 caracteres v�lidos"  # br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)
+  Quando solicito o cadastro do cliente                         # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Ent�o o cadastro deve ser "aceito"                            # br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)
+  E o motivo deve corresponder a "dados v�lidos"                # br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)
+
+@US01 @clientes @RN01 @automatizado
+Esquema do Cen�rio: Validar o preenchimento e o tamanho do nome # features/clientes.feature:40
+  Dado que o sistema est� pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que os demais dados do cliente s�o v�lidos               # br.ucs.dante.bdd.ClienteSteps.dadosValidos()
+  E que o nome informado corresponde a "51 caracteres v�lidos"  # br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)
+  Quando solicito o cadastro do cliente                         # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Ent�o o cadastro deve ser "rejeitado"                         # br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)
+  E o motivo deve corresponder a "nome acima de 50 caracteres"  # br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)
+
+@US01 @clientes @RN02 @automatizado
+Esquema do Cen�rio: Impedir exclus�o de cliente com v�nculos           # features/clientes.feature:104
+  Dado que o sistema est� pronto para manter cadastros                 # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que existe um cliente com "consumo" associado                   # br.ucs.dante.bdd.ClienteSteps.associar(java.lang.String)
+  Quando confirmo sua exclus�o                                         # br.ucs.dante.bdd.ClienteSteps.excluir()
+  Ent�o a exclus�o deve ser rejeitada por exist�ncia de v�nculo        # br.ucs.dante.bdd.ClienteSteps.rejeitarExclusao()
+  E o cliente e seus registros associados devem permanecer inalterados # br.ucs.dante.bdd.ClienteSteps.preservar()
+
+@US01 @clientes @RN02 @automatizado
+Esquema do Cen�rio: Impedir exclus�o de cliente com v�nculos           # features/clientes.feature:105
+  Dado que o sistema est� pronto para manter cadastros                 # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que existe um cliente com "pagamento" associado                 # br.ucs.dante.bdd.ClienteSteps.associar(java.lang.String)
+  Quando confirmo sua exclus�o                                         # br.ucs.dante.bdd.ClienteSteps.excluir()
+  Ent�o a exclus�o deve ser rejeitada por exist�ncia de v�nculo        # br.ucs.dante.bdd.ClienteSteps.rejeitarExclusao()
+  E o cliente e seus registros associados devem permanecer inalterados # br.ucs.dante.bdd.ClienteSteps.preservar()
+
+@US01 @clientes @RN02 @automatizado
+Esquema do Cen�rio: Impedir exclus�o de cliente com v�nculos           # features/clientes.feature:106
+  Dado que o sistema est� pronto para manter cadastros                 # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que existe um cliente com "participa��o na sauna" associado     # br.ucs.dante.bdd.ClienteSteps.associar(java.lang.String)
+  Quando confirmo sua exclus�o                                         # br.ucs.dante.bdd.ClienteSteps.excluir()
+  Ent�o a exclus�o deve ser rejeitada por exist�ncia de v�nculo        # br.ucs.dante.bdd.ClienteSteps.rejeitarExclusao()
+  E o cliente e seus registros associados devem permanecer inalterados # br.ucs.dante.bdd.ClienteSteps.preservar()
+
+@US01 @clientes @RN02 @automatizado
+Esquema do Cen�rio: Impedir exclus�o de cliente com v�nculos           # features/clientes.feature:107
+  Dado que o sistema est� pronto para manter cadastros                 # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que existe um cliente com "reserva de squash" associado         # br.ucs.dante.bdd.ClienteSteps.associar(java.lang.String)
+  Quando confirmo sua exclus�o                                         # br.ucs.dante.bdd.ClienteSteps.excluir()
+  Ent�o a exclus�o deve ser rejeitada por exist�ncia de v�nculo        # br.ucs.dante.bdd.ClienteSteps.rejeitarExclusao()
+  E o cliente e seus registros associados devem permanecer inalterados # br.ucs.dante.bdd.ClienteSteps.preservar()
+
+@US03 @consumos @a_refatorar @automatizado
+Esquema do Cen�rio: Impedir edi��o manual de um consumo registrado # features/consumos.feature:110
+  Dado que o sistema est� pronto para registrar consumos           # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados     # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo registrado como "n�o pago"            # br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)
+  Quando tento alterar manualmente seu "produto"                   # br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)
+  Ent�o a altera��o deve ser rejeitada                             # br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()
+      org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3614)
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao(ConsumoSteps.java:56)
+	at ?.a altera��o deve ser rejeitada(classpath:features/consumos.feature:105)
+
+  E o consumo deve conservar todos os dados anteriores             # br.ucs.dante.bdd.ConsumoSteps.preservar()
+
+@US03 @consumos @a_refatorar @automatizado
+Esquema do Cen�rio: Impedir edi��o manual de um consumo registrado # features/consumos.feature:111
+  Dado que o sistema est� pronto para registrar consumos           # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados     # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo registrado como "n�o pago"            # br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)
+  Quando tento alterar manualmente seu "quantidade"                # br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)
+  Ent�o a altera��o deve ser rejeitada                             # br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()
+      org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3614)
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao(ConsumoSteps.java:56)
+	at ?.a altera��o deve ser rejeitada(classpath:features/consumos.feature:105)
+
+  E o consumo deve conservar todos os dados anteriores             # br.ucs.dante.bdd.ConsumoSteps.preservar()
+
+@US03 @consumos @a_refatorar @automatizado
+Esquema do Cen�rio: Impedir edi��o manual de um consumo registrado # features/consumos.feature:112
+  Dado que o sistema est� pronto para registrar consumos           # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados     # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo registrado como "n�o pago"            # br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)
+  Quando tento alterar manualmente seu "valor"                     # br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)
+  Ent�o a altera��o deve ser rejeitada                             # br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()
+      org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3614)
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao(ConsumoSteps.java:56)
+	at ?.a altera��o deve ser rejeitada(classpath:features/consumos.feature:105)
+
+  E o consumo deve conservar todos os dados anteriores             # br.ucs.dante.bdd.ConsumoSteps.preservar()
+
+@US03 @consumos @a_refatorar @automatizado
+Esquema do Cen�rio: Impedir edi��o manual de um consumo registrado # features/consumos.feature:113
+  Dado que o sistema est� pronto para registrar consumos           # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados     # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo registrado como "n�o pago"            # br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)
+  Quando tento alterar manualmente seu "cliente"                   # br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)
+  Ent�o a altera��o deve ser rejeitada                             # br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()
+      org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3614)
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao(ConsumoSteps.java:56)
+	at ?.a altera��o deve ser rejeitada(classpath:features/consumos.feature:105)
+
+  E o consumo deve conservar todos os dados anteriores             # br.ucs.dante.bdd.ConsumoSteps.preservar()
+
+@US03 @consumos @a_refatorar @automatizado
+Esquema do Cen�rio: Impedir edi��o manual de um consumo registrado # features/consumos.feature:114
+  Dado que o sistema est� pronto para registrar consumos           # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados     # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo registrado como "n�o pago"            # br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)
+  Quando tento alterar manualmente seu "data"                      # br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)
+  Ent�o a altera��o deve ser rejeitada                             # br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()
+      org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3614)
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao(ConsumoSteps.java:56)
+	at ?.a altera��o deve ser rejeitada(classpath:features/consumos.feature:105)
+
+  E o consumo deve conservar todos os dados anteriores             # br.ucs.dante.bdd.ConsumoSteps.preservar()
+
+@US03 @consumos @a_refatorar @automatizado
+Esquema do Cen�rio: Impedir edi��o manual de um consumo registrado # features/consumos.feature:115
+  Dado que o sistema est� pronto para registrar consumos           # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados     # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo registrado como "n�o pago"            # br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)
+  Quando tento alterar manualmente seu "sequ�ncia"                 # br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)
+  Ent�o a altera��o deve ser rejeitada                             # br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()
+      org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3614)
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao(ConsumoSteps.java:56)
+	at ?.a altera��o deve ser rejeitada(classpath:features/consumos.feature:105)
+
+  E o consumo deve conservar todos os dados anteriores             # br.ucs.dante.bdd.ConsumoSteps.preservar()
+
+@US03 @consumos @a_refatorar @automatizado
+Esquema do Cen�rio: Impedir edi��o manual de um consumo registrado # features/consumos.feature:116
+  Dado que o sistema est� pronto para registrar consumos           # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados     # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo registrado como "n�o pago"            # br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)
+  Quando tento alterar manualmente seu "situa��o"                  # br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)
+  Ent�o a altera��o deve ser rejeitada                             # br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()
+      org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3614)
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao(ConsumoSteps.java:56)
+	at ?.a altera��o deve ser rejeitada(classpath:features/consumos.feature:105)
+
+  E o consumo deve conservar todos os dados anteriores             # br.ucs.dante.bdd.ConsumoSteps.preservar()
+
+@US03 @consumos @a_refatorar @automatizado
+Esquema do Cen�rio: Impedir edi��o manual de um consumo registrado # features/consumos.feature:117
+  Dado que o sistema est� pronto para registrar consumos           # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados     # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo registrado como "pago"                # br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)
+  Quando tento alterar manualmente seu "valor"                     # br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)
+  Ent�o a altera��o deve ser rejeitada                             # br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()
+      org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3614)
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao(ConsumoSteps.java:56)
+	at ?.a altera��o deve ser rejeitada(classpath:features/consumos.feature:105)
+
+  E o consumo deve conservar todos os dados anteriores             # br.ucs.dante.bdd.ConsumoSteps.preservar()
+
+@US03 @consumos @a_refatorar @automatizado
+Esquema do Cen�rio: Impedir edi��o manual de um consumo registrado # features/consumos.feature:118
+  Dado que o sistema est� pronto para registrar consumos           # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados     # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo registrado como "pago"                # br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)
+  Quando tento alterar manualmente seu "situa��o"                  # br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)
+  Ent�o a altera��o deve ser rejeitada                             # br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()
+      org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3614)
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao(ConsumoSteps.java:56)
+	at ?.a altera��o deve ser rejeitada(classpath:features/consumos.feature:105)
+
+  E o consumo deve conservar todos os dados anteriores             # br.ucs.dante.bdd.ConsumoSteps.preservar()
+
+@US03 @consumos @a_refatorar @automatizado
+Cen�rio: Impedir exclus�o de consumo pago                      # features/consumos.feature:121
+  Dado que o sistema est� pronto para registrar consumos       # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo pago                              # br.ucs.dante.bdd.ConsumoSteps.pago()
+  Quando confirmo a exclus�o desse consumo                     # br.ucs.dante.bdd.ConsumoSteps.excluir()
+  Ent�o a exclus�o deve ser rejeitada por consumo j� pago      # br.ucs.dante.bdd.ConsumoSteps.rejeitarExclusao()
+      org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3614)
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarExclusao(ConsumoSteps.java:85)
+	at ?.a exclus�o deve ser rejeitada por consumo j� pago(classpath:features/consumos.feature:124)
+
+  E o consumo deve permanecer registrado como pago             # br.ucs.dante.bdd.ConsumoSteps.preservarPago()
+
+@US03 @consumos @automatizado
+Cen�rio: Excluir consumo n�o pago sem v�nculos de sauna        # features/consumos.feature:128
+  Dado que o sistema est� pronto para registrar consumos       # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo n�o pago sem v�nculos de sauna    # br.ucs.dante.bdd.ConsumoSteps.naoPago()
+  Quando confirmo a exclus�o desse consumo                     # br.ucs.dante.bdd.ConsumoSteps.excluir()
+  Ent�o ele n�o deve mais ser encontrado na consulta           # br.ucs.dante.bdd.ConsumoSteps.removido()
+[ERROR] Tests run: 220, Failures: 10, Errors: 0, Skipped: 198, Time elapsed: 10.69 s <<< FAILURE! -- in br.ucs.dante.bdd.RunCucumberTest
+[ERROR] Registrar e preservar consumos - Impedir edi��o manual de um consumo registrado - Exemplos.Registrar e preservar consumos - Impedir edi��o manual de um consumo registrado - Exemplos - Example #1.1 -- Time elapsed: 0.508 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao(ConsumoSteps.java:56)
+	at ?.a altera��o deve ser rejeitada(classpath:features/consumos.feature:105)
+
+[ERROR] Registrar e preservar consumos - Impedir edi��o manual de um consumo registrado - Exemplos.Registrar e preservar consumos - Impedir edi��o manual de um consumo registrado - Exemplos - Example #1.2 -- Time elapsed: 0.407 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao(ConsumoSteps.java:56)
+	at ?.a altera��o deve ser rejeitada(classpath:features/consumos.feature:105)
+
+[ERROR] Registrar e preservar consumos - Impedir edi��o manual de um consumo registrado - Exemplos.Registrar e preservar consumos - Impedir edi��o manual de um consumo registrado - Exemplos - Example #1.3 -- Time elapsed: 0.566 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao(ConsumoSteps.java:56)
+	at ?.a altera��o deve ser rejeitada(classpath:features/consumos.feature:105)
+
+[ERROR] Registrar e preservar consumos - Impedir edi��o manual de um consumo registrado - Exemplos.Registrar e preservar consumos - Impedir edi��o manual de um consumo registrado - Exemplos - Example #1.4 -- Time elapsed: 0.401 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao(ConsumoSteps.java:56)
+	at ?.a altera��o deve ser rejeitada(classpath:features/consumos.feature:105)
+
+[ERROR] Registrar e preservar consumos - Impedir edi��o manual de um consumo registrado - Exemplos.Registrar e preservar consumos - Impedir edi��o manual de um consumo registrado - Exemplos - Example #1.5 -- Time elapsed: 0.204 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao(ConsumoSteps.java:56)
+	at ?.a altera��o deve ser rejeitada(classpath:features/consumos.feature:105)
+
+[ERROR] Registrar e preservar consumos - Impedir edi��o manual de um consumo registrado - Exemplos.Registrar e preservar consumos - Impedir edi��o manual de um consumo registrado - Exemplos - Example #1.6 -- Time elapsed: 0.355 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao(ConsumoSteps.java:56)
+	at ?.a altera��o deve ser rejeitada(classpath:features/consumos.feature:105)
+
+[ERROR] Registrar e preservar consumos - Impedir edi��o manual de um consumo registrado - Exemplos.Registrar e preservar consumos - Impedir edi��o manual de um consumo registrado - Exemplos - Example #1.7 -- Time elapsed: 0.425 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao(ConsumoSteps.java:56)
+	at ?.a altera��o deve ser rejeitada(classpath:features/consumos.feature:105)
+
+[ERROR] Registrar e preservar consumos - Impedir edi��o manual de um consumo registrado - Exemplos.Registrar e preservar consumos - Impedir edi��o manual de um consumo registrado - Exemplos - Example #1.8 -- Time elapsed: 0.297 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao(ConsumoSteps.java:56)
+	at ?.a altera��o deve ser rejeitada(classpath:features/consumos.feature:105)
+
+[ERROR] Registrar e preservar consumos - Impedir edi��o manual de um consumo registrado - Exemplos.Registrar e preservar consumos - Impedir edi��o manual de um consumo registrado - Exemplos - Example #1.9 -- Time elapsed: 0.339 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao(ConsumoSteps.java:56)
+	at ?.a altera��o deve ser rejeitada(classpath:features/consumos.feature:105)
+
+[ERROR] Registrar e preservar consumos.Registrar e preservar consumos - Impedir exclus�o de consumo pago -- Time elapsed: 0.423 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+	at br.ucs.dante.bdd.ConsumoSteps.rejeitarExclusao(ConsumoSteps.java:85)
+	at ?.a exclus�o deve ser rejeitada por consumo j� pago(classpath:features/consumos.feature:124)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+[ERROR]   Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+[ERROR]   Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+[ERROR]   Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+[ERROR]   Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+[ERROR]   Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+[ERROR]   Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+[ERROR]   Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+[ERROR]   Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+[ERROR]   Unexpected null value, expected: <java.lang.IllegalStateException> but was: <null>
+[INFO] 
+[ERROR] Tests run: 220, Failures: 10, Errors: 0, Skipped: 198
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  21.737 s
+[INFO] Finished at: 2026-11-26T20:33:42-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project dante-squash: There are test failures.
+[ERROR] 
+[ERROR] See C:\Users\guiba\Documents\TrabalhoFinal\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

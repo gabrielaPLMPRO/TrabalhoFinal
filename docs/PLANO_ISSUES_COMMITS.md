@@ -1,5 +1,9 @@
 # 1. Detalhamento das Issues do Projeto
 
+> **Rodada atual de 30/11/2026:** consulte a seção 4 ao final para o
+> agrupamento das alterações da Entrega 2. Os comandos e estados das rodadas
+> anteriores abaixo são históricos; não devem ser repetidos automaticamente.
+
 Data: 17/11/2026. As 11 issues foram publicadas no GitHub com a mesma numeração do plano. A execução dos commits está registrada ao final. Os comandos abaixo documentam o procedimento aprovado e não devem ser repetidos sobre alterações já commitadas.
 
 Referência: [diagnóstico](DIAGNOSTICO_REFATORACAO.md). O PDF descreve uma reconstrução parcial. Regras dos módulos pendentes precisam ser levantadas no legado e confirmadas antes da implementação.
@@ -114,6 +118,14 @@ Referência: [diagnóstico](DIAGNOSTICO_REFATORACAO.md). O PDF descreve uma reco
 - **Arquivos relacionados:** `.gitignore`, `docs/DIAGNOSTICO_REFATORACAO.md`, `docs/PLANO_ISSUES_COMMITS.md`, `docs/validacao/README.md`, logs e XML em `docs/validacao/antes/` e `docs/validacao/depois/`.
 - **Dependências:** evidências das Issues #1 e #2.
 
+# Retomada local de 26/11/2026
+
+Iniciadas as unidades #3 e #10: esquema/script de PostgreSQL de testes,
+scripts de execução, README e primeiros passos Cucumber (11 casos de clientes).
+Consultar [evidências desta rodada](validacao/2026-11-26/README.md).
+Isto não encerra a issue #10: 209 casos do catálogo permanecem sem automação.
+Nenhuma atualização de issue remota ou commit foi realizada nesta retomada.
+
 # 2. Plano de Commits Agrupados (Conventional Commits)
 
 Os três commits seguintes cobrem somente o trabalho desta entrega. Os módulos futuros não entram nesses commits. `iniciar.cmd`, `iniciar.ps1` e o PDF já estão versionados no commit `8eb5bbe` e não precisam ser adicionados novamente. O histórico anterior foi preservado.
@@ -222,3 +234,48 @@ O usuário autorizou iniciar os commits das alterações documentais e de especi
 **Situação das issues:** #10 permanece incompleta, pois passos, runner e execução BDD estão pendentes; os registros de #11 recebem esta complementação. Não usar `Closes` para encerrar trabalho ainda não comprovado. Os hashes e a confirmação de criação dos commits devem ser consultados no Git após a execução desta rodada, sem repetir os comandos sobre conteúdo já commitado.
 
 **Primeiro resultado confirmado:** commit `716a38e` criado para as fontes, com realocação da Entrega 1 reconhecida pelo Git como idêntica (100%). A conferência do segundo grupo apontou linhas em branco extras no fim de três features, normalizadas antes de sua conclusão. Este registro integra o segundo agrupamento; consultar `git log` para seu hash e confirmação final.
+
+# 4. Rodada de versionamento de 30/11/2026
+
+O usuário solicitou consultar as issues, fazer pull, organizar os commits e
+executar push. Esta autorização substitui a restrição de envio da retomada
+de 26/11; os materiais e registros anteriores preservam seu contexto histórico.
+Foram consultadas as 11 issues remotas e os comentários das issues #3, #7,
+#10 e #11 (sem comentários), além do prompt de commits coesos em
+`docs/prompts/02_ISSUES_COMMITS_COESOS.md`.
+
+O `git pull --ff-only origin main` confirmou que a branch já estava atualizada,
+sem conflitos e sem modificar as alterações locais. O índice estava vazio.
+Os grupos abaixo seguem a ordem de dependência, preservando o histórico e
+usando `Refs`, sem encerrar issues cujos critérios não estejam comprovados.
+
+| Ordem | Commit | Arquivos e objetivo | Issues |
+|---|---|---|---|
+| 1 | `feat(banco): prepare PostgreSQL e migracoes reproduziveis` | `database/` e scripts de preparação, inicialização e migração do banco; bases separadas e trilha financeira | #3, #7 |
+| 2 | `feat(financeiro): integre recebimentos e estornos transacionais` | Alterações de produção em `src/main/` e `docs/DECISOES_ENTREGA_2.md`; recebimento, desconto, saldo, estorno, bloqueios de consumo, validação do esquema e integração JavaFX | #1, #7 |
+| 3 | `test(bdd): automatize o nucleo e as regressoes financeiras` | `pom.xml`, `src/test/` e `scripts/testar.ps1`; fixtures isoladas, JUnit, Cucumber, arquitetura e interface | #2, #3, #7, #10 |
+| 4 | `docs(entrega): consolide materiais e evidencias da entrega 2` | `.gitignore`, `.gitattributes`, READMEs, demais documentos/evidências, scripts de geração e `output/`; fontes e artefatos de revisão existentes | #11 |
+
+Os commits agrupam funcionalidades e objetivos completos, sem dividir por
+arquivo. As features sem automação permanecem explicitamente fora do filtro;
+não representam aprovação dos módulos de continuidade (#4–#6, #8 e #9).
+A issue #3 ainda não comprova reprodução em outro computador físico e a #10
+não equivale à automação integral do catálogo.
+
+Os arquivos ZIP e as gravações existentes são evidências históricas da rodada
+de 26/11, preservadas sem regeneração nesta operação de versionamento. O ZIP
+não inclui todas as anotações posteriores, como explica o contexto de retomada.
+Credenciais e ferramentas locais em `.tools/` permanecem fora dos commits.
+Os hashes finais desta rodada e a sincronização devem ser conferidos no Git.
+
+**Validação de 30/11:** `mvn.cmd test` terminou com `BUILD SUCCESS`: 302 itens
+descobertos, 130 executados e aprovados (73 JUnit + 57 BDD), 172 ignorados,
+zero falhas/erros. Os totais foram conferidos nos 16 relatórios Surefire.
+Consultar [log e XML desta execução](validacao/2026-11-30-versionamento/README.md).
+Não foi usado `clean`, preservando gravações locais em `target`.
+
+**Integridade dos materiais:** `.gitattributes` marca PDF, ZIP, MP4 e imagens
+como binários para impedir conversão de quebras de linha pelo Git. A revisão
+de whitespace exclui apenas `*.log`, preservando os espaços emitidos pelo
+Maven/FFmpeg nos registros históricos; documentos, scripts e demais arquivos
+passam por `git diff --cached --check`.

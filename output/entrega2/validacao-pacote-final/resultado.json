@@ -1,0 +1,14 @@
+{
+  "pacote": "TrabalhoFinal-Entrega2.zip",
+  "sha256": "ed724c084977a4fcc7eb4086f79cb47da9a40370eb7910e90304511693702800",
+  "arquivos_conferidos": 439,
+  "extracao": ".tools\\validacao-pacote-final-2\\TrabalhoFinal",
+  "comando": "mvn -B clean test",
+  "descobertos": 302,
+  "executados": 130,
+  "bdd_incluidos": 57,
+  "ignorados": 172,
+  "falhas_erros": 0,
+  "mesma_maquina_fisica": true,
+  "manifesto_zip_extracao_workspace_identicos": true
+}

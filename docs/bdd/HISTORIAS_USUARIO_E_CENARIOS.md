@@ -1,5 +1,31 @@
 # Histórias de usuário e critérios de aceite BDD
 
+> Estado atual após a decisão D-06: 12 features, 229 casos expandidos,
+> 57 automatizados e 172 fora do filtro. Nove casos novos validam estorno
+> e rejeição de excedente; a interface financeira está integrada. O cadastro
+> antigo de pagamentos é caracterização histórica, substituído por recebimento
+> e estorno. Os registros abaixo preservam a evolução, não pendências atuais.
+
+> Atualização de 26/11/2026: foi iniciada a automação de 11 casos da US-01
+> (cadastro, seis exemplos de RN-01 e quatro vínculos de RN-02), marcados
+> `@automatizado`, com passos reais e runner Cucumber/JUnit Platform. Os outros
+> 209 casos continuam sem automação. Os metadados de 18/11 abaixo preservam o
+> estado histórico; os resultados desta retomada ficam em
+> `../validacao/2026-11-26/README.md` após a execução.
+
+> Ampliação posterior de 26/11: 45 casos automatizados (11 de clientes,
+> 23 de produtos e 11 de preservação de consumos), 175 fora do filtro. Os
+> bloqueios de edição/exclusão de consumos foram corrigidos e a representação
+> unitária de `valor` foi confirmada no legado; consultar
+> [decisões atuais](../DECISOES_ENTREGA_2.md). O texto de 18/11 preserva o
+> diagnóstico histórico e não substitui essas atualizações.
+
+> Etapa financeira posterior: 48 casos automatizados, incluindo três da US-04
+> no serviço/repositório, e 172 fora do filtro. Consulte a
+> [validação transacional](../validacao/2026-11-26-recebimento/README.md).
+> A integração financeira da interface e as políticas de excedente/estorno
+> continuam pendentes; os limites de 18/11 abaixo são históricos.
+
 ## Metadados e escopo
 
 - Data: 18/11/2026.

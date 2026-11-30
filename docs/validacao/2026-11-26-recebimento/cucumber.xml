@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="21.257" tests="48" skipped="0" failures="0" errors="0">
+<testcase classname="Manter clientes" name="Cadastrar cliente com os dados obrigatórios" time="0.819">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei o nome "Ana Souza" sem informar um código.................passed
+Quando solicito o cadastro do cliente.......................................passed
+Então o cliente deve receber um código positivo disponível..................passed
+E deve aparecer na consulta de clientes com o nome informado................passed
+E seus dados opcionais podem permanecer ausentes............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Validar o preenchimento e o tamanho do nome - #1.1" time="0.15">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que os demais dados do cliente são válidos.............................passed
+E que o nome informado corresponde a "ausente"..............................passed
+Quando solicito o cadastro do cliente.......................................passed
+Então o cadastro deve ser "rejeitado".......................................passed
+E o motivo deve corresponder a "nome obrigatório"...........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Validar o preenchimento e o tamanho do nome - #1.2" time="0.36">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que os demais dados do cliente são válidos.............................passed
+E que o nome informado corresponde a "vazio"................................passed
+Quando solicito o cadastro do cliente.......................................passed
+Então o cadastro deve ser "rejeitado".......................................passed
+E o motivo deve corresponder a "nome obrigatório"...........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Validar o preenchimento e o tamanho do nome - #1.3" time="0.246">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que os demais dados do cliente são válidos.............................passed
+E que o nome informado corresponde a "apenas espaços".......................passed
+Quando solicito o cadastro do cliente.......................................passed
+Então o cadastro deve ser "rejeitado".......................................passed
+E o motivo deve corresponder a "nome obrigatório"...........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Validar o preenchimento e o tamanho do nome - #1.4" time="0.357">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que os demais dados do cliente são válidos.............................passed
+E que o nome informado corresponde a "1 caractere não branco"...............passed
+Quando solicito o cadastro do cliente.......................................passed
+Então o cadastro deve ser "aceito"..........................................passed
+E o motivo deve corresponder a "dados válidos"..............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Validar o preenchimento e o tamanho do nome - #1.5" time="0.246">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que os demais dados do cliente são válidos.............................passed
+E que o nome informado corresponde a "50 caracteres válidos"................passed
+Quando solicito o cadastro do cliente.......................................passed
+Então o cadastro deve ser "aceito"..........................................passed
+E o motivo deve corresponder a "dados válidos"..............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Validar o preenchimento e o tamanho do nome - #1.6" time="0.385">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que os demais dados do cliente são válidos.............................passed
+E que o nome informado corresponde a "51 caracteres válidos"................passed
+Quando solicito o cadastro do cliente.......................................passed
+Então o cadastro deve ser "rejeitado".......................................passed
+E o motivo deve corresponder a "nome acima de 50 caracteres"................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Impedir exclusão de cliente com vínculos - #1.1" time="0.805">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que existe um cliente com "consumo" associado..........................passed
+Quando confirmo sua exclusão................................................passed
+Então a exclusão deve ser rejeitada por existência de vínculo...............passed
+E o cliente e seus registros associados devem permanecer inalterados........passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Impedir exclusão de cliente com vínculos - #1.2" time="0.655">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que existe um cliente com "pagamento" associado........................passed
+Quando confirmo sua exclusão................................................passed
+Então a exclusão deve ser rejeitada por existência de vínculo...............passed
+E o cliente e seus registros associados devem permanecer inalterados........passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Impedir exclusão de cliente com vínculos - #1.3" time="0.689">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que existe um cliente com "participação na sauna" associado............passed
+Quando confirmo sua exclusão................................................passed
+Então a exclusão deve ser rejeitada por existência de vínculo...............passed
+E o cliente e seus registros associados devem permanecer inalterados........passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Impedir exclusão de cliente com vínculos - #1.4" time="0.975">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que existe um cliente com "reserva de squash" associado................passed
+Quando confirmo sua exclusão................................................passed
+Então a exclusão deve ser rejeitada por existência de vínculo...............passed
+E o cliente e seus registros associados devem permanecer inalterados........passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir edição manual de um consumo registrado - #1.1" time="0.564">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo registrado como "não pago".......................passed
+Quando tento alterar manualmente seu "produto"..............................passed
+Então a alteração deve ser rejeitada........................................passed
+E o consumo deve conservar todos os dados anteriores........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir edição manual de um consumo registrado - #1.2" time="0.608">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo registrado como "não pago".......................passed
+Quando tento alterar manualmente seu "quantidade"...........................passed
+Então a alteração deve ser rejeitada........................................passed
+E o consumo deve conservar todos os dados anteriores........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir edição manual de um consumo registrado - #1.3" time="0.211">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo registrado como "não pago".......................passed
+Quando tento alterar manualmente seu "valor"................................passed
+Então a alteração deve ser rejeitada........................................passed
+E o consumo deve conservar todos os dados anteriores........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir edição manual de um consumo registrado - #1.4" time="0.395">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo registrado como "não pago".......................passed
+Quando tento alterar manualmente seu "cliente"..............................passed
+Então a alteração deve ser rejeitada........................................passed
+E o consumo deve conservar todos os dados anteriores........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir edição manual de um consumo registrado - #1.5" time="0.181">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo registrado como "não pago".......................passed
+Quando tento alterar manualmente seu "data".................................passed
+Então a alteração deve ser rejeitada........................................passed
+E o consumo deve conservar todos os dados anteriores........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir edição manual de um consumo registrado - #1.6" time="0.179">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo registrado como "não pago".......................passed
+Quando tento alterar manualmente seu "sequência"............................passed
+Então a alteração deve ser rejeitada........................................passed
+E o consumo deve conservar todos os dados anteriores........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir edição manual de um consumo registrado - #1.7" time="0.192">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo registrado como "não pago".......................passed
+Quando tento alterar manualmente seu "situação".............................passed
+Então a alteração deve ser rejeitada........................................passed
+E o consumo deve conservar todos os dados anteriores........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir edição manual de um consumo registrado - #1.8" time="0.421">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo registrado como "pago"...........................passed
+Quando tento alterar manualmente seu "valor"................................passed
+Então a alteração deve ser rejeitada........................................passed
+E o consumo deve conservar todos os dados anteriores........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir edição manual de um consumo registrado - #1.9" time="0.425">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo registrado como "pago"...........................passed
+Quando tento alterar manualmente seu "situação".............................passed
+Então a alteração deve ser rejeitada........................................passed
+E o consumo deve conservar todos os dados anteriores........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir exclusão de consumo pago" time="0.315">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo pago.............................................passed
+Quando confirmo a exclusão desse consumo....................................passed
+Então a exclusão deve ser rejeitada por consumo já pago.....................passed
+E o consumo deve permanecer registrado como pago............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Excluir consumo não pago sem vínculos de sauna" time="0.395">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo não pago sem vínculos de sauna...................passed
+Quando confirmo a exclusão desse consumo....................................passed
+Então ele não deve mais ser encontrado na consulta..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Receber pagamentos e quitar consumos" name="Quitar integralmente os consumos em aberto" time="1.019">
+<system-out><![CDATA[
+Dado que o sistema está pronto para receber pagamentos......................passed
+E que existe um cliente comum cadastrado....................................passed
+Dado que o cliente possui consumos em aberto que totalizam 100,00 reais.....passed
+E que não há desconto nem novos consumos durante o recebimento..............passed
+Quando recebo 100,00 reais desse cliente....................................passed
+Então deve ser registrado um pagamento total de 100,00 reais................passed
+E os consumos que compõem essa dívida devem ficar pagos.....................passed
+E o saldo devido desses consumos deve ser de 0,00 reais.....................passed
+E os consumos de outros clientes devem permanecer inalterados...............passed
+]]></system-out>
+</testcase>
+<testcase classname="Receber pagamentos e quitar consumos" name="Receber pagamento parcial sem desconto" time="1.08">
+<system-out><![CDATA[
+Dado que o sistema está pronto para receber pagamentos......................passed
+E que existe um cliente comum cadastrado....................................passed
+Dado que o cliente possui consumos em aberto que totalizam 100,00 reais.....passed
+E que não há desconto nem novos consumos durante o recebimento..............passed
+Quando recebo 40,00 reais desse cliente.....................................passed
+Então deve ser registrado um pagamento parcial de 40,00 reais...............passed
+E os consumos anteriores que compõem essa dívida devem ficar pagos..........passed
+E deve ser gerado um novo consumo não pago de saldo devedor de 60,00 reais..passed
+E o saldo devido deve ser de 60,00 reais....................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Receber pagamentos e quitar consumos" name="Preservar a situação anterior quando a quitação falha" time="0.833">
+<system-out><![CDATA[
+Dado que o sistema está pronto para receber pagamentos......................passed
+E que existe um cliente comum cadastrado....................................passed
+Dado que o cliente possui consumos não pagos que totalizam 100,00 reais.....passed
+E que ocorre uma falha antes da conclusão da quitação.......................passed
+Quando tento receber 100,00 reais para esses consumos.......................passed
+Então o pagamento não deve ser confirmado...................................passed
+E nenhum pagamento dessa tentativa deve permanecer registrado...............passed
+E os consumos devem continuar não pagos.....................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Cadastrar produto com código automático" time="0.37">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei descrição "Água", unidade "UN" e preço de 5,00 reais......passed
+E que não informei um código de produto.....................................passed
+Quando solicito o cadastro do produto.......................................passed
+Então o produto deve receber um código positivo disponível..................passed
+E deve aparecer nas consultas com os dados informados.......................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Validar campos do produto comum - #1.1" time="0.385">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto com os demais dados válidos....................passed
+E que o campo do produto "código" contém "0"................................passed
+Quando solicito o cadastro do produto.......................................passed
+Então o cadastro do produto deve ser "rejeitado"............................passed
+E o motivo do produto deve corresponder a "código positivo obrigatório".....passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Validar campos do produto comum - #1.2" time="0.197">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto com os demais dados válidos....................passed
+E que o campo do produto "código" contém "-1"...............................passed
+Quando solicito o cadastro do produto.......................................passed
+Então o cadastro do produto deve ser "rejeitado"............................passed
+E o motivo do produto deve corresponder a "código positivo obrigatório".....passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Validar campos do produto comum - #1.3" time="0.314">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto com os demais dados válidos....................passed
+E que o campo do produto "código" contém "letras"...........................passed
+Quando solicito o cadastro do produto.......................................passed
+Então o cadastro do produto deve ser "rejeitado"............................passed
+E o motivo do produto deve corresponder a "código inteiro obrigatório"......passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Validar campos do produto comum - #1.4" time="0.167">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto com os demais dados válidos....................passed
+E que o campo do produto "descrição" contém "ausente".......................passed
+Quando solicito o cadastro do produto.......................................passed
+Então o cadastro do produto deve ser "rejeitado"............................passed
+E o motivo do produto deve corresponder a "descrição obrigatória"...........passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Validar campos do produto comum - #1.5" time="0.186">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto com os demais dados válidos....................passed
+E que o campo do produto "descrição" contém "vazio".........................passed
+Quando solicito o cadastro do produto.......................................passed
+Então o cadastro do produto deve ser "rejeitado"............................passed
+E o motivo do produto deve corresponder a "descrição obrigatória"...........passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Validar campos do produto comum - #1.6" time="0.342">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto com os demais dados válidos....................passed
+E que o campo do produto "descrição" contém "apenas espaços"................passed
+Quando solicito o cadastro do produto.......................................passed
+Então o cadastro do produto deve ser "rejeitado"............................passed
+E o motivo do produto deve corresponder a "descrição obrigatória"...........passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Validar campos do produto comum - #1.7" time="0.432">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto com os demais dados válidos....................passed
+E que o campo do produto "descrição" contém "100 caracteres válidos"........passed
+Quando solicito o cadastro do produto.......................................passed
+Então o cadastro do produto deve ser "aceito"...............................passed
+E o motivo do produto deve corresponder a "dados válidos"...................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Validar campos do produto comum - #1.8" time="0.29">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto com os demais dados válidos....................passed
+E que o campo do produto "descrição" contém "101 caracteres válidos"........passed
+Quando solicito o cadastro do produto.......................................passed
+Então o cadastro do produto deve ser "rejeitado"............................passed
+E o motivo do produto deve corresponder a "descrição acima de 100 caracteres".passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Validar campos do produto comum - #1.9" time="0.171">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto com os demais dados válidos....................passed
+E que o campo do produto "unidade" contém "ausente".........................passed
+Quando solicito o cadastro do produto.......................................passed
+Então o cadastro do produto deve ser "rejeitado"............................passed
+E o motivo do produto deve corresponder a "unidade obrigatória".............passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Validar campos do produto comum - #1.10" time="0.433">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto com os demais dados válidos....................passed
+E que o campo do produto "unidade" contém "vazio"...........................passed
+Quando solicito o cadastro do produto.......................................passed
+Então o cadastro do produto deve ser "rejeitado"............................passed
+E o motivo do produto deve corresponder a "unidade obrigatória".............passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Validar campos do produto comum - #1.11" time="0.372">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto com os demais dados válidos....................passed
+E que o campo do produto "unidade" contém "apenas espaços"..................passed
+Quando solicito o cadastro do produto.......................................passed
+Então o cadastro do produto deve ser "rejeitado"............................passed
+E o motivo do produto deve corresponder a "unidade obrigatória".............passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Validar campos do produto comum - #1.12" time="0.473">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto com os demais dados válidos....................passed
+E que o campo do produto "unidade" contém "100 caracteres válidos"..........passed
+Quando solicito o cadastro do produto.......................................passed
+Então o cadastro do produto deve ser "aceito"...............................passed
+E o motivo do produto deve corresponder a "dados válidos"...................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Validar campos do produto comum - #1.13" time="0.378">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto com os demais dados válidos....................passed
+E que o campo do produto "unidade" contém "101 caracteres válidos"..........passed
+Quando solicito o cadastro do produto.......................................passed
+Então o cadastro do produto deve ser "rejeitado"............................passed
+E o motivo do produto deve corresponder a "unidade acima de 100 caracteres".passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Validar campos do produto comum - #1.14" time="0.297">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto com os demais dados válidos....................passed
+E que o campo do produto "preço" contém "ausente"...........................passed
+Quando solicito o cadastro do produto.......................................passed
+Então o cadastro do produto deve ser "rejeitado"............................passed
+E o motivo do produto deve corresponder a "preço obrigatório"...............passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Validar campos do produto comum - #1.15" time="0.374">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto com os demais dados válidos....................passed
+E que o campo do produto "preço" contém "texto não numérico"................passed
+Quando solicito o cadastro do produto.......................................passed
+Então o cadastro do produto deve ser "rejeitado"............................passed
+E o motivo do produto deve corresponder a "preço inválido"..................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Validar campos do produto comum - #1.16" time="0.356">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto com os demais dados válidos....................passed
+E que o campo do produto "preço" contém "valor não finito"..................passed
+Quando solicito o cadastro do produto.......................................passed
+Então o cadastro do produto deve ser "rejeitado"............................passed
+E o motivo do produto deve corresponder a "preço inválido"..................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Validar campos do produto comum - #1.17" time="0.187">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto com os demais dados válidos....................passed
+E que o campo do produto "preço" contém "-0,01".............................passed
+Quando solicito o cadastro do produto.......................................passed
+Então o cadastro do produto deve ser "rejeitado"............................passed
+E o motivo do produto deve corresponder a "preço não negativo obrigatório"..passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Validar campos do produto comum - #1.18" time="0.395">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto com os demais dados válidos....................passed
+E que o campo do produto "preço" contém "0,00"..............................passed
+Quando solicito o cadastro do produto.......................................passed
+Então o cadastro do produto deve ser "aceito"...............................passed
+E o motivo do produto deve corresponder a "dados válidos"...................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Rejeitar solicitação sem dados de produto" time="0.382">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Quando solicito o cadastro sem fornecer dados de produto....................passed
+Então o cadastro deve ser rejeitado por ausência de dados de produto........passed
+E nenhum produto deve ser criado............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Aceitar os separadores decimais documentados - #1.1" time="0.326">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto válido com preço escrito como "12,50"..........passed
+Quando solicito o cadastro do produto.......................................passed
+Então o preço registrado deve ser de 12,50 reais............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Aceitar os separadores decimais documentados - #1.2" time="0.252">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei um produto válido com preço escrito como "12.50"..........passed
+Quando solicito o cadastro do produto.......................................passed
+Então o preço registrado deve ser de 12,50 reais............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter produtos" name="Impedir exclusão de produto com consumo" time="1.087">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que existe um consumo associado ao produto 50..........................passed
+Quando confirmo a exclusão do produto 50....................................passed
+Então a exclusão deve ser rejeitada por existência de consumo...............passed
+E o produto e o consumo devem permanecer registrados........................passed
+]]></system-out>
+</testcase>
+</testsuite>

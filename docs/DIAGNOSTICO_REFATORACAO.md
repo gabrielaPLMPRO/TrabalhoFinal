@@ -162,6 +162,40 @@ Para iniciar no computador preparado: executar `iniciar.cmd` na raiz. Para opera
 - **Verificação preparatória:** índice inicialmente vazio, hash do PDF realocado idêntico ao original, 112 links locais válidos e estrutura de 11 features/88 cenários ou esquemas/220 casos conferida. Sem nova execução de testes funcionais.
 - **Limites:** commits locais; nenhum push ou atualização remota de issues incluído. #10 não deve ser encerrada com a mera especificação. Conferir no histórico Git os hashes e a criação efetiva dos commits.
 
+### 26/11/2026 — PostgreSQL de testes e primeira execução BDD
+
+- **Alterações:** esquema derivado do legado em `database/test-schema.sql`, scripts
+  de preparação/partida/parada/testes, README e integração Cucumber/JUnit Platform.
+  Automatizados 11 casos de clientes (RN-01/RN-02), usando serviços/repositórios
+  reais e PostgreSQL 17.12 local.
+- **Validação:** `mvn clean test` aprovado: 50 JUnit e 11 casos BDD executados,
+  61 aprovados, zero falhas/erros. Surefire descobre 270 itens e ignora 209 casos
+  BDD sem automação pelo filtro explícito. Partida/parada, recusa de banco
+  existente e limpeza dos registros de testes conferidas. Servidor parado ao final.
+- **Evidências:** [execução e limites](validacao/2026-11-26/README.md), XML e log.
+- **Pendências:** 209 casos BDD, regras de consumos/quitação, decisões financeiras,
+  testes de arquitetura, restrição a métodos estáticos e preparação/demonstração
+  do banco da aplicação. A aprovação do teste antigo de consumo ainda não
+  comprova aderência à regra esperada. Nenhum commit/push ou atualização remota.
+
+### 26/11/2026 — Opção por implementar estorno
+
+- **Decisão do usuário:** implementar estorno, exigindo estornar os recebimentos
+  mais recentes primeiro; rejeitar recebimento + desconto acima da dívida sem
+  alterar dados. Encerradas as duas consultas de regra de negócio.
+- **Justificativa:** permitir correção financeira rastreável, preservando o
+  pagamento original e revertendo também seus efeitos sobre consumos,
+  desconto e saldo. A alternativa de somente bloquear manutenção não foi a
+  opção escolhida pelo usuário.
+- **Base e mudança:** a Entrega 1 descrevia manutenção de pagamentos com quitação
+  não confirmada. A evolução foi registrada como decisão funcional nova em
+  [D-06](DECISOES_ENTREGA_2.md), com regras, limites e critérios de conclusão.
+- **Situação:** migração não destrutiva das tabelas de trilha aplicada às bases
+  locais; implementação em andamento. Testes e gravação do estorno ainda
+  precisam ser concluídos e registrados antes de declarar atendimento.
+- **Limites:** nenhum push ou material publicado; esta atualização documental
+  não representa aprovação dos testes de estorno.
+
 ### Modelo para as próximas atualizações
 
 ```markdown

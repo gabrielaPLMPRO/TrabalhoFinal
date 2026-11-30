@@ -1,0 +1,429 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< br.ucs:dante-squash >-------------------------
+[INFO] Building dante-squash 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ dante-squash ---
+[INFO] Copying 6 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ dante-squash ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ dante-squash ---
+[INFO] Copying 11 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ dante-squash ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ dante-squash ---
+[WARNING] useSystemClassLoader setting has no effect when not forking
+[WARNING] The parameter forkCount should likely not be 0. Forking a JVM for tests improves test accuracy. Ensure to have a <forkCount> >= 1.
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] Running br.ucs.dante.bdd.RunCucumberTest
+
+@US01 @clientes @RN01 @automatizado
+Cenário: Cadastrar cliente com os dados obrigatórios           # features/clientes.feature:12
+  Dado que o sistema está pronto para manter cadastros         # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei o nome "Ana Souza" sem informar um código  # br.ucs.dante.bdd.ClienteSteps.informarNome(java.lang.String)
+  Quando solicito o cadastro do cliente                        # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Então o cliente deve receber um código positivo disponível   # br.ucs.dante.bdd.ClienteSteps.codigoGerado()
+  E deve aparecer na consulta de clientes com o nome informado # br.ucs.dante.bdd.ClienteSteps.consultar()
+  E seus dados opcionais podem permanecer ausentes             # br.ucs.dante.bdd.ClienteSteps.opcionais()
+
+@US01 @clientes @RN01 @automatizado
+Esquema do Cenário: Validar o preenchimento e o tamanho do nome # features/clientes.feature:35
+  Dado que o sistema está pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que os demais dados do cliente são válidos               # br.ucs.dante.bdd.ClienteSteps.dadosValidos()
+  E que o nome informado corresponde a "ausente"                # br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)
+  Quando solicito o cadastro do cliente                         # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Então o cadastro deve ser "rejeitado"                         # br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)
+  E o motivo deve corresponder a "nome obrigatório"             # br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)
+
+@US01 @clientes @RN01 @automatizado
+Esquema do Cenário: Validar o preenchimento e o tamanho do nome # features/clientes.feature:36
+  Dado que o sistema está pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que os demais dados do cliente são válidos               # br.ucs.dante.bdd.ClienteSteps.dadosValidos()
+  E que o nome informado corresponde a "vazio"                  # br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)
+  Quando solicito o cadastro do cliente                         # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Então o cadastro deve ser "rejeitado"                         # br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)
+  E o motivo deve corresponder a "nome obrigatório"             # br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)
+
+@US01 @clientes @RN01 @automatizado
+Esquema do Cenário: Validar o preenchimento e o tamanho do nome # features/clientes.feature:37
+  Dado que o sistema está pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que os demais dados do cliente são válidos               # br.ucs.dante.bdd.ClienteSteps.dadosValidos()
+  E que o nome informado corresponde a "apenas espaços"         # br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)
+  Quando solicito o cadastro do cliente                         # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Então o cadastro deve ser "rejeitado"                         # br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)
+  E o motivo deve corresponder a "nome obrigatório"             # br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)
+
+@US01 @clientes @RN01 @automatizado
+Esquema do Cenário: Validar o preenchimento e o tamanho do nome # features/clientes.feature:38
+  Dado que o sistema está pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que os demais dados do cliente são válidos               # br.ucs.dante.bdd.ClienteSteps.dadosValidos()
+  E que o nome informado corresponde a "1 caractere não branco" # br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)
+  Quando solicito o cadastro do cliente                         # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Então o cadastro deve ser "aceito"                            # br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)
+  E o motivo deve corresponder a "dados válidos"                # br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)
+
+@US01 @clientes @RN01 @automatizado
+Esquema do Cenário: Validar o preenchimento e o tamanho do nome # features/clientes.feature:39
+  Dado que o sistema está pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que os demais dados do cliente são válidos               # br.ucs.dante.bdd.ClienteSteps.dadosValidos()
+  E que o nome informado corresponde a "50 caracteres válidos"  # br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)
+  Quando solicito o cadastro do cliente                         # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Então o cadastro deve ser "aceito"                            # br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)
+  E o motivo deve corresponder a "dados válidos"                # br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)
+
+@US01 @clientes @RN01 @automatizado
+Esquema do Cenário: Validar o preenchimento e o tamanho do nome # features/clientes.feature:40
+  Dado que o sistema está pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que os demais dados do cliente são válidos               # br.ucs.dante.bdd.ClienteSteps.dadosValidos()
+  E que o nome informado corresponde a "51 caracteres válidos"  # br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)
+  Quando solicito o cadastro do cliente                         # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Então o cadastro deve ser "rejeitado"                         # br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)
+  E o motivo deve corresponder a "nome acima de 50 caracteres"  # br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)
+
+@US01 @clientes @RN02 @automatizado
+Esquema do Cenário: Impedir exclusão de cliente com vínculos           # features/clientes.feature:104
+  Dado que o sistema está pronto para manter cadastros                 # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que existe um cliente com "consumo" associado                   # br.ucs.dante.bdd.ClienteSteps.associar(java.lang.String)
+  Quando confirmo sua exclusão                                         # br.ucs.dante.bdd.ClienteSteps.excluir()
+  Então a exclusão deve ser rejeitada por existência de vínculo        # br.ucs.dante.bdd.ClienteSteps.rejeitarExclusao()
+  E o cliente e seus registros associados devem permanecer inalterados # br.ucs.dante.bdd.ClienteSteps.preservar()
+
+@US01 @clientes @RN02 @automatizado
+Esquema do Cenário: Impedir exclusão de cliente com vínculos           # features/clientes.feature:105
+  Dado que o sistema está pronto para manter cadastros                 # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que existe um cliente com "pagamento" associado                 # br.ucs.dante.bdd.ClienteSteps.associar(java.lang.String)
+  Quando confirmo sua exclusão                                         # br.ucs.dante.bdd.ClienteSteps.excluir()
+  Então a exclusão deve ser rejeitada por existência de vínculo        # br.ucs.dante.bdd.ClienteSteps.rejeitarExclusao()
+  E o cliente e seus registros associados devem permanecer inalterados # br.ucs.dante.bdd.ClienteSteps.preservar()
+
+@US01 @clientes @RN02 @automatizado
+Esquema do Cenário: Impedir exclusão de cliente com vínculos           # features/clientes.feature:106
+  Dado que o sistema está pronto para manter cadastros                 # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que existe um cliente com "participação na sauna" associado     # br.ucs.dante.bdd.ClienteSteps.associar(java.lang.String)
+  Quando confirmo sua exclusão                                         # br.ucs.dante.bdd.ClienteSteps.excluir()
+  Então a exclusão deve ser rejeitada por existência de vínculo        # br.ucs.dante.bdd.ClienteSteps.rejeitarExclusao()
+  E o cliente e seus registros associados devem permanecer inalterados # br.ucs.dante.bdd.ClienteSteps.preservar()
+
+@US01 @clientes @RN02 @automatizado
+Esquema do Cenário: Impedir exclusão de cliente com vínculos           # features/clientes.feature:107
+  Dado que o sistema está pronto para manter cadastros                 # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que existe um cliente com "reserva de squash" associado         # br.ucs.dante.bdd.ClienteSteps.associar(java.lang.String)
+  Quando confirmo sua exclusão                                         # br.ucs.dante.bdd.ClienteSteps.excluir()
+  Então a exclusão deve ser rejeitada por existência de vínculo        # br.ucs.dante.bdd.ClienteSteps.rejeitarExclusao()
+  E o cliente e seus registros associados devem permanecer inalterados # br.ucs.dante.bdd.ClienteSteps.preservar()
+
+@US03 @consumos @automatizado
+Esquema do Cenário: Impedir edição manual de um consumo registrado # features/consumos.feature:110
+  Dado que o sistema está pronto para registrar consumos           # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados     # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo registrado como "não pago"            # br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)
+  Quando tento alterar manualmente seu "produto"                   # br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)
+  Então a alteração deve ser rejeitada                             # br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()
+  E o consumo deve conservar todos os dados anteriores             # br.ucs.dante.bdd.ConsumoSteps.preservar()
+
+@US03 @consumos @automatizado
+Esquema do Cenário: Impedir edição manual de um consumo registrado # features/consumos.feature:111
+  Dado que o sistema está pronto para registrar consumos           # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados     # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo registrado como "não pago"            # br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)
+  Quando tento alterar manualmente seu "quantidade"                # br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)
+  Então a alteração deve ser rejeitada                             # br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()
+  E o consumo deve conservar todos os dados anteriores             # br.ucs.dante.bdd.ConsumoSteps.preservar()
+
+@US03 @consumos @automatizado
+Esquema do Cenário: Impedir edição manual de um consumo registrado # features/consumos.feature:112
+  Dado que o sistema está pronto para registrar consumos           # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados     # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo registrado como "não pago"            # br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)
+  Quando tento alterar manualmente seu "valor"                     # br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)
+  Então a alteração deve ser rejeitada                             # br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()
+  E o consumo deve conservar todos os dados anteriores             # br.ucs.dante.bdd.ConsumoSteps.preservar()
+
+@US03 @consumos @automatizado
+Esquema do Cenário: Impedir edição manual de um consumo registrado # features/consumos.feature:113
+  Dado que o sistema está pronto para registrar consumos           # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados     # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo registrado como "não pago"            # br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)
+  Quando tento alterar manualmente seu "cliente"                   # br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)
+  Então a alteração deve ser rejeitada                             # br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()
+  E o consumo deve conservar todos os dados anteriores             # br.ucs.dante.bdd.ConsumoSteps.preservar()
+
+@US03 @consumos @automatizado
+Esquema do Cenário: Impedir edição manual de um consumo registrado # features/consumos.feature:114
+  Dado que o sistema está pronto para registrar consumos           # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados     # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo registrado como "não pago"            # br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)
+  Quando tento alterar manualmente seu "data"                      # br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)
+  Então a alteração deve ser rejeitada                             # br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()
+  E o consumo deve conservar todos os dados anteriores             # br.ucs.dante.bdd.ConsumoSteps.preservar()
+
+@US03 @consumos @automatizado
+Esquema do Cenário: Impedir edição manual de um consumo registrado # features/consumos.feature:115
+  Dado que o sistema está pronto para registrar consumos           # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados     # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo registrado como "não pago"            # br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)
+  Quando tento alterar manualmente seu "sequência"                 # br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)
+  Então a alteração deve ser rejeitada                             # br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()
+  E o consumo deve conservar todos os dados anteriores             # br.ucs.dante.bdd.ConsumoSteps.preservar()
+
+@US03 @consumos @automatizado
+Esquema do Cenário: Impedir edição manual de um consumo registrado # features/consumos.feature:116
+  Dado que o sistema está pronto para registrar consumos           # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados     # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo registrado como "não pago"            # br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)
+  Quando tento alterar manualmente seu "situação"                  # br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)
+  Então a alteração deve ser rejeitada                             # br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()
+  E o consumo deve conservar todos os dados anteriores             # br.ucs.dante.bdd.ConsumoSteps.preservar()
+
+@US03 @consumos @automatizado
+Esquema do Cenário: Impedir edição manual de um consumo registrado # features/consumos.feature:117
+  Dado que o sistema está pronto para registrar consumos           # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados     # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo registrado como "pago"                # br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)
+  Quando tento alterar manualmente seu "valor"                     # br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)
+  Então a alteração deve ser rejeitada                             # br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()
+  E o consumo deve conservar todos os dados anteriores             # br.ucs.dante.bdd.ConsumoSteps.preservar()
+
+@US03 @consumos @automatizado
+Esquema do Cenário: Impedir edição manual de um consumo registrado # features/consumos.feature:118
+  Dado que o sistema está pronto para registrar consumos           # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados     # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo registrado como "pago"                # br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)
+  Quando tento alterar manualmente seu "situação"                  # br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)
+  Então a alteração deve ser rejeitada                             # br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()
+  E o consumo deve conservar todos os dados anteriores             # br.ucs.dante.bdd.ConsumoSteps.preservar()
+
+@US03 @consumos @automatizado
+Cenário: Impedir exclusão de consumo pago                      # features/consumos.feature:121
+  Dado que o sistema está pronto para registrar consumos       # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo pago                              # br.ucs.dante.bdd.ConsumoSteps.pago()
+  Quando confirmo a exclusão desse consumo                     # br.ucs.dante.bdd.ConsumoSteps.excluir()
+  Então a exclusão deve ser rejeitada por consumo já pago      # br.ucs.dante.bdd.ConsumoSteps.rejeitarExclusao()
+  E o consumo deve permanecer registrado como pago             # br.ucs.dante.bdd.ConsumoSteps.preservarPago()
+
+@US03 @consumos @automatizado
+Cenário: Excluir consumo não pago sem vínculos de sauna        # features/consumos.feature:128
+  Dado que o sistema está pronto para registrar consumos       # br.ucs.dante.bdd.ConsumoSteps.preparar()
+  E que existe um cliente comum e um produto comum cadastrados # br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()
+  Dado que existe um consumo não pago sem vínculos de sauna    # br.ucs.dante.bdd.ConsumoSteps.naoPago()
+  Quando confirmo a exclusão desse consumo                     # br.ucs.dante.bdd.ConsumoSteps.excluir()
+  Então ele não deve mais ser encontrado na consulta           # br.ucs.dante.bdd.ConsumoSteps.removido()
+
+@US02 @produtos @automatizado
+Cenário: Cadastrar produto com código automático                         # features/produtos.feature:12
+  Dado que o sistema está pronto para manter cadastros                   # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei descrição "Água", unidade "UN" e preço de 5,00 reais # br.ucs.dante.bdd.ProdutoSteps.informar(java.lang.String,java.lang.String)
+  E que não informei um código de produto                                # br.ucs.dante.bdd.ProdutoSteps.codigoAutomatico()
+  Quando solicito o cadastro do produto                                  # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o produto deve receber um código positivo disponível             # br.ucs.dante.bdd.ProdutoSteps.codigo()
+  E deve aparecer nas consultas com os dados informados                  # br.ucs.dante.bdd.ProdutoSteps.consultar()
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                       # features/produtos.feature:34
+  Dado que o sistema está pronto para manter cadastros                    # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto com os demais dados válidos                # br.ucs.dante.bdd.ProdutoSteps.valido()
+  E que o campo do produto "código" contém "0"                            # br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)
+  Quando solicito o cadastro do produto                                   # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o cadastro do produto deve ser "rejeitado"                        # br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)
+  E o motivo do produto deve corresponder a "código positivo obrigatório" # br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                       # features/produtos.feature:35
+  Dado que o sistema está pronto para manter cadastros                    # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto com os demais dados válidos                # br.ucs.dante.bdd.ProdutoSteps.valido()
+  E que o campo do produto "código" contém "-1"                           # br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)
+  Quando solicito o cadastro do produto                                   # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o cadastro do produto deve ser "rejeitado"                        # br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)
+  E o motivo do produto deve corresponder a "código positivo obrigatório" # br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                      # features/produtos.feature:36
+  Dado que o sistema está pronto para manter cadastros                   # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto com os demais dados válidos               # br.ucs.dante.bdd.ProdutoSteps.valido()
+  E que o campo do produto "código" contém "letras"                      # br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)
+  Quando solicito o cadastro do produto                                  # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o cadastro do produto deve ser "rejeitado"                       # br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)
+  E o motivo do produto deve corresponder a "código inteiro obrigatório" # br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                 # features/produtos.feature:37
+  Dado que o sistema está pronto para manter cadastros              # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto com os demais dados válidos          # br.ucs.dante.bdd.ProdutoSteps.valido()
+  E que o campo do produto "descrição" contém "ausente"             # br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)
+  Quando solicito o cadastro do produto                             # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o cadastro do produto deve ser "rejeitado"                  # br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)
+  E o motivo do produto deve corresponder a "descrição obrigatória" # br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                 # features/produtos.feature:38
+  Dado que o sistema está pronto para manter cadastros              # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto com os demais dados válidos          # br.ucs.dante.bdd.ProdutoSteps.valido()
+  E que o campo do produto "descrição" contém "vazio"               # br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)
+  Quando solicito o cadastro do produto                             # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o cadastro do produto deve ser "rejeitado"                  # br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)
+  E o motivo do produto deve corresponder a "descrição obrigatória" # br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                 # features/produtos.feature:39
+  Dado que o sistema está pronto para manter cadastros              # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto com os demais dados válidos          # br.ucs.dante.bdd.ProdutoSteps.valido()
+  E que o campo do produto "descrição" contém "apenas espaços"      # br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)
+  Quando solicito o cadastro do produto                             # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o cadastro do produto deve ser "rejeitado"                  # br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)
+  E o motivo do produto deve corresponder a "descrição obrigatória" # br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                    # features/produtos.feature:40
+  Dado que o sistema está pronto para manter cadastros                 # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto com os demais dados válidos             # br.ucs.dante.bdd.ProdutoSteps.valido()
+  E que o campo do produto "descrição" contém "100 caracteres válidos" # br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)
+  Quando solicito o cadastro do produto                                # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o cadastro do produto deve ser "aceito"                        # br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)
+  E o motivo do produto deve corresponder a "dados válidos"            # br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                             # features/produtos.feature:41
+  Dado que o sistema está pronto para manter cadastros                          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto com os demais dados válidos                      # br.ucs.dante.bdd.ProdutoSteps.valido()
+  E que o campo do produto "descrição" contém "101 caracteres válidos"          # br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)
+  Quando solicito o cadastro do produto                                         # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o cadastro do produto deve ser "rejeitado"                              # br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)
+  E o motivo do produto deve corresponder a "descrição acima de 100 caracteres" # br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum               # features/produtos.feature:42
+  Dado que o sistema está pronto para manter cadastros            # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto com os demais dados válidos        # br.ucs.dante.bdd.ProdutoSteps.valido()
+  E que o campo do produto "unidade" contém "ausente"             # br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)
+  Quando solicito o cadastro do produto                           # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o cadastro do produto deve ser "rejeitado"                # br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)
+  E o motivo do produto deve corresponder a "unidade obrigatória" # br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum               # features/produtos.feature:43
+  Dado que o sistema está pronto para manter cadastros            # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto com os demais dados válidos        # br.ucs.dante.bdd.ProdutoSteps.valido()
+  E que o campo do produto "unidade" contém "vazio"               # br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)
+  Quando solicito o cadastro do produto                           # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o cadastro do produto deve ser "rejeitado"                # br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)
+  E o motivo do produto deve corresponder a "unidade obrigatória" # br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum               # features/produtos.feature:44
+  Dado que o sistema está pronto para manter cadastros            # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto com os demais dados válidos        # br.ucs.dante.bdd.ProdutoSteps.valido()
+  E que o campo do produto "unidade" contém "apenas espaços"      # br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)
+  Quando solicito o cadastro do produto                           # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o cadastro do produto deve ser "rejeitado"                # br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)
+  E o motivo do produto deve corresponder a "unidade obrigatória" # br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                  # features/produtos.feature:45
+  Dado que o sistema está pronto para manter cadastros               # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto com os demais dados válidos           # br.ucs.dante.bdd.ProdutoSteps.valido()
+  E que o campo do produto "unidade" contém "100 caracteres válidos" # br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)
+  Quando solicito o cadastro do produto                              # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o cadastro do produto deve ser "aceito"                      # br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)
+  E o motivo do produto deve corresponder a "dados válidos"          # br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                           # features/produtos.feature:46
+  Dado que o sistema está pronto para manter cadastros                        # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto com os demais dados válidos                    # br.ucs.dante.bdd.ProdutoSteps.valido()
+  E que o campo do produto "unidade" contém "101 caracteres válidos"          # br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)
+  Quando solicito o cadastro do produto                                       # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o cadastro do produto deve ser "rejeitado"                            # br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)
+  E o motivo do produto deve corresponder a "unidade acima de 100 caracteres" # br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum             # features/produtos.feature:47
+  Dado que o sistema está pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto com os demais dados válidos      # br.ucs.dante.bdd.ProdutoSteps.valido()
+  E que o campo do produto "preço" contém "ausente"             # br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)
+  Quando solicito o cadastro do produto                         # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o cadastro do produto deve ser "rejeitado"              # br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)
+  E o motivo do produto deve corresponder a "preço obrigatório" # br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum            # features/produtos.feature:48
+  Dado que o sistema está pronto para manter cadastros         # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto com os demais dados válidos     # br.ucs.dante.bdd.ProdutoSteps.valido()
+  E que o campo do produto "preço" contém "texto não numérico" # br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)
+  Quando solicito o cadastro do produto                        # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o cadastro do produto deve ser "rejeitado"             # br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)
+  E o motivo do produto deve corresponder a "preço inválido"   # br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum          # features/produtos.feature:49
+  Dado que o sistema está pronto para manter cadastros       # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto com os demais dados válidos   # br.ucs.dante.bdd.ProdutoSteps.valido()
+  E que o campo do produto "preço" contém "valor não finito" # br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)
+  Quando solicito o cadastro do produto                      # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o cadastro do produto deve ser "rejeitado"           # br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)
+  E o motivo do produto deve corresponder a "preço inválido" # br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                          # features/produtos.feature:50
+  Dado que o sistema está pronto para manter cadastros                       # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto com os demais dados válidos                   # br.ucs.dante.bdd.ProdutoSteps.valido()
+  E que o campo do produto "preço" contém "-0,01"                            # br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)
+  Quando solicito o cadastro do produto                                      # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o cadastro do produto deve ser "rejeitado"                           # br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)
+  E o motivo do produto deve corresponder a "preço não negativo obrigatório" # br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum         # features/produtos.feature:51
+  Dado que o sistema está pronto para manter cadastros      # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto com os demais dados válidos  # br.ucs.dante.bdd.ProdutoSteps.valido()
+  E que o campo do produto "preço" contém "0,00"            # br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)
+  Quando solicito o cadastro do produto                     # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o cadastro do produto deve ser "aceito"             # br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)
+  E o motivo do produto deve corresponder a "dados válidos" # br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)
+
+@US02 @produtos @automatizado
+Cenário: Rejeitar solicitação sem dados de produto                     # features/produtos.feature:54
+  Dado que o sistema está pronto para manter cadastros                 # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Quando solicito o cadastro sem fornecer dados de produto             # br.ucs.dante.bdd.ProdutoSteps.semDados()
+  Então o cadastro deve ser rejeitado por ausência de dados de produto # br.ucs.dante.bdd.ProdutoSteps.rejeitarAusencia()
+  E nenhum produto deve ser criado                                     # br.ucs.dante.bdd.ProdutoSteps.nenhumProduto()
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Aceitar os separadores decimais documentados     # features/produtos.feature:67
+  Dado que o sistema está pronto para manter cadastros               # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto válido com preço escrito como "12,50" # br.ucs.dante.bdd.ProdutoSteps.separador(java.lang.String)
+  Quando solicito o cadastro do produto                              # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o preço registrado deve ser de 12,50 reais                   # br.ucs.dante.bdd.ProdutoSteps.precoConsultado()
+
+@US02 @produtos @automatizado
+Esquema do Cenário: Aceitar os separadores decimais documentados     # features/produtos.feature:68
+  Dado que o sistema está pronto para manter cadastros               # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei um produto válido com preço escrito como "12.50" # br.ucs.dante.bdd.ProdutoSteps.separador(java.lang.String)
+  Quando solicito o cadastro do produto                              # br.ucs.dante.bdd.ProdutoSteps.cadastrar()
+  Então o preço registrado deve ser de 12,50 reais                   # br.ucs.dante.bdd.ProdutoSteps.precoConsultado()
+
+@US02 @produtos @automatizado
+Cenário: Impedir exclusão de produto com consumo                # features/produtos.feature:100
+  Dado que o sistema está pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que existe um consumo associado ao produto 50            # br.ucs.dante.bdd.ProdutoSteps.vinculo()
+  Quando confirmo a exclusão do produto 50                      # br.ucs.dante.bdd.ProdutoSteps.excluir()
+  Então a exclusão deve ser rejeitada por existência de consumo # br.ucs.dante.bdd.ProdutoSteps.rejeitarExclusao()
+  E o produto e o consumo devem permanecer registrados          # br.ucs.dante.bdd.ProdutoSteps.preservar()
+[WARNING] Tests run: 220, Failures: 0, Errors: 0, Skipped: 175, Time elapsed: 19.23 s -- in br.ucs.dante.bdd.RunCucumberTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[WARNING] Tests run: 220, Failures: 0, Errors: 0, Skipped: 175
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  21.335 s
+[INFO] Finished at: 2026-11-26T21:13:55-03:00
+[INFO] ------------------------------------------------------------------------

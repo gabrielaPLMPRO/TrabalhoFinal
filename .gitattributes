@@ -1,0 +1,7 @@
+# Preserve os bytes dos materiais exportados, inclusive PDFs sem bytes NUL.
+*.pdf binary
+*.zip binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.jpeg binary

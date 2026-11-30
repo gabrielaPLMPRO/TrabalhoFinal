@@ -1,5 +1,19 @@
 # Correções e justificativas perante a Entrega 1
 
+> Decisão funcional posterior de 26/11/2026: o usuário optou por implementar
+> estorno de recebimentos, na ordem inversa de confirmação, e rejeitar
+> excedentes sem alterar dados. A justificativa e os critérios estão em
+> [D-06](DECISOES_ENTREGA_2.md#d-06---estorno-e-excedente-confirmados-pelo-usuário).
+> A implementação foi validada: [130 testes, incluindo 57 BDD](validacao/2026-11-26-validacao-final/README.md)
+> e [fluxo gráfico com PostgreSQL](validacao/2026-11-26-fluxo-completo/README.md).
+> Os registros de pendências e totais abaixo são históricos.
+
+> Atualização de 26/11/2026: PostgreSQL de testes preparado e suíte com 50 JUnit
+> e 11 casos BDD aprovada (61 executados). Avanço de CJ-02/CJ-03/CJ-04/CJ-09/CJ-12;
+> a automação integral, as quatro categorias completas e a distribuição da
+> aplicação continuam pendentes. Consulte as
+> [evidências desta retomada](validacao/2026-11-26/README.md).
+
 ## Metadados
 
 - Data: 18/11/2026.

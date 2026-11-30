@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="10.235" tests="22" skipped="0" failures="0" errors="0">
+<testcase classname="Manter clientes" name="Cadastrar cliente com os dados obrigatórios" time="0.669">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que informei o nome "Ana Souza" sem informar um código.................passed
+Quando solicito o cadastro do cliente.......................................passed
+Então o cliente deve receber um código positivo disponível..................passed
+E deve aparecer na consulta de clientes com o nome informado................passed
+E seus dados opcionais podem permanecer ausentes............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Validar o preenchimento e o tamanho do nome - #1.1" time="0.27">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que os demais dados do cliente são válidos.............................passed
+E que o nome informado corresponde a "ausente"..............................passed
+Quando solicito o cadastro do cliente.......................................passed
+Então o cadastro deve ser "rejeitado".......................................passed
+E o motivo deve corresponder a "nome obrigatório"...........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Validar o preenchimento e o tamanho do nome - #1.2" time="0.281">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que os demais dados do cliente são válidos.............................passed
+E que o nome informado corresponde a "vazio"................................passed
+Quando solicito o cadastro do cliente.......................................passed
+Então o cadastro deve ser "rejeitado".......................................passed
+E o motivo deve corresponder a "nome obrigatório"...........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Validar o preenchimento e o tamanho do nome - #1.3" time="0.233">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que os demais dados do cliente são válidos.............................passed
+E que o nome informado corresponde a "apenas espaços".......................passed
+Quando solicito o cadastro do cliente.......................................passed
+Então o cadastro deve ser "rejeitado".......................................passed
+E o motivo deve corresponder a "nome obrigatório"...........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Validar o preenchimento e o tamanho do nome - #1.4" time="0.352">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que os demais dados do cliente são válidos.............................passed
+E que o nome informado corresponde a "1 caractere não branco"...............passed
+Quando solicito o cadastro do cliente.......................................passed
+Então o cadastro deve ser "aceito"..........................................passed
+E o motivo deve corresponder a "dados válidos"..............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Validar o preenchimento e o tamanho do nome - #1.5" time="0.57">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que os demais dados do cliente são válidos.............................passed
+E que o nome informado corresponde a "50 caracteres válidos"................passed
+Quando solicito o cadastro do cliente.......................................passed
+Então o cadastro deve ser "aceito"..........................................passed
+E o motivo deve corresponder a "dados válidos"..............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Validar o preenchimento e o tamanho do nome - #1.6" time="0.115">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que os demais dados do cliente são válidos.............................passed
+E que o nome informado corresponde a "51 caracteres válidos"................passed
+Quando solicito o cadastro do cliente.......................................passed
+Então o cadastro deve ser "rejeitado".......................................passed
+E o motivo deve corresponder a "nome acima de 50 caracteres"................passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Impedir exclusão de cliente com vínculos - #1.1" time="0.708">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que existe um cliente com "consumo" associado..........................passed
+Quando confirmo sua exclusão................................................passed
+Então a exclusão deve ser rejeitada por existência de vínculo...............passed
+E o cliente e seus registros associados devem permanecer inalterados........passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Impedir exclusão de cliente com vínculos - #1.2" time="0.768">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que existe um cliente com "pagamento" associado........................passed
+Quando confirmo sua exclusão................................................passed
+Então a exclusão deve ser rejeitada por existência de vínculo...............passed
+E o cliente e seus registros associados devem permanecer inalterados........passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Impedir exclusão de cliente com vínculos - #1.3" time="0.381">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que existe um cliente com "participação na sauna" associado............passed
+Quando confirmo sua exclusão................................................passed
+Então a exclusão deve ser rejeitada por existência de vínculo...............passed
+E o cliente e seus registros associados devem permanecer inalterados........passed
+]]></system-out>
+</testcase>
+<testcase classname="Manter clientes" name="Impedir exclusão de cliente com vínculos - #1.4" time="0.702">
+<system-out><![CDATA[
+Dado que o sistema está pronto para manter cadastros........................passed
+Dado que existe um cliente com "reserva de squash" associado................passed
+Quando confirmo sua exclusão................................................passed
+Então a exclusão deve ser rejeitada por existência de vínculo...............passed
+E o cliente e seus registros associados devem permanecer inalterados........passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir edição manual de um consumo registrado - #1.1" time="0.522">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo registrado como "não pago".......................passed
+Quando tento alterar manualmente seu "produto"..............................passed
+Então a alteração deve ser rejeitada........................................passed
+E o consumo deve conservar todos os dados anteriores........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir edição manual de um consumo registrado - #1.2" time="0.51">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo registrado como "não pago".......................passed
+Quando tento alterar manualmente seu "quantidade"...........................passed
+Então a alteração deve ser rejeitada........................................passed
+E o consumo deve conservar todos os dados anteriores........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir edição manual de um consumo registrado - #1.3" time="0.389">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo registrado como "não pago".......................passed
+Quando tento alterar manualmente seu "valor"................................passed
+Então a alteração deve ser rejeitada........................................passed
+E o consumo deve conservar todos os dados anteriores........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir edição manual de um consumo registrado - #1.4" time="0.23">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo registrado como "não pago".......................passed
+Quando tento alterar manualmente seu "cliente"..............................passed
+Então a alteração deve ser rejeitada........................................passed
+E o consumo deve conservar todos os dados anteriores........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir edição manual de um consumo registrado - #1.5" time="0.193">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo registrado como "não pago".......................passed
+Quando tento alterar manualmente seu "data".................................passed
+Então a alteração deve ser rejeitada........................................passed
+E o consumo deve conservar todos os dados anteriores........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir edição manual de um consumo registrado - #1.6" time="0.326">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo registrado como "não pago".......................passed
+Quando tento alterar manualmente seu "sequência"............................passed
+Então a alteração deve ser rejeitada........................................passed
+E o consumo deve conservar todos os dados anteriores........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir edição manual de um consumo registrado - #1.7" time="0.547">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo registrado como "não pago".......................passed
+Quando tento alterar manualmente seu "situação".............................passed
+Então a alteração deve ser rejeitada........................................passed
+E o consumo deve conservar todos os dados anteriores........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir edição manual de um consumo registrado - #1.8" time="0.503">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo registrado como "pago"...........................passed
+Quando tento alterar manualmente seu "valor"................................passed
+Então a alteração deve ser rejeitada........................................passed
+E o consumo deve conservar todos os dados anteriores........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir edição manual de um consumo registrado - #1.9" time="0.519">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo registrado como "pago"...........................passed
+Quando tento alterar manualmente seu "situação".............................passed
+Então a alteração deve ser rejeitada........................................passed
+E o consumo deve conservar todos os dados anteriores........................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Impedir exclusão de consumo pago" time="0.765">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo pago.............................................passed
+Quando confirmo a exclusão desse consumo....................................passed
+Então a exclusão deve ser rejeitada por consumo já pago.....................passed
+E o consumo deve permanecer registrado como pago............................passed
+]]></system-out>
+</testcase>
+<testcase classname="Registrar e preservar consumos" name="Excluir consumo não pago sem vínculos de sauna" time="0.339">
+<system-out><![CDATA[
+Dado que o sistema está pronto para registrar consumos......................passed
+E que existe um cliente comum e um produto comum cadastrados................passed
+Dado que existe um consumo não pago sem vínculos de sauna...................passed
+Quando confirmo a exclusão desse consumo....................................passed
+Então ele não deve mais ser encontrado na consulta..........................passed
+]]></system-out>
+</testcase>
+</testsuite>

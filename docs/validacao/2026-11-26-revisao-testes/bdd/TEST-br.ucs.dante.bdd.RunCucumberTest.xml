@@ -1,0 +1,1126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.ucs.dante.bdd.RunCucumberTest" time="19.225" tests="220" errors="0" skipped="175" failures="0">
+  <properties>
+    <property name="java.specification.version" value="25"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\Users\guiba\Documents\TrabalhoFinal\.tools\apache-maven-3.9.16\boot\plexus-classworlds-2.11.0.jar"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="America/Sao_Paulo"/>
+    <property name="maven.conf" value="C:\Users\guiba\Documents\TrabalhoFinal\.tools\apache-maven-3.9.16/conf"/>
+    <property name="java.vm.specification.version" value="25"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="BR"/>
+    <property name="sun.boot.library.path" value="C:\Users\guiba\AppData\Local\Programs\Eclipse Adoptium\jdk-25.0.4.7-hotspot\bin"/>
+    <property name="sun.java.command" value="org.codehaus.plexus.classworlds.launcher.Launcher -B -Dtest=RunCucumberTest test"/>
+    <property name="guice_custom_class_loading" value="CHILD"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="maven.home" value="C:\Users\guiba\Documents\TrabalhoFinal\.tools\apache-maven-3.9.16"/>
+    <property name="test" value="RunCucumberTest"/>
+    <property name="surefire.test.class.path" value="C:\Users\guiba\Documents\TrabalhoFinal\target\test-classes;C:\Users\guiba\Documents\TrabalhoFinal\target\classes;C:\Users\guiba\.m2\repository\com\tngtech\archunit\archunit\1.3.0\archunit-1.3.0.jar;C:\Users\guiba\.m2\repository\org\slf4j\slf4j-api\2.0.12\slf4j-api-2.0.12.jar;C:\Users\guiba\.m2\repository\io\cucumber\cucumber-java\7.20.1\cucumber-java-7.20.1.jar;C:\Users\guiba\.m2\repository\io\cucumber\cucumber-core\7.20.1\cucumber-core-7.20.1.jar;C:\Users\guiba\.m2\repository\io\cucumber\cucumber-gherkin\7.20.1\cucumber-gherkin-7.20.1.jar;C:\Users\guiba\.m2\repository\io\cucumber\cucumber-gherkin-messages\7.20.1\cucumber-gherkin-messages-7.20.1.jar;C:\Users\guiba\.m2\repository\io\cucumber\gherkin\28.0.0\gherkin-28.0.0.jar;C:\Users\guiba\.m2\repository\io\cucumber\messages\24.1.0\messages-24.1.0.jar;C:\Users\guiba\.m2\repository\io\cucumber\testng-xml-formatter\0.2.0\testng-xml-formatter-0.2.0.jar;C:\Users\guiba\.m2\repository\io\cucumber\query\12.2.0\query-12.2.0.jar;C:\Users\guiba\.m2\repository\io\cucumber\tag-expressions\6.1.0\tag-expressions-6.1.0.jar;C:\Users\guiba\.m2\repository\io\cucumber\cucumber-expressions\17.1.0\cucumber-expressions-17.1.0.jar;C:\Users\guiba\.m2\repository\io\cucumber\datatable\7.20.1\datatable-7.20.1.jar;C:\Users\guiba\.m2\repository\io\cucumber\cucumber-plugin\7.20.1\cucumber-plugin-7.20.1.jar;C:\Users\guiba\.m2\repository\io\cucumber\docstring\7.20.1\docstring-7.20.1.jar;C:\Users\guiba\.m2\repository\io\cucumber\html-formatter\21.7.0\html-formatter-21.7.0.jar;C:\Users\guiba\.m2\repository\io\cucumber\junit-xml-formatter\0.5.0\junit-xml-formatter-0.5.0.jar;C:\Users\guiba\.m2\repository\io\cucumber\ci-environment\10.0.1\ci-environment-10.0.1.jar;C:\Users\guiba\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\guiba\.m2\repository\io\cucumber\cucumber-junit-platform-engine\7.20.1\cucumber-junit-platform-engine-7.20.1.jar;C:\Users\guiba\.m2\repository\org\junit\platform\junit-platform-engine\1.11.4\junit-platform-engine-1.11.4.jar;C:\Users\guiba\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\guiba\.m2\repository\org\junit\platform\junit-platform-commons\1.11.4\junit-platform-commons-1.11.4.jar;C:\Users\guiba\.m2\repository\org\junit\platform\junit-platform-suite\1.11.4\junit-platform-suite-1.11.4.jar;C:\Users\guiba\.m2\repository\org\junit\platform\junit-platform-suite-api\1.11.4\junit-platform-suite-api-1.11.4.jar;C:\Users\guiba\.m2\repository\org\junit\platform\junit-platform-suite-engine\1.11.4\junit-platform-suite-engine-1.11.4.jar;C:\Users\guiba\.m2\repository\org\junit\platform\junit-platform-suite-commons\1.11.4\junit-platform-suite-commons-1.11.4.jar;C:\Users\guiba\.m2\repository\org\junit\platform\junit-platform-launcher\1.11.4\junit-platform-launcher-1.11.4.jar;C:\Users\guiba\.m2\repository\org\openjfx\javafx-controls\21.0.11\javafx-controls-21.0.11.jar;C:\Users\guiba\.m2\repository\org\openjfx\javafx-controls\21.0.11\javafx-controls-21.0.11-win.jar;C:\Users\guiba\.m2\repository\org\openjfx\javafx-graphics\21.0.11\javafx-graphics-21.0.11.jar;C:\Users\guiba\.m2\repository\org\openjfx\javafx-graphics\21.0.11\javafx-graphics-21.0.11-win.jar;C:\Users\guiba\.m2\repository\org\openjfx\javafx-base\21.0.11\javafx-base-21.0.11.jar;C:\Users\guiba\.m2\repository\org\openjfx\javafx-base\21.0.11\javafx-base-21.0.11-win.jar;C:\Users\guiba\.m2\repository\org\openjfx\javafx-fxml\21.0.11\javafx-fxml-21.0.11.jar;C:\Users\guiba\.m2\repository\org\openjfx\javafx-fxml\21.0.11\javafx-fxml-21.0.11-win.jar;C:\Users\guiba\.m2\repository\org\postgresql\postgresql\42.7.4\postgresql-42.7.4.jar;C:\Users\guiba\.m2\repository\org\checkerframework\checker-qual\3.42.0\checker-qual-3.42.0.jar;C:\Users\guiba\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.4\junit-jupiter-5.11.4.jar;C:\Users\guiba\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.4\junit-jupiter-api-5.11.4.jar;C:\Users\guiba\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.4\junit-jupiter-params-5.11.4.jar;C:\Users\guiba\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.4\junit-jupiter-engine-5.11.4.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\guiba"/>
+    <property name="user.language" value="pt"/>
+    <property name="sun.stderr.encoding" value="UTF-8"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="jansi.mode" value="strip"/>
+    <property name="java.version.date" value="2026-07-21"/>
+    <property name="java.home" value="C:\Users\guiba\AppData\Local\Programs\Eclipse Adoptium\jdk-25.0.4.7-hotspot"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Users\guiba\Documents\TrabalhoFinal"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="sun.stdout.encoding" value="UTF-8"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="25.0.4+7-LTS"/>
+    <property name="user.name" value="guiba"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="guice.disable.misplaced.annotation.check" value="true"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-25.0.4+7"/>
+    <property name="localRepository" value="C:\Users\guiba\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\guiba\AppData\Local\Temp\"/>
+    <property name="java.version" value="25.0.4"/>
+    <property name="user.dir" value="C:\Users\guiba\Documents\TrabalhoFinal"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="maven.multiModuleProjectDirectory" value="C:\Users\guiba\Documents\TrabalhoFinal"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Users\guiba\AppData\Local\Programs\Eclipse Adoptium\jdk-25.0.4.7-hotspot\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\Users\guiba\.codex\tmp\arg0-windows\codex-arg0wNUUgf;C:\Users\guiba\AppData\Roaming\npm\node_modules\@openai\codex\node_modules\@openai\codex-win32-x64\vendor\x86_64-pc-windows-msvc\codex-path;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Git\cmd;C:\Program Files\nodejs\;C:\Program Files\WSL\;C:\Users\guiba\.local\bin;C:\Users\guiba\AppData\Local\Programs\Eclipse Adoptium\jdk-25.0.4.7-hotspot\bin;C:\Users\guiba\AppData\Local\Microsoft\WindowsApps;C:\Users\guiba\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\guiba\AppData\Roaming\npm;C:\Users\guiba\AppData\Local\Python\bin;C:\Users\guiba\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="25.0.4+7-LTS"/>
+    <property name="stdin.encoding" value="cp437"/>
+    <property name="classworlds.conf" value="C:\Users\guiba\Documents\TrabalhoFinal\.tools\apache-maven-3.9.16\bin\m2.conf"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="library.jansi.path" value="C:\Users\guiba\Documents\TrabalhoFinal\.tools\apache-maven-3.9.16\lib\jansi-native"/>
+    <property name="java.class.version" value="69.0"/>
+  </properties>
+  <testcase name="Recuperar os dados a partir de uma cópia de segurança - Gerar cópia de segurança conforme o formato acordado" classname="Recuperar os dados a partir de uma cópia de segurança" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Recuperar os dados a partir de uma cópia de segurança - Restaurar cópia válida em ambiente de verificação" classname="Recuperar os dados a partir de uma cópia de segurança" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Recuperar os dados a partir de uma cópia de segurança - Não informar sucesso quando a restauração falhar" classname="Recuperar os dados a partir de uma cópia de segurança" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Cadastrar cliente com os dados obrigatórios" classname="Manter clientes" time="0.854">
+    <system-out><![CDATA[
+@US01 @clientes @RN01 @automatizado
+Cenário: Cadastrar cliente com os dados obrigatórios           &amp#27;[90m# features/clientes.feature:12&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m         &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei o nome &amp#27;[0m&amp#27;[32m&amp#27;[1m"Ana Souza"&amp#27;[0m&amp#27;[32m sem informar um código&amp#27;[0m  &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.informarNome(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do cliente&amp#27;[0m                        &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cliente deve receber um código positivo disponível&amp#27;[0m   &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.codigoGerado()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mdeve aparecer na consulta de clientes com o nome informado&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.consultar()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mseus dados opcionais podem permanecer ausentes&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.opcionais()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter clientes - Cadastrar com código informado disponível" classname="Manter clientes" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Rejeitar solicitação sem dados de cliente" classname="Manter clientes" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Não sobrescrever cliente durante um novo cadastro" classname="Manter clientes" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Atualizar cliente consultado" classname="Manter clientes" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Preservar o código do cliente em edição" classname="Manter clientes" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Direcionar o atendimento após uma consulta" classname="Manter clientes" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Limpar os dados para novo atendimento" classname="Manter clientes" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Não confirmar cadastro que não foi gravado" classname="Manter clientes" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Validar o preenchimento e o tamanho do nome - Exemplos - Example #1.1" classname="Manter clientes - Validar o preenchimento e o tamanho do nome - Exemplos" time="0.261">
+    <system-out><![CDATA[
+@US01 @clientes @RN01 @automatizado
+Esquema do Cenário: Validar o preenchimento e o tamanho do nome &amp#27;[90m# features/clientes.feature:35&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m          &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque os demais dados do cliente são válidos&amp#27;[0m               &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.dadosValidos()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o nome informado corresponde a &amp#27;[0m&amp#27;[32m&amp#27;[1m"ausente"&amp#27;[0m                &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do cliente&amp#27;[0m                         &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m                         &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"nome obrigatório"&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter clientes - Validar o preenchimento e o tamanho do nome - Exemplos - Example #1.2" classname="Manter clientes - Validar o preenchimento e o tamanho do nome - Exemplos" time="0.257">
+    <system-out><![CDATA[
+@US01 @clientes @RN01 @automatizado
+Esquema do Cenário: Validar o preenchimento e o tamanho do nome &amp#27;[90m# features/clientes.feature:36&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m          &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque os demais dados do cliente são válidos&amp#27;[0m               &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.dadosValidos()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o nome informado corresponde a &amp#27;[0m&amp#27;[32m&amp#27;[1m"vazio"&amp#27;[0m                  &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do cliente&amp#27;[0m                         &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m                         &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"nome obrigatório"&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter clientes - Validar o preenchimento e o tamanho do nome - Exemplos - Example #1.3" classname="Manter clientes - Validar o preenchimento e o tamanho do nome - Exemplos" time="0.258">
+    <system-out><![CDATA[
+@US01 @clientes @RN01 @automatizado
+Esquema do Cenário: Validar o preenchimento e o tamanho do nome &amp#27;[90m# features/clientes.feature:37&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m          &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque os demais dados do cliente são válidos&amp#27;[0m               &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.dadosValidos()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o nome informado corresponde a &amp#27;[0m&amp#27;[32m&amp#27;[1m"apenas espaços"&amp#27;[0m         &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do cliente&amp#27;[0m                         &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m                         &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"nome obrigatório"&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter clientes - Validar o preenchimento e o tamanho do nome - Exemplos - Example #1.4" classname="Manter clientes - Validar o preenchimento e o tamanho do nome - Exemplos" time="0.412">
+    <system-out><![CDATA[
+@US01 @clientes @RN01 @automatizado
+Esquema do Cenário: Validar o preenchimento e o tamanho do nome &amp#27;[90m# features/clientes.feature:38&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m          &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque os demais dados do cliente são válidos&amp#27;[0m               &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.dadosValidos()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o nome informado corresponde a &amp#27;[0m&amp#27;[32m&amp#27;[1m"1 caractere não branco"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do cliente&amp#27;[0m                         &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"aceito"&amp#27;[0m                            &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"dados válidos"&amp#27;[0m                &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter clientes - Validar o preenchimento e o tamanho do nome - Exemplos - Example #1.5" classname="Manter clientes - Validar o preenchimento e o tamanho do nome - Exemplos" time="0.292">
+    <system-out><![CDATA[
+@US01 @clientes @RN01 @automatizado
+Esquema do Cenário: Validar o preenchimento e o tamanho do nome &amp#27;[90m# features/clientes.feature:39&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m          &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque os demais dados do cliente são válidos&amp#27;[0m               &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.dadosValidos()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o nome informado corresponde a &amp#27;[0m&amp#27;[32m&amp#27;[1m"50 caracteres válidos"&amp#27;[0m  &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do cliente&amp#27;[0m                         &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"aceito"&amp#27;[0m                            &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"dados válidos"&amp#27;[0m                &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter clientes - Validar o preenchimento e o tamanho do nome - Exemplos - Example #1.6" classname="Manter clientes - Validar o preenchimento e o tamanho do nome - Exemplos" time="0.172">
+    <system-out><![CDATA[
+@US01 @clientes @RN01 @automatizado
+Esquema do Cenário: Validar o preenchimento e o tamanho do nome &amp#27;[90m# features/clientes.feature:40&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m          &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque os demais dados do cliente são válidos&amp#27;[0m               &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.dadosValidos()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o nome informado corresponde a &amp#27;[0m&amp#27;[32m&amp#27;[1m"51 caracteres válidos"&amp#27;[0m  &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do cliente&amp#27;[0m                         &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m                         &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"nome acima de 50 caracteres"&amp#27;[0m  &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter clientes - Validar dados de identificação - Exemplos - Example #1.1" classname="Manter clientes - Validar dados de identificação - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Validar dados de identificação - Exemplos - Example #1.2" classname="Manter clientes - Validar dados de identificação - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Validar dados de identificação - Exemplos - Example #1.3" classname="Manter clientes - Validar dados de identificação - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Validar dados de identificação - Exemplos - Example #1.4" classname="Manter clientes - Validar dados de identificação - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Validar dados de identificação - Exemplos - Example #1.5" classname="Manter clientes - Validar dados de identificação - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Validar dados de identificação - Exemplos - Example #1.6" classname="Manter clientes - Validar dados de identificação - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Validar dados de identificação - Exemplos - Example #1.7" classname="Manter clientes - Validar dados de identificação - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Consultar clientes - Exemplos - Example #1.1" classname="Manter clientes - Consultar clientes - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Consultar clientes - Exemplos - Example #1.2" classname="Manter clientes - Consultar clientes - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Consultar clientes - Exemplos - Example #1.3" classname="Manter clientes - Consultar clientes - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Consultar clientes - Exemplos - Example #1.4" classname="Manter clientes - Consultar clientes - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Consultar clientes - Exemplos - Example #1.5" classname="Manter clientes - Consultar clientes - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Impedir exclusão de cliente com vínculos - Exemplos - Example #1.1" classname="Manter clientes - Impedir exclusão de cliente com vínculos - Exemplos" time="0.555">
+    <system-out><![CDATA[
+@US01 @clientes @RN02 @automatizado
+Esquema do Cenário: Impedir exclusão de cliente com vínculos           &amp#27;[90m# features/clientes.feature:104&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m                 &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque existe um cliente com &amp#27;[0m&amp#27;[32m&amp#27;[1m"consumo"&amp#27;[0m&amp#27;[32m associado&amp#27;[0m                   &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.associar(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32mconfirmo sua exclusão&amp#27;[0m                                         &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.excluir()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32ma exclusão deve ser rejeitada por existência de vínculo&amp#27;[0m        &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.rejeitarExclusao()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo cliente e seus registros associados devem permanecer inalterados&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preservar()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter clientes - Impedir exclusão de cliente com vínculos - Exemplos - Example #1.2" classname="Manter clientes - Impedir exclusão de cliente com vínculos - Exemplos" time="0.53">
+    <system-out><![CDATA[
+@US01 @clientes @RN02 @automatizado
+Esquema do Cenário: Impedir exclusão de cliente com vínculos           &amp#27;[90m# features/clientes.feature:105&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m                 &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque existe um cliente com &amp#27;[0m&amp#27;[32m&amp#27;[1m"pagamento"&amp#27;[0m&amp#27;[32m associado&amp#27;[0m                 &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.associar(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32mconfirmo sua exclusão&amp#27;[0m                                         &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.excluir()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32ma exclusão deve ser rejeitada por existência de vínculo&amp#27;[0m        &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.rejeitarExclusao()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo cliente e seus registros associados devem permanecer inalterados&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preservar()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter clientes - Impedir exclusão de cliente com vínculos - Exemplos - Example #1.3" classname="Manter clientes - Impedir exclusão de cliente com vínculos - Exemplos" time="0.393">
+    <system-out><![CDATA[
+@US01 @clientes @RN02 @automatizado
+Esquema do Cenário: Impedir exclusão de cliente com vínculos           &amp#27;[90m# features/clientes.feature:106&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m                 &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque existe um cliente com &amp#27;[0m&amp#27;[32m&amp#27;[1m"participação na sauna"&amp#27;[0m&amp#27;[32m associado&amp#27;[0m     &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.associar(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32mconfirmo sua exclusão&amp#27;[0m                                         &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.excluir()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32ma exclusão deve ser rejeitada por existência de vínculo&amp#27;[0m        &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.rejeitarExclusao()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo cliente e seus registros associados devem permanecer inalterados&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preservar()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter clientes - Impedir exclusão de cliente com vínculos - Exemplos - Example #1.4" classname="Manter clientes - Impedir exclusão de cliente com vínculos - Exemplos" time="0.529">
+    <system-out><![CDATA[
+@US01 @clientes @RN02 @automatizado
+Esquema do Cenário: Impedir exclusão de cliente com vínculos           &amp#27;[90m# features/clientes.feature:107&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m                 &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque existe um cliente com &amp#27;[0m&amp#27;[32m&amp#27;[1m"reserva de squash"&amp#27;[0m&amp#27;[32m associado&amp#27;[0m         &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.associar(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32mconfirmo sua exclusão&amp#27;[0m                                         &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.excluir()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32ma exclusão deve ser rejeitada por existência de vínculo&amp#27;[0m        &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.rejeitarExclusao()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo cliente e seus registros associados devem permanecer inalterados&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preservar()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter clientes - Tratar a exclusão de cliente sem vínculos - Exemplos - Example #1.1" classname="Manter clientes - Tratar a exclusão de cliente sem vínculos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Tratar a exclusão de cliente sem vínculos - Exemplos - Example #1.2" classname="Manter clientes - Tratar a exclusão de cliente sem vínculos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Tratar a exclusão de cliente sem vínculos - Exemplos - Example #1.3" classname="Manter clientes - Tratar a exclusão de cliente sem vínculos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter clientes - Tratar a exclusão de cliente sem vínculos - Exemplos - Example #1.4" classname="Manter clientes - Tratar a exclusão de cliente sem vínculos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Registrar consumo com total parcial" classname="Registrar e preservar consumos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Registrar consumo já pago" classname="Registrar e preservar consumos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar solicitação sem dados de consumo" classname="Registrar e preservar consumos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Permitir consumo com valor zero" classname="Registrar e preservar consumos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Distinguir consumos do mesmo cliente na mesma data" classname="Registrar e preservar consumos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Impedir exclusão de consumo pago" classname="Registrar e preservar consumos" time="0.777">
+    <system-out><![CDATA[
+@US03 @consumos @automatizado
+Cenário: Impedir exclusão de consumo pago                      &amp#27;[90m# features/consumos.feature:121&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para registrar consumos&amp#27;[0m       &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preparar()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque existe um cliente comum e um produto comum cadastrados&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque existe um consumo pago&amp#27;[0m                              &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.pago()&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32mconfirmo a exclusão desse consumo&amp#27;[0m                     &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.excluir()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32ma exclusão deve ser rejeitada por consumo já pago&amp#27;[0m      &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.rejeitarExclusao()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo consumo deve permanecer registrado como pago&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preservarPago()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Excluir consumo não pago sem vínculos de sauna" classname="Registrar e preservar consumos" time="0.4">
+    <system-out><![CDATA[
+@US03 @consumos @automatizado
+Cenário: Excluir consumo não pago sem vínculos de sauna        &amp#27;[90m# features/consumos.feature:128&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para registrar consumos&amp#27;[0m       &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preparar()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque existe um cliente comum e um produto comum cadastrados&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque existe um consumo não pago sem vínculos de sauna&amp#27;[0m    &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.naoPago()&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32mconfirmo a exclusão desse consumo&amp#27;[0m                     &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.excluir()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mele não deve mais ser encontrado na consulta&amp#27;[0m           &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.removido()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos - Example #1.1" classname="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos - Example #1.2" classname="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos - Example #1.3" classname="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos - Example #1.4" classname="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos - Example #1.5" classname="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos - Example #1.6" classname="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos - Example #1.7" classname="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos - Example #1.8" classname="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos - Example #1.9" classname="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos - Example #1.10" classname="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos - Example #1.11" classname="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos - Example #1.12" classname="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos - Example #1.13" classname="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos - Example #1.14" classname="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos - Example #1.15" classname="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos - Example #1.16" classname="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos - Example #1.17" classname="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos - Example #1.18" classname="Registrar e preservar consumos - Rejeitar dados inválidos de consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Preservar a geração de sequência para novo consumo - Exemplos - Example #1.1" classname="Registrar e preservar consumos - Preservar a geração de sequência para novo consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Preservar a geração de sequência para novo consumo - Exemplos - Example #1.2" classname="Registrar e preservar consumos - Preservar a geração de sequência para novo consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Preservar a geração de sequência para novo consumo - Exemplos - Example #1.3" classname="Registrar e preservar consumos - Preservar a geração de sequência para novo consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Preservar a geração de sequência para novo consumo - Exemplos - Example #1.4" classname="Registrar e preservar consumos - Preservar a geração de sequência para novo consumo - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Consultar um consumo pela identificação completa - Exemplos - Example #1.1" classname="Registrar e preservar consumos - Consultar um consumo pela identificação completa - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Consultar um consumo pela identificação completa - Exemplos - Example #1.2" classname="Registrar e preservar consumos - Consultar um consumo pela identificação completa - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Consultar um consumo pela identificação completa - Exemplos - Example #1.3" classname="Registrar e preservar consumos - Consultar um consumo pela identificação completa - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Consultar um consumo pela identificação completa - Exemplos - Example #1.4" classname="Registrar e preservar consumos - Consultar um consumo pela identificação completa - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Consultar um consumo pela identificação completa - Exemplos - Example #1.5" classname="Registrar e preservar consumos - Consultar um consumo pela identificação completa - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Consultar um consumo pela identificação completa - Exemplos - Example #1.6" classname="Registrar e preservar consumos - Consultar um consumo pela identificação completa - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Consultar um consumo pela identificação completa - Exemplos - Example #1.7" classname="Registrar e preservar consumos - Consultar um consumo pela identificação completa - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Consultar um consumo pela identificação completa - Exemplos - Example #1.8" classname="Registrar e preservar consumos - Consultar um consumo pela identificação completa - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Impedir edição manual de um consumo registrado - Exemplos - Example #1.1" classname="Registrar e preservar consumos - Impedir edição manual de um consumo registrado - Exemplos" time="0.298">
+    <system-out><![CDATA[
+@US03 @consumos @automatizado
+Esquema do Cenário: Impedir edição manual de um consumo registrado &amp#27;[90m# features/consumos.feature:110&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para registrar consumos&amp#27;[0m           &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preparar()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque existe um cliente comum e um produto comum cadastrados&amp#27;[0m     &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque existe um consumo registrado como &amp#27;[0m&amp#27;[32m&amp#27;[1m"não pago"&amp#27;[0m            &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32mtento alterar manualmente seu &amp#27;[0m&amp#27;[32m&amp#27;[1m"produto"&amp#27;[0m                   &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32ma alteração deve ser rejeitada&amp#27;[0m                             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo consumo deve conservar todos os dados anteriores&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preservar()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Impedir edição manual de um consumo registrado - Exemplos - Example #1.2" classname="Registrar e preservar consumos - Impedir edição manual de um consumo registrado - Exemplos" time="0.583">
+    <system-out><![CDATA[
+@US03 @consumos @automatizado
+Esquema do Cenário: Impedir edição manual de um consumo registrado &amp#27;[90m# features/consumos.feature:111&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para registrar consumos&amp#27;[0m           &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preparar()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque existe um cliente comum e um produto comum cadastrados&amp#27;[0m     &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque existe um consumo registrado como &amp#27;[0m&amp#27;[32m&amp#27;[1m"não pago"&amp#27;[0m            &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32mtento alterar manualmente seu &amp#27;[0m&amp#27;[32m&amp#27;[1m"quantidade"&amp#27;[0m                &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32ma alteração deve ser rejeitada&amp#27;[0m                             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo consumo deve conservar todos os dados anteriores&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preservar()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Impedir edição manual de um consumo registrado - Exemplos - Example #1.3" classname="Registrar e preservar consumos - Impedir edição manual de um consumo registrado - Exemplos" time="0.409">
+    <system-out><![CDATA[
+@US03 @consumos @automatizado
+Esquema do Cenário: Impedir edição manual de um consumo registrado &amp#27;[90m# features/consumos.feature:112&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para registrar consumos&amp#27;[0m           &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preparar()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque existe um cliente comum e um produto comum cadastrados&amp#27;[0m     &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque existe um consumo registrado como &amp#27;[0m&amp#27;[32m&amp#27;[1m"não pago"&amp#27;[0m            &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32mtento alterar manualmente seu &amp#27;[0m&amp#27;[32m&amp#27;[1m"valor"&amp#27;[0m                     &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32ma alteração deve ser rejeitada&amp#27;[0m                             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo consumo deve conservar todos os dados anteriores&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preservar()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Impedir edição manual de um consumo registrado - Exemplos - Example #1.4" classname="Registrar e preservar consumos - Impedir edição manual de um consumo registrado - Exemplos" time="0.525">
+    <system-out><![CDATA[
+@US03 @consumos @automatizado
+Esquema do Cenário: Impedir edição manual de um consumo registrado &amp#27;[90m# features/consumos.feature:113&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para registrar consumos&amp#27;[0m           &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preparar()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque existe um cliente comum e um produto comum cadastrados&amp#27;[0m     &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque existe um consumo registrado como &amp#27;[0m&amp#27;[32m&amp#27;[1m"não pago"&amp#27;[0m            &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32mtento alterar manualmente seu &amp#27;[0m&amp#27;[32m&amp#27;[1m"cliente"&amp#27;[0m                   &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32ma alteração deve ser rejeitada&amp#27;[0m                             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo consumo deve conservar todos os dados anteriores&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preservar()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Impedir edição manual de um consumo registrado - Exemplos - Example #1.5" classname="Registrar e preservar consumos - Impedir edição manual de um consumo registrado - Exemplos" time="0.486">
+    <system-out><![CDATA[
+@US03 @consumos @automatizado
+Esquema do Cenário: Impedir edição manual de um consumo registrado &amp#27;[90m# features/consumos.feature:114&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para registrar consumos&amp#27;[0m           &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preparar()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque existe um cliente comum e um produto comum cadastrados&amp#27;[0m     &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque existe um consumo registrado como &amp#27;[0m&amp#27;[32m&amp#27;[1m"não pago"&amp#27;[0m            &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32mtento alterar manualmente seu &amp#27;[0m&amp#27;[32m&amp#27;[1m"data"&amp#27;[0m                      &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32ma alteração deve ser rejeitada&amp#27;[0m                             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo consumo deve conservar todos os dados anteriores&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preservar()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Impedir edição manual de um consumo registrado - Exemplos - Example #1.6" classname="Registrar e preservar consumos - Impedir edição manual de um consumo registrado - Exemplos" time="0.316">
+    <system-out><![CDATA[
+@US03 @consumos @automatizado
+Esquema do Cenário: Impedir edição manual de um consumo registrado &amp#27;[90m# features/consumos.feature:115&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para registrar consumos&amp#27;[0m           &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preparar()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque existe um cliente comum e um produto comum cadastrados&amp#27;[0m     &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque existe um consumo registrado como &amp#27;[0m&amp#27;[32m&amp#27;[1m"não pago"&amp#27;[0m            &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32mtento alterar manualmente seu &amp#27;[0m&amp#27;[32m&amp#27;[1m"sequência"&amp#27;[0m                 &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32ma alteração deve ser rejeitada&amp#27;[0m                             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo consumo deve conservar todos os dados anteriores&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preservar()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Impedir edição manual de um consumo registrado - Exemplos - Example #1.7" classname="Registrar e preservar consumos - Impedir edição manual de um consumo registrado - Exemplos" time="0.348">
+    <system-out><![CDATA[
+@US03 @consumos @automatizado
+Esquema do Cenário: Impedir edição manual de um consumo registrado &amp#27;[90m# features/consumos.feature:116&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para registrar consumos&amp#27;[0m           &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preparar()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque existe um cliente comum e um produto comum cadastrados&amp#27;[0m     &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque existe um consumo registrado como &amp#27;[0m&amp#27;[32m&amp#27;[1m"não pago"&amp#27;[0m            &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32mtento alterar manualmente seu &amp#27;[0m&amp#27;[32m&amp#27;[1m"situação"&amp#27;[0m                  &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32ma alteração deve ser rejeitada&amp#27;[0m                             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo consumo deve conservar todos os dados anteriores&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preservar()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Impedir edição manual de um consumo registrado - Exemplos - Example #1.8" classname="Registrar e preservar consumos - Impedir edição manual de um consumo registrado - Exemplos" time="0.228">
+    <system-out><![CDATA[
+@US03 @consumos @automatizado
+Esquema do Cenário: Impedir edição manual de um consumo registrado &amp#27;[90m# features/consumos.feature:117&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para registrar consumos&amp#27;[0m           &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preparar()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque existe um cliente comum e um produto comum cadastrados&amp#27;[0m     &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque existe um consumo registrado como &amp#27;[0m&amp#27;[32m&amp#27;[1m"pago"&amp#27;[0m                &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32mtento alterar manualmente seu &amp#27;[0m&amp#27;[32m&amp#27;[1m"valor"&amp#27;[0m                     &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32ma alteração deve ser rejeitada&amp#27;[0m                             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo consumo deve conservar todos os dados anteriores&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preservar()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Impedir edição manual de um consumo registrado - Exemplos - Example #1.9" classname="Registrar e preservar consumos - Impedir edição manual de um consumo registrado - Exemplos" time="0.294">
+    <system-out><![CDATA[
+@US03 @consumos @automatizado
+Esquema do Cenário: Impedir edição manual de um consumo registrado &amp#27;[90m# features/consumos.feature:118&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para registrar consumos&amp#27;[0m           &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preparar()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque existe um cliente comum e um produto comum cadastrados&amp#27;[0m     &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.cadastrarVinculos()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque existe um consumo registrado como &amp#27;[0m&amp#27;[32m&amp#27;[1m"pago"&amp#27;[0m                &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.consumoRegistrado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32mtento alterar manualmente seu &amp#27;[0m&amp#27;[32m&amp#27;[1m"situação"&amp#27;[0m                  &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.alterar(java.lang.String)&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32ma alteração deve ser rejeitada&amp#27;[0m                             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.rejeitarAlteracao()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo consumo deve conservar todos os dados anteriores&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ConsumoSteps.preservar()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Tratar impedimentos de exclusão - Exemplos - Example #1.1" classname="Registrar e preservar consumos - Tratar impedimentos de exclusão - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Tratar impedimentos de exclusão - Exemplos - Example #1.2" classname="Registrar e preservar consumos - Tratar impedimentos de exclusão - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Tratar impedimentos de exclusão - Exemplos - Example #1.3" classname="Registrar e preservar consumos - Tratar impedimentos de exclusão - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Registrar e preservar consumos - Tratar impedimentos de exclusão - Exemplos - Example #1.4" classname="Registrar e preservar consumos - Tratar impedimentos de exclusão - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Liberar atendimento quando os pré-requisitos estão disponíveis" classname="Iniciar o atendimento com situação operacional clara" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Aceitar senha explicitamente vazia quando o ambiente permite" classname="Iniciar o atendimento com situação operacional clara" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Retornar ao início após consultar um módulo" classname="Iniciar o atendimento com situação operacional clara" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Informar falha de abertura de módulo" classname="Iniciar o atendimento com situação operacional clara" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Informar módulo ainda não migrado" classname="Iniciar o atendimento com situação operacional clara" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Iniciar com configuração incompleta ou inválida - Exemplos - Example #1.1" classname="Iniciar o atendimento com situação operacional clara - Iniciar com configuração incompleta ou inválida - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Iniciar com configuração incompleta ou inválida - Exemplos - Example #1.2" classname="Iniciar o atendimento com situação operacional clara - Iniciar com configuração incompleta ou inválida - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Iniciar com configuração incompleta ou inválida - Exemplos - Example #1.3" classname="Iniciar o atendimento com situação operacional clara - Iniciar com configuração incompleta ou inválida - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Iniciar com configuração incompleta ou inválida - Exemplos - Example #1.4" classname="Iniciar o atendimento com situação operacional clara - Iniciar com configuração incompleta ou inválida - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Iniciar com configuração incompleta ou inválida - Exemplos - Example #1.5" classname="Iniciar o atendimento com situação operacional clara - Iniciar com configuração incompleta ou inválida - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Iniciar com configuração incompleta ou inválida - Exemplos - Example #1.6" classname="Iniciar o atendimento com situação operacional clara - Iniciar com configuração incompleta ou inválida - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Informar indisponibilidade sem expor credenciais - Exemplos - Example #1.1" classname="Iniciar o atendimento com situação operacional clara - Informar indisponibilidade sem expor credenciais - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Informar indisponibilidade sem expor credenciais - Exemplos - Example #1.2" classname="Iniciar o atendimento com situação operacional clara - Informar indisponibilidade sem expor credenciais - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Informar indisponibilidade sem expor credenciais - Exemplos - Example #1.3" classname="Iniciar o atendimento com situação operacional clara - Informar indisponibilidade sem expor credenciais - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Informar indisponibilidade sem expor credenciais - Exemplos - Example #1.4" classname="Iniciar o atendimento com situação operacional clara - Informar indisponibilidade sem expor credenciais - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Distinguir banco acessível de banco pronto - Exemplos - Example #1.1" classname="Iniciar o atendimento com situação operacional clara - Distinguir banco acessível de banco pronto - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Distinguir banco acessível de banco pronto - Exemplos - Example #1.2" classname="Iniciar o atendimento com situação operacional clara - Distinguir banco acessível de banco pronto - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Distinguir banco acessível de banco pronto - Exemplos - Example #1.3" classname="Iniciar o atendimento com situação operacional clara - Distinguir banco acessível de banco pronto - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Iniciar o atendimento com situação operacional clara - Distinguir banco acessível de banco pronto - Exemplos - Example #1.4" classname="Iniciar o atendimento com situação operacional clara - Distinguir banco acessível de banco pronto - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Gerar mensalidades e multas de squash - Dividir mensalidade de quadra entre participantes" classname="Gerar mensalidades e multas de squash" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Gerar mensalidades e multas de squash - Cobrar quatro aulas mensais por aluno" classname="Gerar mensalidades e multas de squash" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Gerar mensalidades e multas de squash - Não duplicar mensalidades já geradas" classname="Gerar mensalidades e multas de squash" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Gerar mensalidades e multas de squash - Gerar primeira multa para jogo em atraso" classname="Gerar mensalidades e multas de squash" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Gerar mensalidades e multas de squash - Calcular segunda multa a partir das duas últimas faixas" classname="Gerar mensalidades e multas de squash" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Gerar mensalidades e multas de squash - Não gerar multa quando não há atraso elegível - Exemplos - Example #1.1" classname="Gerar mensalidades e multas de squash - Não gerar multa quando não há atraso elegível - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Gerar mensalidades e multas de squash - Não gerar multa quando não há atraso elegível - Exemplos - Example #1.2" classname="Gerar mensalidades e multas de squash - Não gerar multa quando não há atraso elegível - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Gerar mensalidades e multas de squash - Não gerar multa quando não há atraso elegível - Exemplos - Example #1.3" classname="Gerar mensalidades e multas de squash - Não gerar multa quando não há atraso elegível - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Quitar integralmente os consumos em aberto" classname="Receber pagamentos e quitar consumos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Receber pagamento parcial sem desconto" classname="Receber pagamentos e quitar consumos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Rejeitar solicitação sem dados de pagamento" classname="Receber pagamentos e quitar consumos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Preservar a situação anterior quando a quitação falha" classname="Receber pagamentos e quitar consumos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Rejeitar dados inválidos de pagamento - Exemplos - Example #1.1" classname="Receber pagamentos e quitar consumos - Rejeitar dados inválidos de pagamento - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Rejeitar dados inválidos de pagamento - Exemplos - Example #1.2" classname="Receber pagamentos e quitar consumos - Rejeitar dados inválidos de pagamento - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Rejeitar dados inválidos de pagamento - Exemplos - Example #1.3" classname="Receber pagamentos e quitar consumos - Rejeitar dados inválidos de pagamento - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Rejeitar dados inválidos de pagamento - Exemplos - Example #1.4" classname="Receber pagamentos e quitar consumos - Rejeitar dados inválidos de pagamento - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Rejeitar dados inválidos de pagamento - Exemplos - Example #1.5" classname="Receber pagamentos e quitar consumos - Rejeitar dados inválidos de pagamento - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Rejeitar dados inválidos de pagamento - Exemplos - Example #1.6" classname="Receber pagamentos e quitar consumos - Rejeitar dados inválidos de pagamento - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Rejeitar dados inválidos de pagamento - Exemplos - Example #1.7" classname="Receber pagamentos e quitar consumos - Rejeitar dados inválidos de pagamento - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Rejeitar dados inválidos de pagamento - Exemplos - Example #1.8" classname="Receber pagamentos e quitar consumos - Rejeitar dados inválidos de pagamento - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Rejeitar dados inválidos de pagamento - Exemplos - Example #1.9" classname="Receber pagamentos e quitar consumos - Rejeitar dados inválidos de pagamento - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Caracterizar validações do indicador atual - Exemplos - Example #1.1" classname="Receber pagamentos e quitar consumos - Caracterizar validações do indicador atual - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Caracterizar validações do indicador atual - Exemplos - Example #1.2" classname="Receber pagamentos e quitar consumos - Caracterizar validações do indicador atual - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Caracterizar validações do indicador atual - Exemplos - Example #1.3" classname="Receber pagamentos e quitar consumos - Caracterizar validações do indicador atual - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Caracterizar validações do indicador atual - Exemplos - Example #1.4" classname="Receber pagamentos e quitar consumos - Caracterizar validações do indicador atual - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Atribuir sequência somente ao novo pagamento - Exemplos - Example #1.1" classname="Receber pagamentos e quitar consumos - Atribuir sequência somente ao novo pagamento - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Atribuir sequência somente ao novo pagamento - Exemplos - Example #1.2" classname="Receber pagamentos e quitar consumos - Atribuir sequência somente ao novo pagamento - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Atribuir sequência somente ao novo pagamento - Exemplos - Example #1.3" classname="Receber pagamentos e quitar consumos - Atribuir sequência somente ao novo pagamento - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Atribuir sequência somente ao novo pagamento - Exemplos - Example #1.4" classname="Receber pagamentos e quitar consumos - Atribuir sequência somente ao novo pagamento - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Consultar pagamento pela identificação completa - Exemplos - Example #1.1" classname="Receber pagamentos e quitar consumos - Consultar pagamento pela identificação completa - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Consultar pagamento pela identificação completa - Exemplos - Example #1.2" classname="Receber pagamentos e quitar consumos - Consultar pagamento pela identificação completa - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Consultar pagamento pela identificação completa - Exemplos - Example #1.3" classname="Receber pagamentos e quitar consumos - Consultar pagamento pela identificação completa - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Consultar pagamento pela identificação completa - Exemplos - Example #1.4" classname="Receber pagamentos e quitar consumos - Consultar pagamento pela identificação completa - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Consultar pagamento pela identificação completa - Exemplos - Example #1.5" classname="Receber pagamentos e quitar consumos - Consultar pagamento pela identificação completa - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Consultar pagamento pela identificação completa - Exemplos - Example #1.6" classname="Receber pagamentos e quitar consumos - Consultar pagamento pela identificação completa - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Consultar pagamento pela identificação completa - Exemplos - Example #1.7" classname="Receber pagamentos e quitar consumos - Consultar pagamento pela identificação completa - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Caracterizar manutenção atual de pagamentos - Exemplos - Example #1.1" classname="Receber pagamentos e quitar consumos - Caracterizar manutenção atual de pagamentos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Caracterizar manutenção atual de pagamentos - Exemplos - Example #1.2" classname="Receber pagamentos e quitar consumos - Caracterizar manutenção atual de pagamentos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Caracterizar manutenção atual de pagamentos - Exemplos - Example #1.3" classname="Receber pagamentos e quitar consumos - Caracterizar manutenção atual de pagamentos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Caracterizar manutenção atual de pagamentos - Exemplos - Example #1.4" classname="Receber pagamentos e quitar consumos - Caracterizar manutenção atual de pagamentos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Caracterizar manutenção atual de pagamentos - Exemplos - Example #1.5" classname="Receber pagamentos e quitar consumos - Caracterizar manutenção atual de pagamentos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Caracterizar manutenção atual de pagamentos - Exemplos - Example #1.6" classname="Receber pagamentos e quitar consumos - Caracterizar manutenção atual de pagamentos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Caracterizar manutenção atual de pagamentos - Exemplos - Example #1.7" classname="Receber pagamentos e quitar consumos - Caracterizar manutenção atual de pagamentos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Receber pagamentos e quitar consumos - Caracterizar manutenção atual de pagamentos - Exemplos - Example #1.8" classname="Receber pagamentos e quitar consumos - Caracterizar manutenção atual de pagamentos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter produtos - Cadastrar produto com código automático" classname="Manter produtos" time="0.413">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Cenário: Cadastrar produto com código automático                         &amp#27;[90m# features/produtos.feature:12&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m                   &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei descrição &amp#27;[0m&amp#27;[32m&amp#27;[1m"Água"&amp#27;[0m&amp#27;[32m, unidade &amp#27;[0m&amp#27;[32m&amp#27;[1m"UN"&amp#27;[0m&amp#27;[32m e preço de 5,00 reais&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.informar(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque não informei um código de produto&amp#27;[0m                                &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.codigoAutomatico()&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                                  &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo produto deve receber um código positivo disponível&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.codigo()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mdeve aparecer nas consultas com os dados informados&amp#27;[0m                  &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.consultar()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Cadastrar com código de produto disponível" classname="Manter produtos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter produtos - Rejeitar solicitação sem dados de produto" classname="Manter produtos" time="0.308">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Cenário: Rejeitar solicitação sem dados de produto                     &amp#27;[90m# features/produtos.feature:54&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m                 &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro sem fornecer dados de produto&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.semDados()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro deve ser rejeitado por ausência de dados de produto&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.rejeitarAusencia()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mnenhum produto deve ser criado&amp#27;[0m                                     &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.nenhumProduto()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Não sobrescrever produto em novo cadastro" classname="Manter produtos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter produtos - Atualizar um produto selecionado" classname="Manter produtos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter produtos - Preservar a identificação do produto em edição" classname="Manter produtos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter produtos - Impedir exclusão de produto com consumo" classname="Manter produtos" time="1.251">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Cenário: Impedir exclusão de produto com consumo                &amp#27;[90m# features/produtos.feature:100&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m          &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque existe um consumo associado ao produto 50&amp#27;[0m            &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.vinculo()&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32mconfirmo a exclusão do produto 50&amp#27;[0m                      &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.excluir()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32ma exclusão deve ser rejeitada por existência de consumo&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.rejeitarExclusao()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo produto e o consumo devem permanecer registrados&amp#27;[0m          &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.preservar()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Validar campos do produto comum - Exemplos - Example #1.1" classname="Manter produtos - Validar campos do produto comum - Exemplos" time="0.312">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                       &amp#27;[90m# features/produtos.feature:34&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m                    &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto com os demais dados válidos&amp#27;[0m                &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.valido()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o campo do produto &amp#27;[0m&amp#27;[32m&amp#27;[1m"código"&amp#27;[0m&amp#27;[32m contém &amp#27;[0m&amp#27;[32m&amp#27;[1m"0"&amp#27;[0m                            &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                                   &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro do produto deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m                        &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo do produto deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"código positivo obrigatório"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Validar campos do produto comum - Exemplos - Example #1.2" classname="Manter produtos - Validar campos do produto comum - Exemplos" time="0.38">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                       &amp#27;[90m# features/produtos.feature:35&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m                    &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto com os demais dados válidos&amp#27;[0m                &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.valido()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o campo do produto &amp#27;[0m&amp#27;[32m&amp#27;[1m"código"&amp#27;[0m&amp#27;[32m contém &amp#27;[0m&amp#27;[32m&amp#27;[1m"-1"&amp#27;[0m                           &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                                   &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro do produto deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m                        &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo do produto deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"código positivo obrigatório"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Validar campos do produto comum - Exemplos - Example #1.3" classname="Manter produtos - Validar campos do produto comum - Exemplos" time="0.178">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                      &amp#27;[90m# features/produtos.feature:36&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m                   &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto com os demais dados válidos&amp#27;[0m               &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.valido()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o campo do produto &amp#27;[0m&amp#27;[32m&amp#27;[1m"código"&amp#27;[0m&amp#27;[32m contém &amp#27;[0m&amp#27;[32m&amp#27;[1m"letras"&amp#27;[0m                      &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                                  &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro do produto deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m                       &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo do produto deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"código inteiro obrigatório"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Validar campos do produto comum - Exemplos - Example #1.4" classname="Manter produtos - Validar campos do produto comum - Exemplos" time="0.387">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                 &amp#27;[90m# features/produtos.feature:37&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m              &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto com os demais dados válidos&amp#27;[0m          &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.valido()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o campo do produto &amp#27;[0m&amp#27;[32m&amp#27;[1m"descrição"&amp#27;[0m&amp#27;[32m contém &amp#27;[0m&amp#27;[32m&amp#27;[1m"ausente"&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                             &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro do produto deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m                  &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo do produto deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"descrição obrigatória"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Validar campos do produto comum - Exemplos - Example #1.5" classname="Manter produtos - Validar campos do produto comum - Exemplos" time="0.181">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                 &amp#27;[90m# features/produtos.feature:38&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m              &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto com os demais dados válidos&amp#27;[0m          &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.valido()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o campo do produto &amp#27;[0m&amp#27;[32m&amp#27;[1m"descrição"&amp#27;[0m&amp#27;[32m contém &amp#27;[0m&amp#27;[32m&amp#27;[1m"vazio"&amp#27;[0m               &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                             &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro do produto deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m                  &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo do produto deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"descrição obrigatória"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Validar campos do produto comum - Exemplos - Example #1.6" classname="Manter produtos - Validar campos do produto comum - Exemplos" time="0.47">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                 &amp#27;[90m# features/produtos.feature:39&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m              &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto com os demais dados válidos&amp#27;[0m          &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.valido()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o campo do produto &amp#27;[0m&amp#27;[32m&amp#27;[1m"descrição"&amp#27;[0m&amp#27;[32m contém &amp#27;[0m&amp#27;[32m&amp#27;[1m"apenas espaços"&amp#27;[0m      &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                             &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro do produto deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m                  &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo do produto deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"descrição obrigatória"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Validar campos do produto comum - Exemplos - Example #1.7" classname="Manter produtos - Validar campos do produto comum - Exemplos" time="0.536">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                    &amp#27;[90m# features/produtos.feature:40&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m                 &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto com os demais dados válidos&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.valido()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o campo do produto &amp#27;[0m&amp#27;[32m&amp#27;[1m"descrição"&amp#27;[0m&amp#27;[32m contém &amp#27;[0m&amp#27;[32m&amp#27;[1m"100 caracteres válidos"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                                &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro do produto deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"aceito"&amp#27;[0m                        &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo do produto deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"dados válidos"&amp#27;[0m            &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Validar campos do produto comum - Exemplos - Example #1.8" classname="Manter produtos - Validar campos do produto comum - Exemplos" time="0.458">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                             &amp#27;[90m# features/produtos.feature:41&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m                          &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto com os demais dados válidos&amp#27;[0m                      &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.valido()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o campo do produto &amp#27;[0m&amp#27;[32m&amp#27;[1m"descrição"&amp#27;[0m&amp#27;[32m contém &amp#27;[0m&amp#27;[32m&amp#27;[1m"101 caracteres válidos"&amp#27;[0m          &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                                         &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro do produto deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m                              &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo do produto deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"descrição acima de 100 caracteres"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Validar campos do produto comum - Exemplos - Example #1.9" classname="Manter produtos - Validar campos do produto comum - Exemplos" time="0.296">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum               &amp#27;[90m# features/produtos.feature:42&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m            &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto com os demais dados válidos&amp#27;[0m        &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.valido()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o campo do produto &amp#27;[0m&amp#27;[32m&amp#27;[1m"unidade"&amp#27;[0m&amp#27;[32m contém &amp#27;[0m&amp#27;[32m&amp#27;[1m"ausente"&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                           &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro do produto deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m                &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo do produto deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"unidade obrigatória"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Validar campos do produto comum - Exemplos - Example #1.10" classname="Manter produtos - Validar campos do produto comum - Exemplos" time="0.185">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum               &amp#27;[90m# features/produtos.feature:43&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m            &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto com os demais dados válidos&amp#27;[0m        &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.valido()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o campo do produto &amp#27;[0m&amp#27;[32m&amp#27;[1m"unidade"&amp#27;[0m&amp#27;[32m contém &amp#27;[0m&amp#27;[32m&amp#27;[1m"vazio"&amp#27;[0m               &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                           &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro do produto deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m                &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo do produto deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"unidade obrigatória"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Validar campos do produto comum - Exemplos - Example #1.11" classname="Manter produtos - Validar campos do produto comum - Exemplos" time="0.422">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum               &amp#27;[90m# features/produtos.feature:44&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m            &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto com os demais dados válidos&amp#27;[0m        &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.valido()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o campo do produto &amp#27;[0m&amp#27;[32m&amp#27;[1m"unidade"&amp#27;[0m&amp#27;[32m contém &amp#27;[0m&amp#27;[32m&amp#27;[1m"apenas espaços"&amp#27;[0m      &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                           &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro do produto deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m                &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo do produto deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"unidade obrigatória"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Validar campos do produto comum - Exemplos - Example #1.12" classname="Manter produtos - Validar campos do produto comum - Exemplos" time="0.8">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                  &amp#27;[90m# features/produtos.feature:45&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m               &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto com os demais dados válidos&amp#27;[0m           &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.valido()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o campo do produto &amp#27;[0m&amp#27;[32m&amp#27;[1m"unidade"&amp#27;[0m&amp#27;[32m contém &amp#27;[0m&amp#27;[32m&amp#27;[1m"100 caracteres válidos"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                              &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro do produto deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"aceito"&amp#27;[0m                      &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo do produto deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"dados válidos"&amp#27;[0m          &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Validar campos do produto comum - Exemplos - Example #1.13" classname="Manter produtos - Validar campos do produto comum - Exemplos" time="0.219">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                           &amp#27;[90m# features/produtos.feature:46&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m                        &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto com os demais dados válidos&amp#27;[0m                    &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.valido()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o campo do produto &amp#27;[0m&amp#27;[32m&amp#27;[1m"unidade"&amp#27;[0m&amp#27;[32m contém &amp#27;[0m&amp#27;[32m&amp#27;[1m"101 caracteres válidos"&amp#27;[0m          &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                                       &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro do produto deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m                            &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo do produto deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"unidade acima de 100 caracteres"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Validar campos do produto comum - Exemplos - Example #1.14" classname="Manter produtos - Validar campos do produto comum - Exemplos" time="0.347">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum             &amp#27;[90m# features/produtos.feature:47&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m          &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto com os demais dados válidos&amp#27;[0m      &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.valido()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o campo do produto &amp#27;[0m&amp#27;[32m&amp#27;[1m"preço"&amp#27;[0m&amp#27;[32m contém &amp#27;[0m&amp#27;[32m&amp#27;[1m"ausente"&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                         &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro do produto deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m              &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo do produto deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"preço obrigatório"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Validar campos do produto comum - Exemplos - Example #1.15" classname="Manter produtos - Validar campos do produto comum - Exemplos" time="0.365">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum            &amp#27;[90m# features/produtos.feature:48&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m         &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto com os demais dados válidos&amp#27;[0m     &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.valido()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o campo do produto &amp#27;[0m&amp#27;[32m&amp#27;[1m"preço"&amp#27;[0m&amp#27;[32m contém &amp#27;[0m&amp#27;[32m&amp#27;[1m"texto não numérico"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                        &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro do produto deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo do produto deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"preço inválido"&amp#27;[0m   &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Validar campos do produto comum - Exemplos - Example #1.16" classname="Manter produtos - Validar campos do produto comum - Exemplos" time="0.315">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum          &amp#27;[90m# features/produtos.feature:49&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m       &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto com os demais dados válidos&amp#27;[0m   &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.valido()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o campo do produto &amp#27;[0m&amp#27;[32m&amp#27;[1m"preço"&amp#27;[0m&amp#27;[32m contém &amp#27;[0m&amp#27;[32m&amp#27;[1m"valor não finito"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                      &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro do produto deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m           &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo do produto deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"preço inválido"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Validar campos do produto comum - Exemplos - Example #1.17" classname="Manter produtos - Validar campos do produto comum - Exemplos" time="0.297">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum                          &amp#27;[90m# features/produtos.feature:50&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m                       &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto com os demais dados válidos&amp#27;[0m                   &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.valido()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o campo do produto &amp#27;[0m&amp#27;[32m&amp#27;[1m"preço"&amp#27;[0m&amp#27;[32m contém &amp#27;[0m&amp#27;[32m&amp#27;[1m"-0,01"&amp#27;[0m                            &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                                      &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro do produto deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"rejeitado"&amp#27;[0m                           &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo do produto deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"preço não negativo obrigatório"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Validar campos do produto comum - Exemplos - Example #1.18" classname="Manter produtos - Validar campos do produto comum - Exemplos" time="0.517">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Validar campos do produto comum         &amp#27;[90m# features/produtos.feature:51&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m      &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto com os demais dados válidos&amp#27;[0m  &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.valido()&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mque o campo do produto &amp#27;[0m&amp#27;[32m&amp#27;[1m"preço"&amp#27;[0m&amp#27;[32m contém &amp#27;[0m&amp#27;[32m&amp#27;[1m"0,00"&amp#27;[0m            &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.campo(java.lang.String,java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                     &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo cadastro do produto deve ser &amp#27;[0m&amp#27;[32m&amp#27;[1m"aceito"&amp#27;[0m             &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.resultado(java.lang.String)&amp#27;[0m
+  &amp#27;[32mE &amp#27;[0m&amp#27;[32mo motivo do produto deve corresponder a &amp#27;[0m&amp#27;[32m&amp#27;[1m"dados válidos"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.motivo(java.lang.String)&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Aceitar os separadores decimais documentados - Exemplos - Example #1.1" classname="Manter produtos - Aceitar os separadores decimais documentados - Exemplos" time="0.294">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Aceitar os separadores decimais documentados     &amp#27;[90m# features/produtos.feature:67&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m               &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto válido com preço escrito como &amp#27;[0m&amp#27;[32m&amp#27;[1m"12,50"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.separador(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                              &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo preço registrado deve ser de 12,50 reais&amp#27;[0m                   &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.precoConsultado()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Aceitar os separadores decimais documentados - Exemplos - Example #1.2" classname="Manter produtos - Aceitar os separadores decimais documentados - Exemplos" time="0.466">
+    <system-out><![CDATA[
+@US02 @produtos @automatizado
+Esquema do Cenário: Aceitar os separadores decimais documentados     &amp#27;[90m# features/produtos.feature:68&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque o sistema está pronto para manter cadastros&amp#27;[0m               &amp#27;[90m# br.ucs.dante.bdd.ClienteSteps.preparar()&amp#27;[0m
+  &amp#27;[32mDado &amp#27;[0m&amp#27;[32mque informei um produto válido com preço escrito como &amp#27;[0m&amp#27;[32m&amp#27;[1m"12.50"&amp#27;[0m &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.separador(java.lang.String)&amp#27;[0m
+  &amp#27;[32mQuando &amp#27;[0m&amp#27;[32msolicito o cadastro do produto&amp#27;[0m                              &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.cadastrar()&amp#27;[0m
+  &amp#27;[32mEntão &amp#27;[0m&amp#27;[32mo preço registrado deve ser de 12,50 reais&amp#27;[0m                   &amp#27;[90m# br.ucs.dante.bdd.ProdutoSteps.precoConsultado()&amp#27;[0m
+]]></system-out>
+  </testcase>
+  <testcase name="Manter produtos - Consultar produtos - Exemplos - Example #1.1" classname="Manter produtos - Consultar produtos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter produtos - Consultar produtos - Exemplos - Example #1.2" classname="Manter produtos - Consultar produtos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter produtos - Consultar produtos - Exemplos - Example #1.3" classname="Manter produtos - Consultar produtos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter produtos - Consultar produtos - Exemplos - Example #1.4" classname="Manter produtos - Consultar produtos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter produtos - Excluir produto sem consumo associado - Exemplos - Example #1.1" classname="Manter produtos - Excluir produto sem consumo associado - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter produtos - Excluir produto sem consumo associado - Exemplos - Example #1.2" classname="Manter produtos - Excluir produto sem consumo associado - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Manter produtos - Excluir produto sem consumo associado - Exemplos - Example #1.3" classname="Manter produtos - Excluir produto sem consumo associado - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Consultar a situação dos clientes e do caixa - Consultar a ficha de um cliente" classname="Consultar a situação dos clientes e do caixa" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Consultar a situação dos clientes e do caixa - Não misturar dados de clientes na ficha" classname="Consultar a situação dos clientes e do caixa" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Consultar a situação dos clientes e do caixa - Informar cliente não encontrado" classname="Consultar a situação dos clientes e do caixa" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Consultar a situação dos clientes e do caixa - Separar valores pagos e não pagos por categoria e data" classname="Consultar a situação dos clientes e do caixa" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Consultar a situação dos clientes e do caixa - Consultar data sem movimento" classname="Consultar a situação dos clientes e do caixa" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Reservar quadras e aulas de squash - Reservar quadra para vários clientes" classname="Reservar quadras e aulas de squash" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Reservar quadras e aulas de squash - Reservar aula para um cliente" classname="Reservar quadras e aulas de squash" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Reservar quadras e aulas de squash - Permitir outra reserva do mesmo cliente em horário livre" classname="Reservar quadras e aulas de squash" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Reservar quadras e aulas de squash - Remover participante antes de confirmar a reserva" classname="Reservar quadras e aulas de squash" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Reservar quadras e aulas de squash - Consultar a ocupação por dia da semana" classname="Reservar quadras e aulas de squash" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Reservar quadras e aulas de squash - Excluir reserva com confirmação" classname="Reservar quadras e aulas de squash" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Reservar quadras e aulas de squash - Cancelar exclusão de reserva" classname="Reservar quadras e aulas de squash" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Reservar quadras e aulas de squash - Rejeitar reserva no mesmo horário e quadra - Exemplos - Example #1.1" classname="Reservar quadras e aulas de squash - Rejeitar reserva no mesmo horário e quadra - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Reservar quadras e aulas de squash - Rejeitar reserva no mesmo horário e quadra - Exemplos - Example #1.2" classname="Reservar quadras e aulas de squash - Rejeitar reserva no mesmo horário e quadra - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Atender clientes avulsos da sauna - Abrir o atendimento da data atual" classname="Atender clientes avulsos da sauna" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Atender clientes avulsos da sauna - Adicionar cliente avulso com cobrança inicial" classname="Atender clientes avulsos da sauna" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Atender clientes avulsos da sauna - Acrescentar consumo à conta selecionada" classname="Atender clientes avulsos da sauna" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Atender clientes avulsos da sauna - Consultar a conta de um cliente avulso" classname="Atender clientes avulsos da sauna" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Atender clientes avulsos da sauna - Excluir conta ainda não paga" classname="Atender clientes avulsos da sauna" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Atender clientes avulsos da sauna - Preservar conta paga contra exclusão" classname="Atender clientes avulsos da sauna" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Atender clientes avulsos da sauna - Permitir pagamento de conta anterior" classname="Atender clientes avulsos da sauna" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Atender clientes avulsos da sauna - Restringir alterações fora da data atual - Exemplos - Example #1.1" classname="Atender clientes avulsos da sauna - Restringir alterações fora da data atual - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Atender clientes avulsos da sauna - Restringir alterações fora da data atual - Exemplos - Example #1.2" classname="Atender clientes avulsos da sauna - Restringir alterações fora da data atual - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Atender clientes avulsos da sauna - Restringir alterações fora da data atual - Exemplos - Example #1.3" classname="Atender clientes avulsos da sauna - Restringir alterações fora da data atual - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Atender clientes avulsos da sauna - Restringir alterações fora da data atual - Exemplos - Example #1.4" classname="Atender clientes avulsos da sauna - Restringir alterações fora da data atual - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Configurar valores e vencimentos - Registrar os valores obrigatórios" classname="Configurar valores e vencimentos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Configurar valores e vencimentos - Atualizar a configuração existente" classname="Configurar valores e vencimentos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Configurar valores e vencimentos - Validar dias de vencimento - Exemplos - Example #1.1" classname="Configurar valores e vencimentos - Validar dias de vencimento - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Configurar valores e vencimentos - Validar dias de vencimento - Exemplos - Example #1.2" classname="Configurar valores e vencimentos - Validar dias de vencimento - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Configurar valores e vencimentos - Validar dias de vencimento - Exemplos - Example #1.3" classname="Configurar valores e vencimentos - Validar dias de vencimento - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Configurar valores e vencimentos - Validar dias de vencimento - Exemplos - Example #1.4" classname="Configurar valores e vencimentos - Validar dias de vencimento - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Configurar valores e vencimentos - Validar dias de vencimento - Exemplos - Example #1.5" classname="Configurar valores e vencimentos - Validar dias de vencimento - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Configurar valores e vencimentos - Exigir valores básicos - Exemplos - Example #1.1" classname="Configurar valores e vencimentos - Exigir valores básicos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Configurar valores e vencimentos - Exigir valores básicos - Exemplos - Example #1.2" classname="Configurar valores e vencimentos - Exigir valores básicos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+  <testcase name="Configurar valores e vencimentos - Exigir valores básicos - Exemplos - Example #1.3" classname="Configurar valores e vencimentos - Exigir valores básicos - Exemplos" time="0.0">
+    <skipped message="&apos;cucumber.filter.tags=@automatizado&apos; did not match this scenario"/>
+  </testcase>
+</testsuite>

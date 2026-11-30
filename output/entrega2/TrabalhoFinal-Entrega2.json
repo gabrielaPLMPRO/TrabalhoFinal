@@ -1,0 +1,15 @@
+{
+  "estado": "preparado_para_revisao_dos_integrantes",
+  "gerado_em_utc": "2026-11-27T01:27:29.053275+00:00",
+  "pacote": "output/entrega2/TrabalhoFinal-Entrega2.zip",
+  "arquivos_com_hash": 439,
+  "sha256": "ed724c084977a4fcc7eb4086f79cb47da9a40370eb7910e90304511693702800",
+  "excluidos": [
+    ".git",
+    ".tools",
+    "target",
+    "credenciais locais",
+    "caches Python"
+  ],
+  "limite": "Núcleo de quatro módulos. Revisão dos integrantes e teste em outro computador físico não presumidos."
+}

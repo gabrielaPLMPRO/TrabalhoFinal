@@ -1,0 +1,166 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< br.ucs:dante-squash >-------------------------
+[INFO] Building dante-squash 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ dante-squash ---
+[INFO] Deleting C:\Users\guiba\Documents\TrabalhoFinal\target
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ dante-squash ---
+[INFO] Copying 6 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ dante-squash ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 23 source files with javac [debug release 21 module-path] to target\classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ dante-squash ---
+[INFO] Copying 11 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ dante-squash ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 13 source files with javac [debug release 21 module-path] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ dante-squash ---
+[WARNING] useSystemClassLoader setting has no effect when not forking
+[WARNING] The parameter forkCount should likely not be 0. Forking a JVM for tests improves test accuracy. Ensure to have a <forkCount> >= 1.
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] Running br.ucs.dante.bdd.RunCucumberTest
+
+@US01 @clientes @RN01 @automatizado
+Cen�rio: Cadastrar cliente com os dados obrigat�rios           # features/clientes.feature:12
+  Dado que o sistema est� pronto para manter cadastros         # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que informei o nome "Ana Souza" sem informar um c�digo  # br.ucs.dante.bdd.ClienteSteps.informarNome(java.lang.String)
+  Quando solicito o cadastro do cliente                        # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Ent�o o cliente deve receber um c�digo positivo dispon�vel   # br.ucs.dante.bdd.ClienteSteps.codigoGerado()
+  E deve aparecer na consulta de clientes com o nome informado # br.ucs.dante.bdd.ClienteSteps.consultar()
+  E seus dados opcionais podem permanecer ausentes             # br.ucs.dante.bdd.ClienteSteps.opcionais()
+
+@US01 @clientes @RN01 @automatizado
+Esquema do Cen�rio: Validar o preenchimento e o tamanho do nome # features/clientes.feature:35
+  Dado que o sistema est� pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que os demais dados do cliente s�o v�lidos               # br.ucs.dante.bdd.ClienteSteps.dadosValidos()
+  E que o nome informado corresponde a "ausente"                # br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)
+  Quando solicito o cadastro do cliente                         # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Ent�o o cadastro deve ser "rejeitado"                         # br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)
+  E o motivo deve corresponder a "nome obrigat�rio"             # br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)
+
+@US01 @clientes @RN01 @automatizado
+Esquema do Cen�rio: Validar o preenchimento e o tamanho do nome # features/clientes.feature:36
+  Dado que o sistema est� pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que os demais dados do cliente s�o v�lidos               # br.ucs.dante.bdd.ClienteSteps.dadosValidos()
+  E que o nome informado corresponde a "vazio"                  # br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)
+  Quando solicito o cadastro do cliente                         # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Ent�o o cadastro deve ser "rejeitado"                         # br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)
+  E o motivo deve corresponder a "nome obrigat�rio"             # br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)
+
+@US01 @clientes @RN01 @automatizado
+Esquema do Cen�rio: Validar o preenchimento e o tamanho do nome # features/clientes.feature:37
+  Dado que o sistema est� pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que os demais dados do cliente s�o v�lidos               # br.ucs.dante.bdd.ClienteSteps.dadosValidos()
+  E que o nome informado corresponde a "apenas espa�os"         # br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)
+  Quando solicito o cadastro do cliente                         # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Ent�o o cadastro deve ser "rejeitado"                         # br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)
+  E o motivo deve corresponder a "nome obrigat�rio"             # br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)
+
+@US01 @clientes @RN01 @automatizado
+Esquema do Cen�rio: Validar o preenchimento e o tamanho do nome # features/clientes.feature:38
+  Dado que o sistema est� pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que os demais dados do cliente s�o v�lidos               # br.ucs.dante.bdd.ClienteSteps.dadosValidos()
+  E que o nome informado corresponde a "1 caractere n�o branco" # br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)
+  Quando solicito o cadastro do cliente                         # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Ent�o o cadastro deve ser "aceito"                            # br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)
+  E o motivo deve corresponder a "dados v�lidos"                # br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)
+
+@US01 @clientes @RN01 @automatizado
+Esquema do Cen�rio: Validar o preenchimento e o tamanho do nome # features/clientes.feature:39
+  Dado que o sistema est� pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que os demais dados do cliente s�o v�lidos               # br.ucs.dante.bdd.ClienteSteps.dadosValidos()
+  E que o nome informado corresponde a "50 caracteres v�lidos"  # br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)
+  Quando solicito o cadastro do cliente                         # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Ent�o o cadastro deve ser "aceito"                            # br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)
+  E o motivo deve corresponder a "dados v�lidos"                # br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)
+
+@US01 @clientes @RN01 @automatizado
+Esquema do Cen�rio: Validar o preenchimento e o tamanho do nome # features/clientes.feature:40
+  Dado que o sistema est� pronto para manter cadastros          # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que os demais dados do cliente s�o v�lidos               # br.ucs.dante.bdd.ClienteSteps.dadosValidos()
+  E que o nome informado corresponde a "51 caracteres v�lidos"  # br.ucs.dante.bdd.ClienteSteps.nomeDeFronteira(java.lang.String)
+  Quando solicito o cadastro do cliente                         # br.ucs.dante.bdd.ClienteSteps.cadastrar()
+  Ent�o o cadastro deve ser "rejeitado"                         # br.ucs.dante.bdd.ClienteSteps.resultadoCadastro(java.lang.String)
+  E o motivo deve corresponder a "nome acima de 50 caracteres"  # br.ucs.dante.bdd.ClienteSteps.motivo(java.lang.String)
+
+@US01 @clientes @RN02 @automatizado
+Esquema do Cen�rio: Impedir exclus�o de cliente com v�nculos           # features/clientes.feature:104
+  Dado que o sistema est� pronto para manter cadastros                 # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que existe um cliente com "consumo" associado                   # br.ucs.dante.bdd.ClienteSteps.associar(java.lang.String)
+  Quando confirmo sua exclus�o                                         # br.ucs.dante.bdd.ClienteSteps.excluir()
+  Ent�o a exclus�o deve ser rejeitada por exist�ncia de v�nculo        # br.ucs.dante.bdd.ClienteSteps.rejeitarExclusao()
+  E o cliente e seus registros associados devem permanecer inalterados # br.ucs.dante.bdd.ClienteSteps.preservar()
+
+@US01 @clientes @RN02 @automatizado
+Esquema do Cen�rio: Impedir exclus�o de cliente com v�nculos           # features/clientes.feature:105
+  Dado que o sistema est� pronto para manter cadastros                 # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que existe um cliente com "pagamento" associado                 # br.ucs.dante.bdd.ClienteSteps.associar(java.lang.String)
+  Quando confirmo sua exclus�o                                         # br.ucs.dante.bdd.ClienteSteps.excluir()
+  Ent�o a exclus�o deve ser rejeitada por exist�ncia de v�nculo        # br.ucs.dante.bdd.ClienteSteps.rejeitarExclusao()
+  E o cliente e seus registros associados devem permanecer inalterados # br.ucs.dante.bdd.ClienteSteps.preservar()
+
+@US01 @clientes @RN02 @automatizado
+Esquema do Cen�rio: Impedir exclus�o de cliente com v�nculos           # features/clientes.feature:106
+  Dado que o sistema est� pronto para manter cadastros                 # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que existe um cliente com "participa��o na sauna" associado     # br.ucs.dante.bdd.ClienteSteps.associar(java.lang.String)
+  Quando confirmo sua exclus�o                                         # br.ucs.dante.bdd.ClienteSteps.excluir()
+  Ent�o a exclus�o deve ser rejeitada por exist�ncia de v�nculo        # br.ucs.dante.bdd.ClienteSteps.rejeitarExclusao()
+  E o cliente e seus registros associados devem permanecer inalterados # br.ucs.dante.bdd.ClienteSteps.preservar()
+
+@US01 @clientes @RN02 @automatizado
+Esquema do Cen�rio: Impedir exclus�o de cliente com v�nculos           # features/clientes.feature:107
+  Dado que o sistema est� pronto para manter cadastros                 # br.ucs.dante.bdd.ClienteSteps.preparar()
+  Dado que existe um cliente com "reserva de squash" associado         # br.ucs.dante.bdd.ClienteSteps.associar(java.lang.String)
+  Quando confirmo sua exclus�o                                         # br.ucs.dante.bdd.ClienteSteps.excluir()
+  Ent�o a exclus�o deve ser rejeitada por exist�ncia de v�nculo        # br.ucs.dante.bdd.ClienteSteps.rejeitarExclusao()
+  E o cliente e seus registros associados devem permanecer inalterados # br.ucs.dante.bdd.ClienteSteps.preservar()
+[WARNING] Tests run: 220, Failures: 0, Errors: 0, Skipped: 209, Time elapsed: 5.730 s -- in br.ucs.dante.bdd.RunCucumberTest
+[INFO] Running br.ucs.dante.InicializacaoTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in br.ucs.dante.InicializacaoTest
+[INFO] Running br.ucs.dante.repository.ClienteRepositoryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.555 s -- in br.ucs.dante.repository.ClienteRepositoryTest
+[INFO] Running br.ucs.dante.repository.ConsumoRepositoryTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.103 s -- in br.ucs.dante.repository.ConsumoRepositoryTest
+[INFO] Running br.ucs.dante.repository.DatabaseConnectionTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in br.ucs.dante.repository.DatabaseConnectionTest
+[INFO] Running br.ucs.dante.repository.PagamentoRepositoryTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.621 s -- in br.ucs.dante.repository.PagamentoRepositoryTest
+[INFO] Running br.ucs.dante.repository.ProdutoRepositoryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.931 s -- in br.ucs.dante.repository.ProdutoRepositoryTest
+[INFO] Running br.ucs.dante.service.ClienteServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in br.ucs.dante.service.ClienteServiceTest
+[INFO] Running br.ucs.dante.service.ConsumoServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in br.ucs.dante.service.ConsumoServiceTest
+[INFO] Running br.ucs.dante.service.PagamentoServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in br.ucs.dante.service.PagamentoServiceTest
+[INFO] Running br.ucs.dante.service.ProdutoServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in br.ucs.dante.service.ProdutoServiceTest
+[INFO] Running br.ucs.dante.ui.TelaLoaderTest
+mvn.cmd : nov. 26, 2026 8:14:52 PM com.sun.javafx.application.PlatformImpl startup
+No C:\Users\guiba\Documents\TrabalhoFinal\scripts\testar.ps1:20 caractere:12
++     else { & $mavenTeste clean test }
++            ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (nov. 26, 2026 8...ormImpl startup:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ADVERT�NCIA: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @23ba2c1e'
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.351 s -- in br.ucs.dante.ui.TelaLoaderTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[WARNING] Tests run: 270, Failures: 0, Errors: 0, Skipped: 209
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  16.273 s
+[INFO] Finished at: 2026-11-26T20:14:53-03:00
+[INFO] ------------------------------------------------------------------------

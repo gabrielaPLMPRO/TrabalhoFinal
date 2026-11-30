@@ -1,0 +1,16 @@
+[
+  {
+    "descobertos": 279,
+    "executados": 104,
+    "ignorados": 175,
+    "falhas_erros": 0,
+    "fase": "suite-completa"
+  },
+  {
+    "descobertos": 220,
+    "executados": 45,
+    "ignorados": 175,
+    "falhas_erros": 0,
+    "fase": "bdd"
+  }
+]

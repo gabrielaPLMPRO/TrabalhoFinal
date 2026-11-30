@@ -1,0 +1,7 @@
+{
+    "pasta":  "target/revisao-interface-20261126-220916-680",
+    "codigo_saida_maven":  0,
+    "teste":  "TelaLoaderTest#deveExecutarFluxoPrincipalPelaInterfaceComPostgresql",
+    "inicio":  "2026-11-26T22:09:16.6793623-03:00",
+    "fim":  "2026-11-26T22:10:09.4190631-03:00"
+}

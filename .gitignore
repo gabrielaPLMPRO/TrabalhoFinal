@@ -8,6 +8,21 @@ target/
 *.log
 !docs/validacao/antes/*.log
 !docs/validacao/depois/*.log
+!docs/validacao/2026-11-26/*.log
+!docs/validacao/2026-11-26-consumos/antes/*.log
+!docs/validacao/2026-11-26-consumos/depois/*.log
+!docs/validacao/2026-11-26-revisao-interface/*.log
+!docs/validacao/2026-11-26-nucleo/*.log
+!docs/validacao/2026-11-26-pacote/*.log
+!docs/validacao/2026-11-26-revisao-testes/*.log
+!docs/validacao/2026-11-26-recebimento/*.log
+!docs/validacao/2026-11-26-estorno/*.log
+!docs/validacao/2026-11-26-estorno/gravacao-antes/*.log
+!docs/validacao/2026-11-26-fluxo-completo/*.log
+!docs/validacao/2026-11-26-validacao-final/*.log
+!docs/validacao/2026-11-26-validacao-final/*/*.log
+!docs/validacao/2026-11-30-versionamento/*.log
+!output/entrega2/validacao-pacote-final/maven.log
 
 # VS Code
 .vscode/
