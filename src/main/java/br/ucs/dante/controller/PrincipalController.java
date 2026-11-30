@@ -8,7 +8,9 @@ import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.Priority;
 
 public final class PrincipalController {
     @FXML private Label tituloPagina;
@@ -31,6 +33,7 @@ public final class PrincipalController {
     }
 
     private void mensagem(String titulo, String descricao) {
+        VBox.setVgrow(conteudoCentral, Priority.NEVER);
         conteudoCentral.getChildren().setAll(componentesIniciais);
         tituloPagina.setText(titulo);
         tituloConteudo.setText(titulo);
@@ -40,7 +43,14 @@ public final class PrincipalController {
     private void abrirModulo(String tela, String titulo) {
         try {
             Parent formulario = telas.carregar(tela);
-            conteudoCentral.getChildren().setAll(formulario);
+            ScrollPane rolagem = new ScrollPane(formulario);
+            rolagem.setFitToWidth(true);
+            rolagem.setPrefViewportHeight(500);
+            rolagem.setMinHeight(0);
+            rolagem.setStyle("-fx-background-color: transparent; -fx-background: white;");
+            VBox.setVgrow(rolagem, Priority.ALWAYS);
+            VBox.setVgrow(conteudoCentral, Priority.ALWAYS);
+            conteudoCentral.getChildren().setAll(rolagem);
             tituloPagina.setText(titulo);
         } catch (IllegalStateException erro) {
             mensagem("Conexão indisponível", erro.getMessage());

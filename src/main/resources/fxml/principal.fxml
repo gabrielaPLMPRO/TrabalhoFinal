@@ -41,6 +41,7 @@
             </HBox>
 
             <VBox fx:id="conteudoCentral"
+      minHeight="0"
       spacing="12"
       styleClass="content-card">
                 <Label fx:id="tituloConteudo"

@@ -53,7 +53,7 @@
                    GridPane.rowIndex="4"
                    GridPane.columnIndex="1"/>
 
-        <Label text="Valor (R$): *"
+        <Label text="Valor unitário (R$): *"
                GridPane.rowIndex="5"/>
         <TextField fx:id="campoValor"
                    promptText="Ex.: 20,00"
@@ -66,6 +66,8 @@
                   text="Consumo pago"
                   GridPane.rowIndex="6"
                   GridPane.columnIndex="1"/>
+        <Label text="Total parcial (R$):" GridPane.rowIndex="7"/>
+        <Label fx:id="totalParcial" text="—" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
     </GridPane>
 
     <HBox spacing="10">
@@ -108,7 +110,7 @@
                          text="Qtd."
                          prefWidth="65"/>
             <TableColumn fx:id="colunaValor"
-                         text="Valor (R$)"
+                         text="Valor unit. (R$)"
                          prefWidth="110"/>
             <TableColumn fx:id="colunaPago"
                          text="Pago"

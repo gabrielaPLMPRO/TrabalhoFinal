@@ -7,7 +7,7 @@
       spacing="16"
       styleClass="clientes-container">
 
-    <Label text="Registro de Pagamentos"
+    <Label text="Recebimentos e estornos"
            styleClass="card-title"/>
 
     <GridPane hgap="16" vgap="12">
@@ -45,16 +45,22 @@
                    GridPane.rowIndex="3"
                    GridPane.columnIndex="1"/>
 
+        <Label text="Desconto (R$): *" GridPane.rowIndex="4"/>
+        <TextField fx:id="campoDesconto" text="0,00" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
         <Label text="Pagamento:"
-               GridPane.rowIndex="4"/>
-        <CheckBox fx:id="campoPagamentoTotal"
-                  text="Pagamento total"
-                  GridPane.rowIndex="4"
+               GridPane.rowIndex="5"/>
+        <CheckBox fx:id="campoPagamentoTotal" disable="true"
+                  text="Total calculado pelo sistema"
+                  GridPane.rowIndex="5"
                   GridPane.columnIndex="1"/>
+
+        <Label text="Dívida em aberto (R$):" GridPane.rowIndex="6"/>
+        <Label fx:id="saldoDevedor" text="0,00" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
     </GridPane>
 
     <HBox spacing="10">
-        <Button text="Salvar"
+        <Button fx:id="botaoReceber" text="Receber"
                 onAction="#salvar"
                 styleClass="primary-button"/>
 
@@ -62,8 +68,8 @@
                 onAction="#pesquisar"
                 styleClass="secondary-button"/>
 
-        <Button text="Excluir"
-                onAction="#excluir"
+        <Button fx:id="botaoEstornar" text="Estornar"
+                onAction="#estornar" disable="true"
                 styleClass="danger-button"/>
 
         <Button text="Limpar"
@@ -71,34 +77,38 @@
                 styleClass="secondary-button"/>
     </HBox>
 
+    <Label fx:id="situacaoPagamento" wrapText="true"/>
+
     <Separator/>
 
     <Label text="Pagamentos registrados"
            styleClass="card-title"/>
 
     <TableView fx:id="tabelaPagamentos"
-               prefHeight="270"
+               prefHeight="210"
                VBox.vgrow="ALWAYS">
         <columns>
             <TableColumn fx:id="colunaCliente"
                          text="Cliente"
-                         prefWidth="110"/>
+                         prefWidth="80"/>
 
             <TableColumn fx:id="colunaData"
                          text="Data"
-                         prefWidth="130"/>
+                         prefWidth="100"/>
 
             <TableColumn fx:id="colunaSequencia"
                          text="Seq."
-                         prefWidth="85"/>
+                         prefWidth="55"/>
 
             <TableColumn fx:id="colunaValor"
                          text="Valor (R$)"
-                         prefWidth="150"/>
+                         prefWidth="100"/>
 
             <TableColumn fx:id="colunaPagamentoTotal"
                          text="Pagamento total"
-                         prefWidth="150"/>
+                         prefWidth="110"/>
+            <TableColumn fx:id="colunaDesconto" text="Desconto (R$)" prefWidth="105"/>
+            <TableColumn fx:id="colunaSituacao" text="Situação" prefWidth="115"/>
         </columns>
     </TableView>
 

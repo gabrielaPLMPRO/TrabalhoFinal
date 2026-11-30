@@ -2,6 +2,7 @@ package br.ucs.dante;
 
 import br.ucs.dante.repository.DatabaseCheck;
 import br.ucs.dante.repository.DatabaseConnection;
+import br.ucs.dante.repository.BancoIncompletoException;
 import java.sql.SQLException;
 import java.util.Map;
 import java.util.Objects;
@@ -37,9 +38,11 @@ public final class Inicializacao {
             if (banco == null || banco.isBlank()) {
                 return new Resultado(null, "O banco não confirmou a conexão. Verifique a configuração e reinicie.");
             }
-            return new Resultado(database, "Conexão com PostgreSQL verificada.");
+            return new Resultado(database, "Conexão, esquema e dados internos do PostgreSQL verificados.");
         } catch (IllegalArgumentException erro) {
             return new Resultado(null, erro.getMessage() + " Consulte Configurações.");
+        } catch (BancoIncompletoException erro) {
+            return new Resultado(null, "Banco acessível, mas ainda não está pronto. " + erro.getMessage());
         } catch (SQLException | IllegalStateException erro) {
             // Mensagens do driver podem conter endereços ou credenciais.
             return new Resultado(null,

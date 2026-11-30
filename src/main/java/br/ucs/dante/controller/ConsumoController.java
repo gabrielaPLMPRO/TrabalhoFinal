@@ -31,6 +31,7 @@ public class ConsumoController {
     @FXML private TextField campoQuantidade;
     @FXML private TextField campoValor;
     @FXML private CheckBox campoPago;
+    @FXML private Label totalParcial;
 
     @FXML private TableView<Consumo> tabelaConsumos;
     @FXML private TableColumn<Consumo, String> colunaCliente;
@@ -71,6 +72,13 @@ public class ConsumoController {
 
         configurarSeletores();
         configurarTabela();
+        campoQuantidade.textProperty().addListener((obs, antes, depois) -> atualizarTotal());
+        campoValor.textProperty().addListener((obs, antes, depois) -> atualizarTotal());
+        campoProduto.valueProperty().addListener((obs, antes, depois) -> {
+            if (consumoEmEdicao == null && depois != null) {
+                campoValor.setText(String.format(brasil, "%.2f", depois.getPreco()));
+            }
+        });
 
         tabelaConsumos.getSelectionModel()
             .selectedItemProperty()
@@ -220,6 +228,24 @@ public class ConsumoController {
         }
     }
 
+    private void atualizarTotal() {
+        try {
+            int quantidade = lerInteiro(campoQuantidade.getText(), "Quantidade");
+            double valor = lerValor();
+            if (!Double.isFinite(valor) || valor < 0) { throw new IllegalArgumentException(); }
+            totalParcial.setText(java.math.BigDecimal.valueOf(valor)
+                .multiply(java.math.BigDecimal.valueOf(quantidade))
+                .setScale(2, java.math.RoundingMode.HALF_UP).toPlainString().replace('.', ','));
+        } catch (IllegalArgumentException erro) { totalParcial.setText("—"); }
+    }
+
+    private void bloquearDetalhes(boolean bloquear) {
+        campoProduto.setDisable(bloquear);
+        campoQuantidade.setDisable(bloquear);
+        campoValor.setDisable(bloquear);
+        campoPago.setDisable(bloquear);
+    }
+
     private Consumo lerFormulario() {
         Cliente cliente = campoCliente.getValue();
         Produto produto = campoProduto.getValue();
@@ -279,13 +305,18 @@ public class ConsumoController {
         if (!verificarConfiguracao()) return;
 
         try {
+            if (consumoEmEdicao != null) {
+                alerta(Alert.AlertType.WARNING, "Consumo registrado",
+                    "Um consumo registrado não pode ser alterado. Use Limpar para registrar outro consumo.");
+                return;
+            }
             if (consumoEmEdicao == null &&
                     !campoSequencia.getText().isBlank()) {
                 alerta(
                     Alert.AlertType.WARNING,
                     "Novo consumo",
                     "Para cadastrar, deixe a sequência vazia. " +
-                    "Para editar, pesquise ou selecione um consumo."
+                    "Para consultar, pesquise ou selecione um consumo."
                 );
                 return;
             }
@@ -303,18 +334,7 @@ public class ConsumoController {
             Consumo consumo = lerFormulario();
             service.validar(consumo);
 
-            if (consumoEmEdicao == null) {
-                consumos.cadastrar(consumo);
-            } else {
-                if (!consumos.atualizar(consumo)) {
-                    alerta(
-                        Alert.AlertType.WARNING,
-                        "Registro não encontrado",
-                        "O consumo não existe mais no banco."
-                    );
-                    return;
-                }
-            }
+            consumos.cadastrar(consumo);
 
             alerta(
                 Alert.AlertType.INFORMATION,
@@ -449,6 +469,7 @@ public class ConsumoController {
     @FXML
     private void limpar() {
         consumoEmEdicao = null;
+        bloquearDetalhes(false);
 
         tabelaConsumos.getSelectionModel().clearSelection();
 
@@ -493,6 +514,7 @@ public class ConsumoController {
         );
 
         campoPago.setSelected(consumo.getPago());
+        bloquearDetalhes(true);
     }
 
     private void mostrarErro(SQLException erro) {

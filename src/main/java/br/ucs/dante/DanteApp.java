@@ -10,10 +10,6 @@ import javafx.stage.Stage;
 public final class DanteApp extends Application {
     private Inicializacao.Resultado inicializacao;
 
-    public static void main(String[] args) {
-        launch(args);
-    }
-
     @Override
     public void init() {
         // O launcher executa init fora da thread gráfica. JDBC tem timeouts.

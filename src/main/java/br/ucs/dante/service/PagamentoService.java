@@ -3,6 +3,7 @@ package br.ucs.dante.service;
 
 import br.ucs.dante.model.Pagamento;
 
+/** Validação do formato do cadastro legado; novos recebimentos usam RecebimentoService. */
 public class PagamentoService {
 
     public void validar(Pagamento pagamento) {

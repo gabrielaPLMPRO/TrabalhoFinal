@@ -110,20 +110,7 @@ public class ProdutoController {
     }
 
     private int lerCodigo(String valor) {
-        try {
-            int codigo = Integer.parseInt(valor.trim());
-
-            if (codigo <= 0) {
-                throw new NumberFormatException();
-            }
-
-            return codigo;
-
-        } catch (NumberFormatException erro) {
-            throw new IllegalArgumentException(
-                "O código deve ser um número inteiro positivo."
-            );
-        }
+        return new br.ucs.dante.ui.EntradaNumerica().codigo(valor);
     }
 
     private double lerPreco() {
@@ -136,10 +123,8 @@ public class ProdutoController {
         }
 
         try {
-            return Double.parseDouble(
-                valor.replace(",", ".")
-            );
-        } catch (NumberFormatException erro) {
+            return new br.ucs.dante.ui.EntradaNumerica().ler(valor);
+        } catch (IllegalArgumentException erro) {
             throw new IllegalArgumentException(
                 "Informe um preço válido. Exemplo: 12,50."
             );

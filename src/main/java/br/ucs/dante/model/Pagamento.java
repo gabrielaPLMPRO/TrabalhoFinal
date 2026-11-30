@@ -10,6 +10,13 @@ public class Pagamento {
     private Integer sequencia;
     private Double valor;
     private Boolean pagamentoTotal;
+    private boolean estornado;
+    private boolean rastreado;
+    private Double desconto = 0.0;
+    private String motivoEstorno;
+    private java.time.OffsetDateTime estornadoEm;
+    private java.time.OffsetDateTime confirmadoEm;
+    private Long ordemRecebimento;
 
     public Pagamento(
             Integer codigoCliente,
@@ -64,4 +71,19 @@ public class Pagamento {
     public void setPagamentoTotal(Boolean pagamentoTotal) {
         this.pagamentoTotal = pagamentoTotal;
     }
+
+    public boolean isEstornado() { return estornado; }
+    public void setEstornado(boolean estornado) { this.estornado = estornado; }
+    public boolean isRastreado() { return rastreado; }
+    public void setRastreado(boolean rastreado) { this.rastreado = rastreado; }
+    public Double getDesconto() { return desconto; }
+    public void setDesconto(Double desconto) { this.desconto = desconto; }
+    public String getMotivoEstorno() { return motivoEstorno; }
+    public void setMotivoEstorno(String motivoEstorno) { this.motivoEstorno = motivoEstorno; }
+    public java.time.OffsetDateTime getEstornadoEm() { return estornadoEm; }
+    public void setEstornadoEm(java.time.OffsetDateTime estornadoEm) { this.estornadoEm = estornadoEm; }
+    public java.time.OffsetDateTime getConfirmadoEm() { return confirmadoEm; }
+    public void setConfirmadoEm(java.time.OffsetDateTime confirmadoEm) { this.confirmadoEm = confirmadoEm; }
+    public Long getOrdemRecebimento() { return ordemRecebimento; }
+    public void setOrdemRecebimento(Long ordemRecebimento) { this.ordemRecebimento = ordemRecebimento; }
 }

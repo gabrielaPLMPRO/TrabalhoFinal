@@ -1,0 +1,143 @@
+# Decisões de implementação da Entrega 2
+
+Registro iniciado em 26/11/2026. Autorização: preparar a Entrega 2, decidir
+questões técnicas e registrar evidências, consultando somente lacunas de negócio.
+Sem push nem publicação de materiais.
+
+## Escopo e fontes
+
+A Entrega 1, `contexto IA/TRABALHO FINAL.pdf`, pp. 2, 4-5 e 8, descreve a
+reconstrução parcial de Clientes, Produtos, Consumos e Pagamentos. Os demais
+módulos são explicitamente continuidade. A preparação prioriza concluir e
+validar esse núcleo e sua inicialização, distinguindo o catálogo de evolução
+US-06 a US-11 de funcionalidades efetivamente entregues. Não será declarado
+que todo o legado foi migrado. O enunciado atual exige justificar mudanças e
+declarar limitações; a completude funcional continua um critério de avaliação.
+
+## D-01 - Valor unitário nos consumos
+
+DEC-02 do catálogo foi resolvida por evidência do legado:
+`DaoPagamento.totalPagar` calcula `sum(valor * quantidade)`;
+`CoConsumo.calcularTotal` multiplica preço por quantidade; `DaoConsumo` grava
+`VoConsumo.getPreco()` em `valor`. Preservar preço unitário armazenado e mostrar
+o total parcial calculado. O teste antigo que usava quantidade 2 e valor 20
+não demonstrava preço total: era apenas um exemplo de persistência.
+
+## D-02 - Preservação dos consumos
+
+A história §1.2.4 (p. 5) proíbe alterar consumos e excluir consumos pagos;
+`BoConsumo.excluir` confirma o segundo bloqueio no legado. Remover o caminho
+de edição manual da interface e rejeitá-lo também no repositório. A quitação
+financeira terá uma operação própria, transacional, em vez de liberar edição
+genérica. A exclusão deve conferir o estado pago no banco no próprio comando,
+evitando confiar no estado antigo apresentado na tela.
+
+## D-03 - Evidência de desconto e saldo parcial
+
+`BoPagamento.salvar` calcula saldo = dívida - recebimento - desconto.
+`DaoPagamento.alterarPagoConsumosCliente` registra desconto como consumo de
+produto interno 0, quantidade 1, valor negativo e situação paga. Um pagamento
+parcial gera consumo de produto 0, quantidade 1, valor do saldo e não pago.
+São evidências para DEC-03, não justificativa para reproduzir falhas como
+ausência de transação ou geração de crédito negativo por excedente.
+Recebimento acima da dívida, estorno e políticas não descritas exigem decisão
+antes de implementar comportamentos financeiros novos.
+
+## D-04 - Métodos estáticos e lançamento JavaFX
+
+A aplicação JavaFX pode iniciar diretamente como subclasse de `Application`,
+sem um método `main` próprio, conforme a
+[documentação JavaFX 21](https://docs.oracle.com/en/java/java-components/javafx/21/docs/javafx.graphics/javafx/application/Application.html).
+A retirada do `main` só será considerada validada após partida pelo lançador
+real. Ciclos de vida JUnit podem usar instância `PER_CLASS`. Chamadas a APIs
+estáticas da plataforma não são métodos estáticos definidos pelo grupo;
+o inventário deve distinguir essas situações e o legado de referência excluído
+da compilação. Não alterar o legado histórico para alegar migração integral.
+
+## D-05 - Transação dos casos financeiros já definidos
+
+Os recebimentos integral/parcial com desconto não negativo e sem excedente
+podem ser implementados independentemente das duas perguntas encaminhadas.
+`RecebimentoService.receberDentroDaDivida` e `RecebimentoRepository` são uma
+operação explicitamente limitada a esses casos. Não definem política para
+excedente/crédito e ainda não substituem o formulário antigo de pagamentos.
+
+O cálculo usa BigDecimal e arredondamento monetário final a dois decimais,
+HALF_UP, coerente com a apresentação existente em centavos. Pagamento,
+quitação dos consumos em aberto, desconto negativo pago e saldo devedor
+positivo não pago compartilham uma transação. Valores/quantidades originais
+dos consumos são preservados. Os locks de cadastro são adquiridos na ordem
+3, 4 e depois o cliente, antes de ler/bloquear a dívida, evitando inversão
+com os INSERTs existentes e suas FKs. A verificação de rollback induz falha
+somente no commit de uma conexão PostgreSQL real.
+
+Na etapa D-05, as perguntas sobre excedente e manutenção/estorno ainda estavam
+pendentes, sem resposta presumida. Foram resolvidas na decisão D-06 abaixo.
+A implementação intermediária não concluía US-04 nem transformava
+caracterizações antigas de manutenção em regras aceitas.
+
+## D-06 - Estorno e excedente confirmados pelo usuário
+
+**Data:** 26/11/2026. **Origem:** decisão explícita do usuário após esclarecimento
+das alternativas. **Situação:** implementada e validada no fluxo gráfico com
+PostgreSQL; resultados consolidados em `validacao/2026-11-26-validacao-final`.
+
+O usuário decidiu: “vamos implementar o estorno”. Em seguida confirmou:
+“Exigir estornar primeiro os pagamentos mais recentes” e “Rejeitar o excedente
+sem alterar dados”. Esta decisão supera as pendências de D-03/D-05.
+
+### Justificativa da opção escolhida
+
+A alternativa de apenas bloquear alteração/exclusão após a quitação foi
+considerada, mas deixaria um recebimento incorreto sem mecanismo de correção
+nesta versão. Optou-se por implementar estorno para permitir corrigir o
+lançamento sem sobrescrever o pagamento original nem deixar consumos pagos
+sem o recebimento correspondente.
+
+Na Entrega 1, o cadastro permitia atualizar/excluir pagamentos e a integração
+com a quitação não estava confirmada (seção 4, p. 5, e seção 7.2, p. 8).
+Com a quitação transacional, uma alteração isolada do registro deixa de ser
+uma correção suficiente: é necessário desfazer também os efeitos associados.
+A adoção de estorno é uma evolução funcional aprovada e deve ser justificada
+no relatório da Entrega 2, conforme a exigência de registrar mudanças de
+requisitos ou estratégia. Não é uma regra já definida na Entrega 1 nem uma
+implementação que existia integralmente no legado.
+
+### Regras confirmadas e efeitos esperados
+
+A ordem é a de confirmação, para respeitar as dependências de saldos mesmo
+se houver data informada retroativa. O estorno é uma nova operação, não
+exclusão física do pagamento. Serão preservados instante, motivo e snapshots
+dos efeitos de cada recebimento. O estorno restaura os consumos quitados e
+retira da conta ativa os ajustes de desconto/saldo criados pelo recebimento;
+seus valores continuam preservados no histórico de efeitos. Um novo pagamento
+corrige os valores após o estorno, sem sobrescrever o original.
+
+As duas tabelas novas de rastreabilidade são uma complementação técnica ao
+esquema legado, necessária para reverter efeitos sem inferi-los de totais.
+Cadastros históricos sem esses vínculos não terão estorno automático presumido.
+O motivo é obrigatório, com limite técnico de 500 caracteres. Essa operação
+não implementa autenticação de operadores, ausente do escopo original.
+
+Recebimento mais desconto superior à dívida será rejeitado antes de qualquer
+gravação, sem geração de crédito ou mudança nos consumos. Um recebimento
+anterior só poderá ser estornado após os posteriores ainda ativos do mesmo
+cliente. Estornar novamente o mesmo recebimento será rejeitado sem novos
+efeitos. Dados de outros clientes e novos consumos independentes devem ser
+preservados.
+
+### Critérios para considerar a implementação concluída
+
+- Estornar recebimento integral reabre a dívida e mantém o pagamento no histórico.
+- Estornar recebimento parcial/desconto restaura os consumos e remove os ajustes
+  da conta ativa, preservando seus snapshots na trilha.
+- Rejeitar estorno fora da ordem, duplicado ou sem motivo válido sem alterações.
+- Falhas antes do commit revertem todos os efeitos da tentativa de estorno.
+- Mostrar situação e motivo do estorno na interface e conferir o saldo resultante.
+- Executar testes JUnit/BDD e do fluxo gráfico com PostgreSQL real; registrar
+  resultados, migração, limitações de dados antigos e demonstração em vídeo.
+
+O fluxo gráfico aprovado está em `validacao/2026-11-26-fluxo-completo`:
+pagamento de R$ 20,00 com desconto de R$ 5,00 quita R$ 25,00; estorno
+restaura a dívida e preserva pagamento/motivo. Testes também cobrem ordem,
+duplicidade, rollback, concorrência, excedente e trilha inconsistente.
