@@ -2,6 +2,21 @@ $ErrorActionPreference = 'Stop'
 
 Push-Location $PSScriptRoot
 try {
+    # Configuração opcional deste computador. Export-Clixml protege a credencial
+    # com DPAPI; o arquivo permanece em .tools, fora do versionamento/pacote.
+    $configuracaoLocal = Join-Path $PSScriptRoot '.tools/banco-aplicacao.local.xml'
+    $ambienteBancoAusente = -not (Test-Path Env:DANTE_DB_URL) -and
+        -not (Test-Path Env:DANTE_DB_USER) -and -not (Test-Path Env:DANTE_DB_PASSWORD)
+    if ($ambienteBancoAusente -and (Test-Path -LiteralPath $configuracaoLocal)) {
+        $bancoLocal = Import-Clixml -LiteralPath $configuracaoLocal
+        if (-not $bancoLocal.Url -or $bancoLocal.Credencial -isnot [System.Management.Automation.PSCredential]) {
+            throw 'Configuracao local do banco invalida. Configure as variaveis DANTE_DB_URL, DANTE_DB_USER e DANTE_DB_PASSWORD.'
+        }
+        $env:DANTE_DB_URL = $bancoLocal.Url
+        $env:DANTE_DB_USER = $bancoLocal.Credencial.UserName
+        $env:DANTE_DB_PASSWORD = $bancoLocal.Credencial.GetNetworkCredential().Password
+    }
+
     if (-not $env:JAVA_HOME -or -not (Test-Path "$env:JAVA_HOME/bin/java.exe")) {
         $java = Get-Command java.exe -ErrorAction SilentlyContinue
         if ($java) {

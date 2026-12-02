@@ -31,6 +31,22 @@ $env:DANTE_DB_PASSWORD = 'sua_senha'
 ./iniciar.ps1
 ```
 
+No Windows, o inicializador também aceita uma configuração local protegida
+para permitir abrir `iniciar.cmd` com duplo clique. Para criá-la uma vez:
+
+```powershell
+New-Item -ItemType Directory -Force .tools | Out-Null
+[pscustomobject]@{
+    Url = 'jdbc:postgresql://localhost:5432/dante_squash'
+    Credencial = Get-Credential -Message 'Credenciais do PostgreSQL da aplicação'
+} | Export-Clixml .tools/banco-aplicacao.local.xml
+```
+
+Essa configuração é usada apenas quando nenhuma das três variáveis de conexão
+está definida. A senha é protegida pelo Windows para o usuário e computador que
+criaram o arquivo. `.tools` não é versionada nem incluída no ZIP; em outro
+computador, configure novamente. O PostgreSQL precisa estar em execução.
+
 Sem configuração/conexão, tabelas/colunas obrigatórias ou registros internos
 básicos, a tela inicial abre com aviso e os cadastros ficam bloqueados.
 O esquema compartilhado está em `database/schema.sql`. Para criar a base da
