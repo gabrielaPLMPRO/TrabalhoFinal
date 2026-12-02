@@ -36,7 +36,7 @@ public class ProdutoRepositoryTest {
         Produto produto = new Produto(
             null,
             "Produto Teste Automatizado",
-            12.50,
+            new java.math.BigDecimal("12.50"),
             "UN"
         );
 
@@ -44,7 +44,7 @@ public class ProdutoRepositoryTest {
 
         try {
             // Cadastrar
-            repository.salvar(produto);
+            repository.cadastrar(produto);
             codigo = produto.getCodigo();
 
             assertNotNull(codigo);
@@ -59,14 +59,14 @@ public class ProdutoRepositoryTest {
                 "Produto Teste Automatizado",
                 encontrado.getDescricao()
             );
-            assertEquals(12.50, encontrado.getPreco(), 0.001);
+            assertEquals(0, new java.math.BigDecimal("12.50").compareTo(encontrado.getPreco()));
             assertEquals("UN", encontrado.getUnidade());
 
             // Atualizar
             produto.setDescricao("Produto Atualizado");
-            produto.setPreco(19.90);
+            produto.setPreco(new java.math.BigDecimal("19.90"));
 
-            repository.salvar(produto);
+            repository.atualizarCadastro(produto);
 
             Produto atualizado =
                 repository.buscarPorCodigo(codigo);
@@ -76,7 +76,7 @@ public class ProdutoRepositoryTest {
                 "Produto Atualizado",
                 atualizado.getDescricao()
             );
-            assertEquals(19.90, atualizado.getPreco(), 0.001);
+            assertEquals(0, new java.math.BigDecimal("19.90").compareTo(atualizado.getPreco()));
 
             // Listar
             Integer codigoConsultado = codigo;
@@ -126,11 +126,11 @@ void deveImpedirExclusaoDeProdutoComConsumo() throws Exception {
         Produto produto = new Produto(
             null,
             "Produto com consumo de teste",
-            8.50,
+            new java.math.BigDecimal("8.50"),
             "UN"
         );
 
-        repository.salvar(produto);
+        repository.cadastrar(produto);
         codigoProduto = produto.getCodigo();
 
         // Criar um cliente temporario para associar o consumo.

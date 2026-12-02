@@ -41,7 +41,7 @@ public class ConsumoSteps {
         switch (dado) {
             case "produto" -> tentativa.setCodigoProduto(banco.produto().getCodigo());
             case "quantidade" -> tentativa.setQuantidade(3);
-            case "valor" -> tentativa.setValor(50.0);
+            case "valor" -> tentativa.setValor(new java.math.BigDecimal("50.0"));
             case "cliente" -> tentativa.setCodigoCliente(banco.cliente().getCodigo());
             case "data" -> tentativa.setData(original.getData().plusDays(1));
             case "sequência" -> tentativa.setSequencia(original.getSequencia() + 1);

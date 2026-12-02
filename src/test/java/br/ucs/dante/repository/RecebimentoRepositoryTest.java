@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class RecebimentoRepositoryTest {
     private Consumo divida(BancoTeste banco) throws Exception {
         Consumo consumo = new Consumo(banco.cliente().getCodigo(), LocalDate.of(2026, 11, 26), null,
-            banco.produto().getCodigo(), 2, 50.0, false);
+            banco.produto().getCodigo(), 2, new java.math.BigDecimal("50.0"), false);
         return new ConsumoRepository(banco.database()).cadastrar(consumo);
     }
 
@@ -33,10 +33,10 @@ class RecebimentoRepositoryTest {
             var salvos = new ConsumoRepository(banco.database()).listar().stream()
                 .filter(c -> c.getCodigoCliente().equals(consumo.getCodigoCliente())).toList();
             assertEquals(3, salvos.size());
-            assertTrue(salvos.stream().anyMatch(c -> c.getCodigoProduto() == 0 && c.getValor() == -10.0 && c.getPago() && c.getQuantidade() == 1));
-            assertTrue(salvos.stream().anyMatch(c -> c.getCodigoProduto() == 0 && c.getValor() == 50.0 && !c.getPago() && c.getQuantidade() == 1));
+            assertTrue(salvos.stream().anyMatch(c -> c.getCodigoProduto() == 0 && c.getValor().compareTo(new java.math.BigDecimal("-10.0")) == 0 && c.getPago() && c.getQuantidade() == 1));
+            assertTrue(salvos.stream().anyMatch(c -> c.getCodigoProduto() == 0 && c.getValor().compareTo(new java.math.BigDecimal("50.0")) == 0 && !c.getPago() && c.getQuantidade() == 1));
             Consumo original = new ConsumoRepository(banco.database()).buscar(consumo.getCodigoCliente(), consumo.getData(), consumo.getSequencia());
-            assertEquals(50.0, original.getValor()); assertEquals(2, original.getQuantidade()); assertTrue(original.getPago());
+            assertEquals(0, new java.math.BigDecimal("50.0").compareTo(original.getValor())); assertEquals(2, original.getQuantidade()); assertTrue(original.getPago());
         }
     }
 
@@ -70,7 +70,7 @@ class RecebimentoRepositoryTest {
                 .filter(c -> c.getCodigoCliente().equals(consumo.getCodigoCliente())).toList();
             assertEquals(1, salvos.size());
             assertFalse(salvos.get(0).getPago());
-            assertEquals(50.0, salvos.get(0).getValor()); assertEquals(2, salvos.get(0).getQuantidade());
+            assertEquals(0, new java.math.BigDecimal("50.0").compareTo(salvos.get(0).getValor())); assertEquals(2, salvos.get(0).getQuantidade());
         }
     }
 
@@ -97,7 +97,7 @@ class RecebimentoRepositoryTest {
             var pagamentos = new PagamentoRepository(banco.database()).listar().stream()
                 .filter(p -> p.getCodigoCliente().equals(consumo.getCodigoCliente())).toList();
             assertEquals(2, pagamentos.size());
-            assertEquals(100.0, pagamentos.stream().mapToDouble(p -> p.getValor()).sum());
+            assertEquals(0, new BigDecimal("100.0").compareTo(pagamentos.stream().map(p -> p.getValor()).reduce(BigDecimal.ZERO, BigDecimal::add)));
             assertTrue(new ConsumoRepository(banco.database()).listar().stream()
                 .filter(c -> c.getCodigoCliente().equals(consumo.getCodigoCliente())).allMatch(Consumo::getPago));
         }

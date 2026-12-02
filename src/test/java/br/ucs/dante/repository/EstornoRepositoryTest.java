@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class EstornoRepositoryTest {
     private Consumo divida(BancoTeste banco) throws SQLException {
         Consumo consumo = new Consumo(banco.cliente().getCodigo(), LocalDate.of(2026, 11, 26), null,
-            banco.produto().getCodigo(), 2, 50.0, false);
+            banco.produto().getCodigo(), 2, new java.math.BigDecimal("50.0"), false);
         return new ConsumoRepository(banco.database()).cadastrar(consumo);
     }
 
@@ -59,7 +59,7 @@ class EstornoRepositoryTest {
             assertTrue(historico.isEstornado()); assertTrue(historico.isRastreado());
             assertNotNull(historico.getEstornadoEm()); assertNotNull(historico.getConfirmadoEm());
             assertEquals("Correção do recebimento", historico.getMotivoEstorno());
-            assertEquals(100.0, historico.getValor());
+            assertEquals(0, new java.math.BigDecimal("100.0").compareTo(historico.getValor()));
             Consumo novoSalvo = new ConsumoRepository(banco.database()).buscar(novo.getCodigoCliente(), novo.getData(), novo.getSequencia());
             assertFalse(novoSalvo.getPago()); assertEquals(novo.getValor(), novoSalvo.getValor());
             assertFalse(new ConsumoRepository(banco.database()).buscar(outro.getCodigoCliente(), outro.getData(), outro.getSequencia()).getPago());
@@ -80,7 +80,7 @@ class EstornoRepositoryTest {
             var ativos = new ConsumoRepository(banco.database()).listar().stream()
                 .filter(c -> c.getCodigoCliente().equals(original.getCodigoCliente())).toList();
             assertEquals(1, ativos.size()); assertFalse(ativos.get(0).getPago());
-            assertEquals(50.0, ativos.get(0).getValor()); assertEquals(2, ativos.get(0).getQuantidade());
+            assertEquals(0, new java.math.BigDecimal("50.0").compareTo(ativos.get(0).getValor())); assertEquals(2, ativos.get(0).getQuantidade());
             try (var connection = banco.database().conectar(); var ps = connection.prepareStatement(
                     "SELECT count(*) FROM recebimento_efeitos WHERE pagamento_cliente = ?")) {
                 ps.setInt(1, original.getCodigoCliente());

@@ -21,9 +21,9 @@ public class ClienteRepositoryTest {
         PagamentoRepository pagamentos = new PagamentoRepository(database);
         Cliente cliente = new Cliente(null, "Cliente RN02 pagamento", null, null, null);
         var pagamento = new br.ucs.dante.model.Pagamento(
-            null, LocalDate.of(2026, 11, 17), null, 10.0, false);
+            null, LocalDate.of(2026, 11, 17), null, new java.math.BigDecimal("10.0"), false);
         try {
-            clientes.salvar(cliente);
+            clientes.cadastrar(cliente);
             pagamento.setCodigoCliente(cliente.getCodigo());
             pagamentos.cadastrar(pagamento);
             assertThrows(IllegalStateException.class, () -> clientes.excluir(cliente.getCodigo()));
@@ -71,7 +71,7 @@ public class ClienteRepositoryTest {
 
         try {
             // CADASTRAR
-            repository.salvar(cliente);
+            repository.cadastrar(cliente);
 
             codigo = cliente.getCodigo();
 
@@ -90,7 +90,7 @@ public class ClienteRepositoryTest {
 
             // ATUALIZAR
             cliente.setNome("Cliente Teste Atualizado");
-            repository.salvar(cliente);
+            repository.atualizarCadastro(cliente);
 
             Cliente atualizado = repository.buscarPorCodigo(codigo);
 
@@ -144,7 +144,7 @@ void deveImpedirExclusaoDeClienteComConsumo() throws Exception {
     Integer codigoProduto = null;
 
     try {
-        repository.salvar(cliente);
+        repository.cadastrar(cliente);
         codigoCliente = cliente.getCodigo();
 
         try (var conexao = database.conectar()) {

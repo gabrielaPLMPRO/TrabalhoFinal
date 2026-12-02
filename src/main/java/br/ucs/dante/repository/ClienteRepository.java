@@ -99,36 +99,43 @@ public class ClienteRepository {
         }
     }
 
-    public Cliente salvar(Cliente cliente) throws SQLException {
+    public Cliente cadastrar(Cliente cliente) throws SQLException {
+        return gravar(cliente, true);
+    }
 
+    public Cliente atualizarCadastro(Cliente cliente) throws SQLException {
+        return gravar(cliente, false);
+    }
+
+    private Cliente gravar(Cliente cliente, boolean novo) throws SQLException {
+        java.util.Objects.requireNonNull(cliente, "Cadastro não informado.");
+        if (!novo && cliente.getCodigo() == null) {
+            throw new IllegalArgumentException("Informe o código do cadastro a atualizar.");
+        }
+        if (cliente.getCodigo() != null && cliente.getCodigo() <= 0) {
+            throw new IllegalArgumentException("O código deve ser positivo.");
+        }
         try (Connection conexao = database.conectar()) {
             conexao.setAutoCommit(false);
-
             try {
-                // Serializa cadastros e atualizações que utilizam
-                // este repositório, evitando códigos duplicados.
-                try (PreparedStatement ps = conexao.prepareStatement(
-                        "SELECT pg_advisory_xact_lock(2026, 1)")) {
+                try (PreparedStatement ps = conexao.prepareStatement("SELECT pg_advisory_xact_lock(2026, 1)")) {
                     ps.execute();
                 }
-
                 Integer codigo = cliente.getCodigo();
-
-                if (codigo == null) {
-                    codigo = proximoCodigo(conexao);
+                if (novo) {
+                    if (codigo == null) { codigo = proximoCodigo(conexao); }
                     inserir(conexao, codigo, cliente);
-                } else if (existeNaConexao(conexao, codigo)) {
-                    atualizar(conexao, codigo, cliente);
                 } else {
-                    inserir(conexao, codigo, cliente);
+                    atualizar(conexao, codigo, cliente);
                 }
-
                 conexao.commit();
                 cliente.setCodigo(codigo);
                 return cliente;
-
             } catch (SQLException | RuntimeException erro) {
-                conexao.rollback();
+                try { conexao.rollback(); } catch (SQLException rollback) { erro.addSuppressed(rollback); }
+                if (erro instanceof SQLException sql && "23505".equals(sql.getSQLState())) {
+                    throw new IllegalArgumentException("O código já está cadastrado. Atualize a consulta antes de editar.", erro);
+                }
                 throw erro;
             }
         }
@@ -144,20 +151,6 @@ public class ClienteRepository {
              ResultSet rs = ps.executeQuery()) {
             rs.next();
             return Math.max(1, rs.getInt(1));
-        }
-    }
-
-    private boolean existeNaConexao(
-            Connection conexao, int codigo) throws SQLException {
-
-        try (PreparedStatement ps = conexao.prepareStatement(
-                "SELECT 1 FROM clientes WHERE codigo = ?")) {
-
-            ps.setInt(1, codigo);
-
-            try (ResultSet rs = ps.executeQuery()) {
-                return rs.next();
-            }
         }
     }
 
@@ -194,7 +187,9 @@ public class ClienteRepository {
             ps.setString(3, formatarData(cliente.getDataAniversario()));
             ps.setString(4, cliente.getTelefone());
             ps.setInt(5, codigo);
-            ps.executeUpdate();
+            if (ps.executeUpdate() != 1) {
+                throw new IllegalArgumentException("Cadastro não encontrado; nenhuma atualização foi realizada.");
+            }
         }
     }
 

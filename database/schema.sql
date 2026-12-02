@@ -6,23 +6,23 @@ CREATE TABLE clientes (
 );
 CREATE TABLE produtos (
     codigo int PRIMARY KEY, descricao varchar(100) NOT NULL,
-    preco double precision NOT NULL, unidade varchar(100) NOT NULL
+    preco numeric NOT NULL, unidade varchar(100) NOT NULL
 );
 CREATE TABLE valores (
-    codigo int PRIMARY KEY, valorsauna double precision NOT NULL,
-    valoraulasquash double precision NOT NULL, vencimento1 int NOT NULL,
-    valorsquashmensal1 double precision NOT NULL, vencimento2 int,
-    valorsquashmensal2 double precision, vencimento3 int, valorsquashmensal3 double precision
+    codigo int PRIMARY KEY, valorsauna numeric NOT NULL,
+    valoraulasquash numeric NOT NULL, vencimento1 int NOT NULL,
+    valorsquashmensal1 numeric NOT NULL, vencimento2 int,
+    valorsquashmensal2 numeric, vencimento3 int, valorsquashmensal3 numeric
 );
 CREATE TABLE consumos (
     codigo_cliente int REFERENCES clientes(codigo), data int NOT NULL,
     sequencia int NOT NULL, codigo_produto int NOT NULL REFERENCES produtos(codigo),
-    quantidade int NOT NULL, valor double precision NOT NULL, pago boolean NOT NULL,
+    quantidade int NOT NULL, valor numeric NOT NULL, pago boolean NOT NULL,
     PRIMARY KEY (codigo_cliente, data, sequencia)
 );
 CREATE TABLE pagamentos (
     codigo_cliente int REFERENCES clientes(codigo), data int NOT NULL,
-    sequencia int NOT NULL, valor double precision NOT NULL, pagto_total boolean NOT NULL,
+    sequencia int NOT NULL, valor numeric NOT NULL, pagto_total boolean NOT NULL,
     PRIMARY KEY (codigo_cliente, data, sequencia)
 );
 CREATE TABLE consumossauna (
@@ -69,7 +69,7 @@ CREATE TABLE recebimento_efeitos (
     tipo varchar(10) NOT NULL CHECK (tipo IN ('QUITADO', 'DESCONTO', 'SALDO')),
     codigo_produto int NOT NULL,
     quantidade int NOT NULL,
-    valor double precision NOT NULL,
+    valor numeric NOT NULL,
     pago_antes boolean,
     pago_depois boolean NOT NULL,
     PRIMARY KEY (pagamento_cliente, pagamento_data, pagamento_sequencia,

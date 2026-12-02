@@ -216,12 +216,10 @@ public class ConsumoController {
         }
     }
 
-    private double lerValor() {
+    private java.math.BigDecimal lerValor() {
         try {
-            return Double.parseDouble(
-                campoValor.getText().trim().replace(",", ".")
-            );
-        } catch (NumberFormatException erro) {
+            return new br.ucs.dante.ui.EntradaNumerica().monetario(campoValor.getText());
+        } catch (IllegalArgumentException erro) {
             throw new IllegalArgumentException(
                 "Informe um valor válido. Exemplo: 20,00."
             );
@@ -231,9 +229,9 @@ public class ConsumoController {
     private void atualizarTotal() {
         try {
             int quantidade = lerInteiro(campoQuantidade.getText(), "Quantidade");
-            double valor = lerValor();
-            if (!Double.isFinite(valor) || valor < 0) { throw new IllegalArgumentException(); }
-            totalParcial.setText(java.math.BigDecimal.valueOf(valor)
+            java.math.BigDecimal valor = lerValor();
+            if (valor.signum() < 0) { throw new IllegalArgumentException(); }
+            totalParcial.setText(valor
                 .multiply(java.math.BigDecimal.valueOf(quantidade))
                 .setScale(2, java.math.RoundingMode.HALF_UP).toPlainString().replace('.', ','));
         } catch (IllegalArgumentException erro) { totalParcial.setText("—"); }

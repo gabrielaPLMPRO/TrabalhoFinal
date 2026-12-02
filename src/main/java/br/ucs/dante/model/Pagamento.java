@@ -1,6 +1,8 @@
 
 package br.ucs.dante.model;
 
+import java.math.BigDecimal;
+
 import java.time.LocalDate;
 
 public class Pagamento {
@@ -8,11 +10,11 @@ public class Pagamento {
     private Integer codigoCliente;
     private LocalDate data;
     private Integer sequencia;
-    private Double valor;
+    private BigDecimal valor;
     private Boolean pagamentoTotal;
     private boolean estornado;
     private boolean rastreado;
-    private Double desconto = 0.0;
+    private BigDecimal desconto = BigDecimal.ZERO;
     private String motivoEstorno;
     private java.time.OffsetDateTime estornadoEm;
     private java.time.OffsetDateTime confirmadoEm;
@@ -22,7 +24,7 @@ public class Pagamento {
             Integer codigoCliente,
             LocalDate data,
             Integer sequencia,
-            Double valor,
+            BigDecimal valor,
             Boolean pagamentoTotal) {
 
         this.codigoCliente = codigoCliente;
@@ -56,11 +58,11 @@ public class Pagamento {
         this.sequencia = sequencia;
     }
 
-    public Double getValor() {
+    public BigDecimal getValor() {
         return valor;
     }
 
-    public void setValor(Double valor) {
+    public void setValor(BigDecimal valor) {
         this.valor = valor;
     }
 
@@ -76,8 +78,8 @@ public class Pagamento {
     public void setEstornado(boolean estornado) { this.estornado = estornado; }
     public boolean isRastreado() { return rastreado; }
     public void setRastreado(boolean rastreado) { this.rastreado = rastreado; }
-    public Double getDesconto() { return desconto; }
-    public void setDesconto(Double desconto) { this.desconto = desconto; }
+    public BigDecimal getDesconto() { return desconto; }
+    public void setDesconto(BigDecimal desconto) { this.desconto = desconto; }
     public String getMotivoEstorno() { return motivoEstorno; }
     public void setMotivoEstorno(String motivoEstorno) { this.motivoEstorno = motivoEstorno; }
     public java.time.OffsetDateTime getEstornadoEm() { return estornadoEm; }

@@ -165,7 +165,8 @@ private void salvar() {
             }
         }
 
-        service.salvar(cliente);
+        if (codigoEmEdicao == null) { service.cadastrar(cliente); }
+        else { service.atualizarCadastro(cliente); }
 
         alerta(
             Alert.AlertType.INFORMATION,

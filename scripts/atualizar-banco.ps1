@@ -10,8 +10,11 @@ if (-not $env:PGUSER) { throw 'Configure PGUSER e PGPASSWORD para aplicar a evol
 $preferenciaAnterior = $ErrorActionPreference
 try {
     $ErrorActionPreference = 'Continue'
-    & $psqlMigracao -X -h localhost -p 5432 -d $Banco -v ON_ERROR_STOP=1 -f (Join-Path $raizProjeto 'database/migrations/001-recebimentos-estornos.sql')
+    foreach ($arquivoMigracao in (Get-ChildItem -LiteralPath (Join-Path $raizProjeto 'database/migrations') -Filter '*.sql' | Sort-Object Name)) {
+        & $psqlMigracao -X -h localhost -p 5432 -d $Banco -v ON_ERROR_STOP=1 -f $arquivoMigracao.FullName
+        if ($LASTEXITCODE -ne 0) { throw "Falha na migração $($arquivoMigracao.Name); a transação não foi confirmada." }
+    }
     $codigoMigracao = $LASTEXITCODE
 } finally { $ErrorActionPreference = $preferenciaAnterior }
 if ($codigoMigracao -ne 0) { throw 'Falha na atualização do esquema; a transação não foi confirmada.' }
-Write-Output "Histórico de recebimentos e estornos preparado no banco $Banco."
+Write-Output "Migrações e representação monetária decimal preparadas no banco $Banco."

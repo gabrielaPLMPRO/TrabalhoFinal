@@ -34,7 +34,7 @@ public class RecebimentoSteps {
     public void divida() throws SQLException {
         Produto produto = banco.produto();
         original = new Consumo(cliente.getCodigo(), LocalDate.of(2026, 11, 26), null,
-            produto.getCodigo(), 2, 50.0, false);
+            produto.getCodigo(), 2, new java.math.BigDecimal("50.0"), false);
         new ConsumoRepository(banco.database()).cadastrar(original);
         outroCliente = banco.consumo(banco.cliente().getCodigo(), produto.getCodigo(), false);
     }
@@ -54,7 +54,7 @@ public class RecebimentoSteps {
         Pagamento salvo = new PagamentoRepository(banco.database()).buscar(cliente.getCodigo(),
             original.getData(), resultado.pagamento().getSequencia());
         assertNotNull(salvo);
-        assertEquals((double) valor, salvo.getValor());
+        assertEquals(0, BigDecimal.valueOf(valor).compareTo(salvo.getValor()));
         assertEquals(tipo.equals("total"), salvo.getPagamentoTotal());
     }
 
@@ -72,7 +72,7 @@ public class RecebimentoSteps {
         BigDecimal total = BigDecimal.ZERO;
         for (Consumo consumo : new ConsumoRepository(banco.database()).listar()) {
             if (consumo.getCodigoCliente().equals(cliente.getCodigo()) && !consumo.getPago()) {
-                total = total.add(BigDecimal.valueOf(consumo.getValor())
+                total = total.add(consumo.getValor()
                     .multiply(BigDecimal.valueOf(consumo.getQuantidade())));
             }
         }
@@ -97,7 +97,7 @@ public class RecebimentoSteps {
         assertEquals(1, saldos.size());
         assertEquals(0, saldos.get(0).getCodigoProduto());
         assertEquals(1, saldos.get(0).getQuantidade());
-        assertEquals((double) valor, saldos.get(0).getValor());
+        assertEquals(0, BigDecimal.valueOf(valor).compareTo(saldos.get(0).getValor()));
         assertEquals(original.getData(), saldos.get(0).getData());
         assertNotEquals(original.getSequencia(), saldos.get(0).getSequencia());
     }

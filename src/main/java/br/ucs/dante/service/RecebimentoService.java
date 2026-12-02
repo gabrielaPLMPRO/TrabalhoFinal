@@ -26,6 +26,8 @@ public final class RecebimentoService {
         if (desconto == null || desconto.signum() < 0) {
             throw new IllegalArgumentException("O desconto deve ser informado e não pode ser negativo.");
         }
+        new br.ucs.dante.model.Dinheiro().validar(valor);
+        new br.ucs.dante.model.Dinheiro().validar(desconto);
         BigDecimal recebido = valor.setScale(2, RoundingMode.HALF_UP);
         if (recebido.signum() == 0) { throw new IllegalArgumentException("Informe um recebimento de pelo menos um centavo."); }
         return repository.receberDentroDaDivida(cliente, data, recebido,

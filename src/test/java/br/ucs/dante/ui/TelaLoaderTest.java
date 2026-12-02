@@ -123,7 +123,7 @@ class TelaLoaderTest {
                         TableView<br.ucs.dante.model.Consumo> tabela =
                             (TableView<br.ucs.dante.model.Consumo>) raiz.lookup("#tabelaConsumos");
                         var consumo = new br.ucs.dante.model.Consumo(1, java.time.LocalDate.of(2026, 11, 26),
-                            1, 2, 2, 10.0, true);
+                            1, 2, 2, new java.math.BigDecimal("10.0"), true);
                         tabela.getItems().add(consumo);
                         tabela.getSelectionModel().select(consumo);
                         assertTrue(quantidade.isDisabled());
@@ -211,7 +211,7 @@ class TelaLoaderTest {
                         .filter(c -> c.getCodigoCliente().equals(cliente.getCodigo())).toList();
                     assertEquals(1, consumos.size());
                     assertEquals(2, consumos.get(0).getQuantidade());
-                    assertEquals(12.5, consumos.get(0).getValor());
+                    assertEquals(0, new java.math.BigDecimal("12.5").compareTo(consumos.get(0).getValor()));
                     assertFalse(consumos.get(0).getPago());
                     revisao.pausar(2);
 
@@ -230,7 +230,7 @@ class TelaLoaderTest {
                     var pagamentos = new br.ucs.dante.repository.PagamentoRepository(banco.database()).listar().stream()
                         .filter(p -> p.getCodigoCliente().equals(cliente.getCodigo())).toList();
                     assertEquals(1, pagamentos.size());
-                    assertEquals(20.0, pagamentos.get(0).getValor());
+                    assertEquals(0, new java.math.BigDecimal("20.0").compareTo(pagamentos.get(0).getValor()));
                     assertTrue(pagamentos.get(0).getPagamentoTotal());
                     assertTrue(new ConsumoRepository(banco.database()).listar().stream()
                         .filter(c -> c.getCodigoCliente().equals(cliente.getCodigo())).allMatch(br.ucs.dante.model.Consumo::getPago));

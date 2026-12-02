@@ -45,7 +45,7 @@ public class ConsumoRepository {
             rs.getInt("sequencia"),
             rs.getInt("codigo_produto"),
             rs.getInt("quantidade"),
-            rs.getDouble("valor"),
+            rs.getBigDecimal("valor"),
             rs.getBoolean("pago")
         );
     }
@@ -162,7 +162,7 @@ public class ConsumoRepository {
                     ps.setInt(3, sequencia);
                     ps.setInt(4, consumo.getCodigoProduto());
                     ps.setInt(5, consumo.getQuantidade());
-                    ps.setDouble(6, consumo.getValor());
+                    ps.setBigDecimal(6, consumo.getValor());
                     ps.setBoolean(7, consumo.getPago());
 
                     ps.executeUpdate();

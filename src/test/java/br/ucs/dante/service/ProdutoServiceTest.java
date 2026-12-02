@@ -13,7 +13,7 @@ public class ProdutoServiceTest {
     @Test
     void deveAceitarProdutoValido() {
         Produto produto = new Produto(
-            null, "Água mineral", 5.50, "UN"
+            null, "Água mineral", new java.math.BigDecimal("5.50"), "UN"
         );
 
         assertDoesNotThrow(() -> service.validar(produto));
@@ -22,7 +22,7 @@ public class ProdutoServiceTest {
     @Test
     void deveImpedirDescricaoVazia() {
         Produto produto = new Produto(
-            null, "", 5.50, "UN"
+            null, "", new java.math.BigDecimal("5.50"), "UN"
         );
 
         assertThrows(
@@ -34,7 +34,7 @@ public class ProdutoServiceTest {
     @Test
     void deveImpedirDescricaoMaiorQue100Caracteres() {
         Produto produto = new Produto(
-            null, "A".repeat(101), 5.50, "UN"
+            null, "A".repeat(101), new java.math.BigDecimal("5.50"), "UN"
         );
 
         assertThrows(
@@ -46,7 +46,7 @@ public class ProdutoServiceTest {
     @Test
     void deveImpedirPrecoNegativo() {
         Produto produto = new Produto(
-            null, "Água mineral", -2.00, "UN"
+            null, "Água mineral", new java.math.BigDecimal("-2.00"), "UN"
         );
 
         assertThrows(
@@ -58,7 +58,7 @@ public class ProdutoServiceTest {
     @Test
     void deveImpedirUnidadeVazia() {
         Produto produto = new Produto(
-            null, "Água mineral", 5.50, ""
+            null, "Água mineral", new java.math.BigDecimal("5.50"), ""
         );
 
         assertThrows(

@@ -34,12 +34,13 @@ public class ProdutoService {
         }
 
         if (produto.getPreco() == null
-                || !Double.isFinite(produto.getPreco())
-                || produto.getPreco() < 0) {
+                || produto.getPreco().signum() < 0) {
             throw new IllegalArgumentException(
                 "O preço deve ser um número válido e não negativo."
             );
         }
+
+        new br.ucs.dante.model.Dinheiro().validar(produto.getPreco());
 
         if (produto.getUnidade() == null
                 || produto.getUnidade().isBlank()) {

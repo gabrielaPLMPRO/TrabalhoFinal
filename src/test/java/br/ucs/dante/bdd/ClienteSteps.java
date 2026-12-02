@@ -65,7 +65,7 @@ public class ClienteSteps {
     @Quando("solicito o cadastro do cliente")
     public void cadastrar() throws SQLException {
         try {
-            service.salvar(cliente);
+            service.cadastrar(cliente);
             clientesCriados.add(cliente.getCodigo());
         } catch (IllegalArgumentException erro) {
             falha = erro;

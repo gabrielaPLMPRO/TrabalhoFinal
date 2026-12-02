@@ -27,7 +27,7 @@ public class EstornoSteps {
     public void preparar() throws SQLException {
         banco = new BancoTeste();
         original = new Consumo(banco.cliente().getCodigo(), LocalDate.of(2026, 11, 26), null,
-            banco.produto().getCodigo(), 2, 50.0, false);
+            banco.produto().getCodigo(), 2, new java.math.BigDecimal("50.0"), false);
         new ConsumoRepository(banco.database()).cadastrar(original);
         recebimentos = new RecebimentoService(new RecebimentoRepository(banco.database()));
         estornos = new EstornoService(new EstornoRepository(banco.database()));

@@ -35,12 +35,13 @@ public class PagamentoService {
         }
 
         if (pagamento.getValor() == null
-                || !Double.isFinite(pagamento.getValor())
-                || pagamento.getValor() < 0) {
+                || pagamento.getValor().signum() < 0) {
             throw new IllegalArgumentException(
                 "O valor deve ser válido e não negativo."
             );
         }
+
+        new br.ucs.dante.model.Dinheiro().validar(pagamento.getValor());
 
         if (pagamento.getPagamentoTotal() == null) {
             throw new IllegalArgumentException(

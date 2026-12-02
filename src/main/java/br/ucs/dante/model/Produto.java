@@ -1,17 +1,19 @@
 
 package br.ucs.dante.model;
 
+import java.math.BigDecimal;
+
 public class Produto {
 
     private Integer codigo;
     private String descricao;
-    private Double preco;
+    private BigDecimal preco;
     private String unidade;
 
     public Produto(
             Integer codigo,
             String descricao,
-            Double preco,
+            BigDecimal preco,
             String unidade) {
 
         this.codigo = codigo;
@@ -36,11 +38,11 @@ public class Produto {
         this.descricao = descricao;
     }
 
-    public Double getPreco() {
+    public BigDecimal getPreco() {
         return preco;
     }
 
-    public void setPreco(Double preco) {
+    public void setPreco(BigDecimal preco) {
         this.preco = preco;
     }
 

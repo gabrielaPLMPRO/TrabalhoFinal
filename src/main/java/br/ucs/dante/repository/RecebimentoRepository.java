@@ -81,9 +81,9 @@ public final class RecebimentoRepository {
                 if (saldo.signum() > 0) { inserirAjuste(connection, cliente, dataNumero, sequenciaPagamento, saldo, false, "SALDO"); }
                 connection.commit();
                 Pagamento pagamento = new Pagamento(cliente, data, sequenciaPagamento,
-                    valor.doubleValue(), saldo.signum() == 0);
+                    valor, saldo.signum() == 0);
                 pagamento.setRastreado(true);
-                pagamento.setDesconto(desconto.doubleValue());
+                pagamento.setDesconto(desconto);
                 return new ResultadoRecebimento(pagamento, divida, desconto, saldo);
             } catch (SQLException | RuntimeException erro) {
                 transacao.rollback(connection, erro);

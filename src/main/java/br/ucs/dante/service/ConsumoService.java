@@ -47,12 +47,13 @@ public class ConsumoService {
         }
 
         if (consumo.getValor() == null
-                || !Double.isFinite(consumo.getValor())
-                || consumo.getValor() < 0) {
+                || consumo.getValor().signum() < 0) {
             throw new IllegalArgumentException(
                 "O valor deve ser válido e não negativo."
             );
         }
+
+        new br.ucs.dante.model.Dinheiro().validar(consumo.getValor());
 
         if (consumo.getPago() == null) {
             throw new IllegalArgumentException(

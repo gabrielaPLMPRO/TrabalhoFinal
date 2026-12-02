@@ -49,25 +49,25 @@ public final class BancoTeste implements AutoCloseable {
 
     public Cliente cliente() throws SQLException {
         Cliente cliente = new Cliente(null, "Cliente de validação", null, null, null);
-        new ClienteRepository(database).salvar(cliente);
+        new ClienteRepository(database).cadastrar(cliente);
         clientes.add(cliente.getCodigo());
         return cliente;
     }
 
     public Produto produto() throws SQLException {
-        Produto produto = new Produto(null, "Produto de validação", 10.0, "UN");
+        Produto produto = new Produto(null, "Produto de validação", new java.math.BigDecimal("10.0"), "UN");
         return salvarProduto(produto);
     }
 
     public Produto salvarProduto(Produto produto) throws SQLException {
-        new ProdutoRepository(database).salvar(produto);
+        new ProdutoRepository(database).cadastrar(produto);
         produtos.add(produto.getCodigo());
         return produto;
     }
 
     public Consumo consumo(int cliente, int produto, boolean pago) throws SQLException {
         Consumo consumo = new Consumo(cliente, LocalDate.of(2026, 11, 26), null,
-            produto, 2, 10.0, pago);
+            produto, 2, new java.math.BigDecimal("10.0"), pago);
         return new ConsumoRepository(database).cadastrar(consumo);
     }
 

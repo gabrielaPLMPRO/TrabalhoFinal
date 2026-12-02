@@ -1,6 +1,8 @@
 
 package br.ucs.dante.model;
 
+import java.math.BigDecimal;
+
 import java.time.LocalDate;
 
 public class Consumo {
@@ -10,7 +12,7 @@ public class Consumo {
     private Integer sequencia;
     private Integer codigoProduto;
     private Integer quantidade;
-    private Double valor;
+    private BigDecimal valor;
     private Boolean pago;
 
     public Consumo(
@@ -19,7 +21,7 @@ public class Consumo {
             Integer sequencia,
             Integer codigoProduto,
             Integer quantidade,
-            Double valor,
+            BigDecimal valor,
             Boolean pago) {
 
         this.codigoCliente = codigoCliente;
@@ -71,11 +73,11 @@ public class Consumo {
         this.quantidade = quantidade;
     }
 
-    public Double getValor() {
+    public BigDecimal getValor() {
         return valor;
     }
 
-    public void setValor(Double valor) {
+    public void setValor(BigDecimal valor) {
         this.valor = valor;
     }
 

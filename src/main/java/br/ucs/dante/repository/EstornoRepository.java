@@ -121,7 +121,7 @@ public final class EstornoRepository {
                     if (rs.getInt("consumo_cliente") != cliente) { throw divergencia(); }
                     efeitos.add(new Efeito(rs.getInt("consumo_cliente"), rs.getInt("consumo_data"),
                         rs.getInt("consumo_sequencia"), rs.getString("tipo"), rs.getInt("codigo_produto"),
-                        rs.getInt("quantidade"), rs.getDouble("valor"),
+                        rs.getInt("quantidade"), rs.getBigDecimal("valor"),
                         rs.getBoolean("pago_antes"), rs.getBoolean("pago_depois")));
                 }
             }
@@ -134,8 +134,8 @@ public final class EstornoRepository {
         BigDecimal quitado = BigDecimal.ZERO, desconto = BigDecimal.ZERO, saldo = BigDecimal.ZERO;
         int descontos = 0, saldos = 0;
         for (Efeito efeito : efeitos) {
-            if (efeito.quantidade() <= 0 || !Double.isFinite(efeito.valor())) { throw divergencia(); }
-            BigDecimal valor = BigDecimal.valueOf(efeito.valor());
+            if (efeito.quantidade() <= 0 || efeito.valor() == null) { throw divergencia(); }
+            BigDecimal valor = efeito.valor();
             switch (efeito.tipo()) {
                 case "QUITADO" -> {
                     if (efeito.pagoAntes() || !efeito.pagoDepois()) { throw divergencia(); }
@@ -171,7 +171,7 @@ public final class EstornoRepository {
     private void preencherEfeito(java.sql.PreparedStatement ps, int indice, Efeito efeito) throws SQLException {
         ps.setInt(indice, efeito.cliente()); ps.setInt(indice+1, efeito.data()); ps.setInt(indice+2, efeito.sequencia());
         ps.setInt(indice+3, efeito.produto()); ps.setInt(indice+4, efeito.quantidade());
-        ps.setDouble(indice+5, efeito.valor()); ps.setBoolean(indice+6, efeito.pagoDepois());
+        ps.setBigDecimal(indice+5, efeito.valor()); ps.setBoolean(indice+6, efeito.pagoDepois());
     }
 
     private IllegalStateException divergencia() {
@@ -179,5 +179,5 @@ public final class EstornoRepository {
     }
 
     private record Efeito(int cliente, int data, int sequencia, String tipo, int produto,
-            int quantidade, double valor, boolean pagoAntes, boolean pagoDepois) { }
+            int quantidade, BigDecimal valor, boolean pagoAntes, boolean pagoDepois) { }
 }

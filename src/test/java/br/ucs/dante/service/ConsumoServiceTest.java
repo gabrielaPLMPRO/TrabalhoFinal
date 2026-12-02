@@ -20,7 +20,7 @@ public class ConsumoServiceTest {
             null,
             1,
             2,
-            10.00,
+            new java.math.BigDecimal("10.00"),
             false
         );
     }
@@ -79,7 +79,7 @@ public class ConsumoServiceTest {
     @Test
     void deveImpedirValorNegativo() {
         Consumo consumo = consumoValido();
-        consumo.setValor(-1.00);
+        consumo.setValor(new java.math.BigDecimal("-1.00"));
 
         assertThrows(
             IllegalArgumentException.class,

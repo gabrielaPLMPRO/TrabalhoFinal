@@ -56,7 +56,7 @@ public class ConsumoRepositoryTest {
         Produto produto = new Produto(
             null,
             "Produto Teste Consumo",
-            10.00,
+            new java.math.BigDecimal("10.00"),
             "UN"
         );
 
@@ -68,10 +68,10 @@ public class ConsumoRepositoryTest {
 
         try {
             // Criar registros relacionados.
-            clientes.salvar(cliente);
+            clientes.cadastrar(cliente);
             codigoCliente = cliente.getCodigo();
 
-            produtos.salvar(produto);
+            produtos.cadastrar(produto);
             codigoProduto = produto.getCodigo();
 
             // Cadastrar consumo.
@@ -81,7 +81,7 @@ public class ConsumoRepositoryTest {
                 null,
                 codigoProduto,
                 2,
-                20.00,
+                new java.math.BigDecimal("20.00"),
                 false
             );
 
@@ -102,7 +102,7 @@ public class ConsumoRepositoryTest {
 
             assertNotNull(encontrado);
             assertEquals(2, encontrado.getQuantidade());
-            assertEquals(20.00, encontrado.getValor(), 0.001);
+            assertEquals(0, new java.math.BigDecimal("20.00").compareTo(encontrado.getValor()));
             assertFalse(encontrado.getPago());
 
             // Consumos são imutáveis; quitação pertence ao recebimento.
@@ -110,7 +110,7 @@ public class ConsumoRepositoryTest {
             assertThrows(IllegalStateException.class, () -> consumos.atualizar(consumo));
             Consumo preservado = consumos.buscar(codigoCliente, data, sequencia);
             assertEquals(2, preservado.getQuantidade());
-            assertEquals(20.00, preservado.getValor(), 0.001);
+            assertEquals(0, new java.math.BigDecimal("20.00").compareTo(preservado.getValor()));
             assertFalse(preservado.getPago());
 
             // Confirmar presença na listagem.

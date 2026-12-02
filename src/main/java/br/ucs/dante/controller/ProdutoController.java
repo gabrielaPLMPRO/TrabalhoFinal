@@ -113,7 +113,7 @@ public class ProdutoController {
         return new br.ucs.dante.ui.EntradaNumerica().codigo(valor);
     }
 
-    private double lerPreco() {
+    private java.math.BigDecimal lerPreco() {
         String valor = campoPreco.getText().trim();
 
         if (valor.isEmpty()) {
@@ -181,7 +181,8 @@ public class ProdutoController {
             }
 
             service.validar(produto);
-            repository.salvar(produto);
+            if (codigoEmEdicao == null) { repository.cadastrar(produto); }
+            else { repository.atualizarCadastro(produto); }
 
             alerta(
                 Alert.AlertType.INFORMATION,

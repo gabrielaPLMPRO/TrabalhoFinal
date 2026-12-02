@@ -52,6 +52,21 @@ public class DatabaseCheck {
             for (String consulta : consultas) {
                 try (ResultSet ignorado = statement.executeQuery(consulta)) { /* Valida tabelas e colunas. */ }
             }
+            try (ResultSet tipos = statement.executeQuery("""
+                SELECT count(*) FROM information_schema.columns
+                WHERE table_schema=current_schema() AND data_type='numeric'
+                  AND (table_name,column_name) IN (('produtos','preco'),('consumos','valor'),
+                    ('pagamentos','valor'),('recebimento_efeitos','valor'),
+                    ('recebimentos','divida_anterior'),('recebimentos','valor_recebido'),
+                    ('recebimentos','desconto'),('recebimentos','saldo_gerado'),
+                    ('valores','valorsauna'),('valores','valoraulasquash'),
+                    ('valores','valorsquashmensal1'),('valores','valorsquashmensal2'),('valores','valorsquashmensal3'))
+                """)) {
+                tipos.next();
+                if (tipos.getInt(1) != 13) {
+                    throw new BancoIncompletoException("Aplique as migrações de database/migrations com scripts/atualizar-banco.ps1: dinheiro deve usar numeric.");
+                }
+            }
             try (ResultSet basicos = statement.executeQuery("""
                 SELECT EXISTS(SELECT 1 FROM clientes WHERE codigo = 0)
                     AND (SELECT count(*) FROM produtos WHERE codigo IN (-3, -2, -1, 0, 1)) = 5

@@ -27,14 +27,14 @@ public class ProdutoSteps {
 
     @Dado("que informei descrição {string}, unidade {string} e preço de 5,00 reais")
     public void informar(String descricao, String unidade) {
-        produto = new Produto(null, descricao, 5.0, unidade);
+        produto = new Produto(null, descricao, new java.math.BigDecimal("5.0"), unidade);
     }
 
     @Dado("que não informei um código de produto")
     public void codigoAutomatico() { produto.setCodigo(null); }
 
     @Dado("que informei um produto com os demais dados válidos")
-    public void valido() { produto = new Produto(null, "Água", 5.0, "UN"); }
+    public void valido() { produto = new Produto(null, "Água", new java.math.BigDecimal("5.0"), "UN"); }
 
     @Dado("que o campo do produto {string} contém {string}")
     public void campo(String campo, String valor) {
@@ -47,7 +47,10 @@ public class ProdutoSteps {
             case "unidade" -> produto.setUnidade(texto(valor));
             case "preço" -> {
                 if (valor.equals("ausente")) { produto.setPreco(null); }
-                else if (valor.equals("valor não finito")) { produto.setPreco(Double.NaN); }
+                else if (valor.equals("valor não finito")) {
+                    try { produto.setPreco(new EntradaNumerica().monetario("NaN")); }
+                    catch (IllegalArgumentException erro) { falha = erro; }
+                }
                 else {
                     try { produto.setPreco(new EntradaNumerica().ler(valor)); }
                     catch (IllegalArgumentException erro) { falha = erro; }
@@ -109,7 +112,7 @@ public class ProdutoSteps {
         else if (motivo.contains("descrição")) { assertTrue(mensagem.contains("descrição")); }
         else if (motivo.contains("unidade")) { assertTrue(mensagem.contains("unidade")); }
         else if (motivo.contains("código")) { assertTrue(mensagem.contains("positivo")); }
-        else if (motivo.contains("preço")) { assertTrue(mensagem.contains("preço") || mensagem.contains("numérico")); }
+        else if (motivo.contains("preço")) { assertTrue(mensagem.contains("preço") || mensagem.contains("numérico") || mensagem.contains("monetário")); }
         else { fail(motivo); }
     }
 
@@ -126,12 +129,12 @@ public class ProdutoSteps {
     public void separador(String valor) { valido(); produto.setPreco(new EntradaNumerica().ler(valor)); }
 
     @Então("o preço registrado deve ser de 12,50 reais")
-    public void precoConsultado() throws SQLException { consultar(); assertEquals(12.5, produtos.buscarPorCodigo(produto.getCodigo()).getPreco()); }
+    public void precoConsultado() throws SQLException { consultar(); assertEquals(0, new java.math.BigDecimal("12.5").compareTo(produtos.buscarPorCodigo(produto.getCodigo()).getPreco())); }
 
     @Dado("que existe um consumo associado ao produto 50")
     public void vinculo() throws SQLException {
         assertFalse(produtos.existe(50), "O código de fixture deve estar disponível.");
-        produto = banco.salvarProduto(new Produto(50, "Água BDD", 5.0, "UN"));
+        produto = banco.salvarProduto(new Produto(50, "Água BDD", new java.math.BigDecimal("5.0"), "UN"));
         consumo = banco.consumo(banco.cliente().getCodigo(), 50, false);
     }
 

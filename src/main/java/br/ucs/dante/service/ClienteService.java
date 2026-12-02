@@ -53,9 +53,14 @@ public class ClienteService {
         }
     }
 
-    public Cliente salvar(Cliente cliente) throws SQLException {
+    public Cliente cadastrar(Cliente cliente) throws SQLException {
         validar(cliente);
-        return repository.salvar(cliente);
+        return repository.cadastrar(cliente);
+    }
+
+    public Cliente atualizarCadastro(Cliente cliente) throws SQLException {
+        validar(cliente);
+        return repository.atualizarCadastro(cliente);
     }
 
     public List<Cliente> listar() throws SQLException {

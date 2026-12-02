@@ -43,12 +43,12 @@ public class PagamentoRepository {
             rs.getInt("codigo_cliente"),
             converterData(rs.getInt("data")),
             rs.getInt("sequencia"),
-            rs.getDouble("valor"),
+            rs.getBigDecimal("valor"),
             rs.getBoolean("pagto_total")
         );
         pagamento.setEstornado(rs.getBoolean("estornado"));
         pagamento.setRastreado(rs.getBoolean("rastreado"));
-        pagamento.setDesconto(rs.getDouble("desconto"));
+        pagamento.setDesconto(rs.getBigDecimal("desconto"));
         pagamento.setMotivoEstorno(rs.getString("motivo_estorno"));
         pagamento.setEstornadoEm(rs.getObject("estornado_em", java.time.OffsetDateTime.class));
         pagamento.setConfirmadoEm(rs.getObject("confirmado_em", java.time.OffsetDateTime.class));
@@ -168,7 +168,7 @@ public class PagamentoRepository {
                     ps.setInt(1, pagamento.getCodigoCliente());
                     ps.setInt(2, data);
                     ps.setInt(3, sequencia);
-                    ps.setDouble(4, pagamento.getValor());
+                    ps.setBigDecimal(4, pagamento.getValor());
                     ps.setBoolean(5, pagamento.getPagamentoTotal());
 
                     ps.executeUpdate();

@@ -18,7 +18,7 @@ public class PagamentoServiceTest {
             1,
             LocalDate.of(2026, 11, 13),
             null,
-            50.00,
+            new java.math.BigDecimal("50.00"),
             false
         );
     }
@@ -66,7 +66,7 @@ public class PagamentoServiceTest {
     @Test
     void deveImpedirValorNegativo() {
         Pagamento pagamento = pagamentoValido();
-        pagamento.setValor(-10.00);
+        pagamento.setValor(new java.math.BigDecimal("-10.00"));
 
         assertThrows(
             IllegalArgumentException.class,
@@ -77,11 +77,11 @@ public class PagamentoServiceTest {
     @Test
     void deveImpedirValorInvalido() {
         Pagamento pagamento = pagamentoValido();
-        pagamento.setValor(Double.NaN);
+
 
         assertThrows(
             IllegalArgumentException.class,
-            () -> service.validar(pagamento)
+            () -> pagamento.setValor(new br.ucs.dante.ui.EntradaNumerica().monetario("NaN"))
         );
     }
 

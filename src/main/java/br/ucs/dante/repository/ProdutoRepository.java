@@ -92,37 +92,43 @@ public class ProdutoRepository {
         }
     }
 
-    public Produto salvar(Produto produto) throws SQLException {
+    public Produto cadastrar(Produto produto) throws SQLException {
+        return gravar(produto, true);
+    }
+
+    public Produto atualizarCadastro(Produto produto) throws SQLException {
+        return gravar(produto, false);
+    }
+
+    private Produto gravar(Produto produto, boolean novo) throws SQLException {
+        java.util.Objects.requireNonNull(produto, "Cadastro não informado.");
+        if (!novo && produto.getCodigo() == null) {
+            throw new IllegalArgumentException("Informe o código do cadastro a atualizar.");
+        }
+        if (produto.getCodigo() != null && produto.getCodigo() <= 0) {
+            throw new IllegalArgumentException("O código deve ser positivo.");
+        }
         try (Connection conexao = database.conectar()) {
             conexao.setAutoCommit(false);
-
             try {
-                // Impede conflito entre cadastros simultaneos.
-                try (PreparedStatement ps = conexao.prepareStatement(
-                        "SELECT pg_advisory_xact_lock(2026, 2)")) {
+                try (PreparedStatement ps = conexao.prepareStatement("SELECT pg_advisory_xact_lock(2026, 2)")) {
                     ps.execute();
                 }
-
                 Integer codigo = produto.getCodigo();
-
-                if (codigo == null) {
-                    codigo = proximoCodigo(conexao);
+                if (novo) {
+                    if (codigo == null) { codigo = proximoCodigo(conexao); }
                     inserir(conexao, codigo, produto);
-
-                } else if (existeNaConexao(conexao, codigo)) {
-                    atualizar(conexao, codigo, produto);
-
                 } else {
-                    inserir(conexao, codigo, produto);
+                    atualizar(conexao, codigo, produto);
                 }
-
                 conexao.commit();
                 produto.setCodigo(codigo);
-
                 return produto;
-
             } catch (SQLException | RuntimeException erro) {
-                conexao.rollback();
+                try { conexao.rollback(); } catch (SQLException rollback) { erro.addSuppressed(rollback); }
+                if (erro instanceof SQLException sql && "23505".equals(sql.getSQLState())) {
+                    throw new IllegalArgumentException("O código já está cadastrado. Atualize a consulta antes de editar.", erro);
+                }
                 throw erro;
             }
         }
@@ -142,7 +148,7 @@ public class ProdutoRepository {
         try (PreparedStatement ps = conexao.prepareStatement(sql)) {
             ps.setInt(1, codigo);
             ps.setString(2, produto.getDescricao());
-            ps.setDouble(3, produto.getPreco());
+            ps.setBigDecimal(3, produto.getPreco());
             ps.setString(4, produto.getUnidade());
             ps.executeUpdate();
         }
@@ -161,14 +167,20 @@ public class ProdutoRepository {
 
         try (PreparedStatement ps = conexao.prepareStatement(sql)) {
             ps.setString(1, produto.getDescricao());
-            ps.setDouble(2, produto.getPreco());
+            ps.setBigDecimal(2, produto.getPreco());
             ps.setString(3, produto.getUnidade());
             ps.setInt(4, codigo);
-            ps.executeUpdate();
+            if (ps.executeUpdate() != 1) {
+                throw new IllegalArgumentException("Cadastro não encontrado; nenhuma atualização foi realizada.");
+            }
         }
     }
 
     public boolean excluir(int codigo) throws SQLException {
+        if (java.util.Set.of(-3, -2, -1, 0, 1).contains(codigo)) {
+            throw new IllegalArgumentException("Produto interno obrigatório não pode ser excluído.");
+        }
+        if (codigo <= 0) { throw new IllegalArgumentException("Código inválido."); }
         String sql = "DELETE FROM produtos WHERE codigo = ?";
 
         try (Connection conexao = database.conectar();
@@ -194,7 +206,7 @@ public class ProdutoRepository {
         return new Produto(
             rs.getInt("codigo"),
             rs.getString("descricao"),
-            rs.getDouble("preco"),
+            rs.getBigDecimal("preco"),
             rs.getString("unidade")
         );
     }
