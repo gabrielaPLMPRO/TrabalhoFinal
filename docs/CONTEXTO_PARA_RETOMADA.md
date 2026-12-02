@@ -1,5 +1,24 @@
 # Contexto para retomar a Entrega 2
 
+> **Etapa posterior à auditoria independente, ainda em 02/12:** o usuário
+> autorizou as correções dos três defeitos do parecer. Produtos internos agora
+> são protegidos; criação e edição são explícitas; dinheiro usa BigDecimal/numeric,
+> com migração 002 aplicada às bases locais. A validação atual tem
+> [145 aprovações, incluindo 60 BDD](validacao/2026-12-02-refatoracao/README.md).
+> Leia o [parecer](auditorias/2026-12-02_REVISAO_AGENTE.md), a
+> [revisão do usuário](auditorias/2026-12-02_REVISAO_USUARIO.md) e as
+> [correções](auditorias/2026-12-02_REFATORACOES_AUDITORIA.md). As afirmações
+> abaixo sobre código preservado e 130 aprovações são anteriores a essa etapa.
+
+> **Atualização de 02/12/2026:** o usuário confirmou fechar a Entrega 2 do núcleo,
+> sem migrar os módulos futuros. Banco, fluxo financeiro, testes e materiais
+> já foram versionados nos commits `83dd1f0`, `3aef47f`, `63a18b1` e `c8f4a3f`.
+> A validação de 30/11 confirmou novamente 130 aprovações. As afirmações abaixo
+> sobre alterações não commitadas e pendências são o retrato histórico de 26/11.
+> Consulte a [conferência atual](auditorias/2026-12-02_FECHAMENTO_NUCLEO.md)
+> e o [índice dos materiais](entrega2/README.md). Não reiniciar implementação
+> de módulos futuros nem repetir criação de bancos, quitação ou estorno.
+
 Atualizado em 26/11/2026, após o pedido do usuário para salvar o contexto e
 voltar depois para finalizar as pendências. Este é o ponto de entrada da
 próxima sessão. O trabalho não deve ser tratado como migração integral pronta.

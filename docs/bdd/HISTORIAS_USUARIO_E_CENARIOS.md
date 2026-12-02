@@ -1,5 +1,17 @@
 # Histórias de usuário e critérios de aceite BDD
 
+> **Após correções da auditoria em 02/12:** 13 features, 232 casos expandidos,
+> 60 automatizados e 172 fora do filtro. `auditoria.feature` acrescenta três
+> regressões ligadas a US-01/02/04. A suíte tem 145 aprovações (85 JUnit + 60 BDD).
+> O parecer e a resposta do usuário estão vinculados no
+> [registro das correções](../auditorias/2026-12-02_REFATORACOES_AUDITORIA.md).
+
+> **Revisão de 02/12/2026:** escopo final confirmado: núcleo US-01 a US-05.
+> Foram classificados os 172 casos fora do filtro: 46 de evolução US-06 a US-11
+> e 126 critérios adicionais/históricos do núcleo. Entre estes há caracterizações
+> antigas de pagamentos substituídas pela D-06. A [conferência atual](../auditorias/2026-12-02_FECHAMENTO_NUCLEO.md)
+> apresenta a divisão por funcionalidade. Não se declara automação integral.
+
 > Estado atual após a decisão D-06: 12 features, 229 casos expandidos,
 > 57 automatizados e 172 fora do filtro. Nove casos novos validam estorno
 > e rejeição de excedente; a interface financeira está integrada. O cadastro

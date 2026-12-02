@@ -1,67 +1,72 @@
-# Preparação dos materiais da Entrega 2
+# Materiais atuais da Entrega 2
 
-Situação em 26/11/2026: núcleo de Clientes, Produtos, Consumos e Pagamentos
-validado com 130 testes/casos aprovados, incluindo 57 BDD. Recebimento e
-estorno estão integrados à interface; excedentes são rejeitados sem efeitos.
-As regras aprovadas e sua justificativa estão na decisão D-06.
-Não se declara migração de todos os módulos históricos.
+Atualizado em 02/12/2026, após as correções do parecer independente.
+Escopo confirmado: Clientes, Produtos, Consumos e Pagamentos, com inicialização,
+recebimento e estorno. Validação: **145 aprovações, incluindo 60 BDD**, zero
+falhas/erros e 172 casos fora do filtro. São 85 JUnit e 60 BDD, sem somar
+a execução separada dos mesmos cenários.
 
-Consulte a [matriz de exigências e evidências](MATRIZ_DE_ENTREGA.md) e o
-[ensaio em extração limpa](../validacao/2026-11-26-pacote/README.md).
+- [Prompt integral do auditor](../prompts/06_SUBAGENTE_AUDITOR_INDEPENDENTE.md).
+- [Parecer independente original](../auditorias/2026-12-02_REVISAO_AGENTE.md).
+- [Revisão e autorização do usuário](../auditorias/2026-12-02_REVISAO_USUARIO.md).
+- [Correções e regressões](../auditorias/2026-12-02_REFATORACOES_AUDITORIA.md).
+- [Evidências atuais](../validacao/2026-12-02-refatoracao/README.md).
+- [Matriz de exigências](MATRIZ_DE_ENTREGA.md).
 
-## Relatório técnico
+## Relatório
 
-- [PDF de revisão](../../output/pdf/relatorio-tecnico-revisao.pdf).
-- [HTML editável para revisão](../../output/pdf/relatorio-tecnico-revisao.html).
+[PDF atualizado](../../output/pdf/relatorio-tecnico-revisao.pdf) e
+[HTML editável](../../output/pdf/relatorio-tecnico-revisao.html).
+O PDF tem onze páginas, renderizadas e conferidas. Contém os oito tópicos
+exigidos, autoria/IA, resultados e limitações, além das correções da auditoria.
+O parecer reprovou a versão anterior; este material não presume uma nova
+aprovação independente ou revisão dos integrantes.
 
-O relatório contém os oito tópicos exigidos, declaração de IA, rastreabilidade,
-resultados calculados dos XML e limitações. As oito páginas foram renderizadas
-e inspecionadas visualmente. As referências da
-Entrega 1 foram preservadas e a especificação BDD posterior é identificada
-como complementação, sem atribuição retroativa ao documento anterior.
-
-Para regenerar, instale `reportlab` e `pymupdf` em um ambiente Python e execute:
+A seção 2.1 atribui explicitamente a **Guilherme Barea** todas as práticas de
+condução do Codex documentadas: prompts, contextualização, planejamento,
+critérios, decisões de negócio, solicitação da auditoria e avaliação do parecer.
+As fontes são citadas na seção 8 e na [declaração de autoria](AUTORIA_E_USO_CODEX.md),
+confirmada pelo próprio integrante nesta revisão.
 
 ```powershell
 python scripts/gerar-relatorio.py
 ```
 
-O parâmetro `--evidencias` seleciona a pasta com os XML completos da execução
-que deve constar do relatório. A pasta local `.tools/relatorio`, quando existe,
-é usada pelo gerador; ela não entra no pacote.
+O gerador usa por padrão os XML de `docs/validacao/2026-12-02-refatoracao/suite-completa`.
+Requer reportlab e PyMuPDF; `.tools/relatorio` é uma instalação local opcional,
+fora do pacote.
 
-## ZIP reproduzível
+## Demonstração
 
-Arquivo: `output/entrega2/TrabalhoFinal-Entrega2.zip`; o `.sha256` ao lado
-identifica sua versão exata. O registro de teste da extração final fica fora
-do ZIP em `output/entrega2/validacao-pacote-final`, evitando alterar o pacote
-depois de conferir seu hash. O ZIP antigo com sufixo `revisao` é histórico.
+[Vídeo atual](../../output/entrega2/demonstracao-entrega2.mp4), sem áudio,
+com novas capturas reais da aplicação e dos testes feitas após a refatoração.
+O [roteiro e as fontes](video/README.md) identificam as execuções e os limites.
+As gravações anteriores de 26/11 são histórico, não prova da versão corrigida.
+
+## Pacote atual
+
+`output/entrega2/TrabalhoFinal-Entrega2.zip` e seu `.sha256` identificam o
+arquivo atual. Inclui fontes, testes, 13 features, SQL/migrações, documentação,
+evidências, relatório e vídeo. Ferramentas, `.git`, `target`, backups locais e
+credenciais ficam fora. Dependências e instalação estão descritas no README.
 
 ```powershell
 python scripts/empacotar-entrega.py --extrair-para .tools/nova-validacao-pacote
 ```
 
-O ZIP inclui fontes atuais e legado de referência, recursos, testes, features,
-scripts, SQL, documentação, evidências, gravação de revisão e relatório.
-Dependências Maven são declaradas no POM; a instalação de Java/Maven/PostgreSQL
-e sua configuração estão no README principal. `.tools`, `.git`, `target`,
-credenciais locais e caches Python ficam fora do pacote. O arquivo possui
-manifesto SHA-256 de cada membro e verificação de integridade do ZIP.
+A extração exige uma pasta nova. O teste do pacote exato permanece fora dele,
+em `output/entrega2/validacao-pacote-2026-12-02/`, com hash, log e XML da
+extração. A prova do fechamento anterior, antes das correções, foi preservada
+em `docs/validacao/2026-12-02-fechamento-anterior/`. Assim os resultados não se
+misturam e o ZIP testado não é alterado para incluir sua própria validação.
 
-A opção de extração exige uma pasta nova e não sobrescreve uma extração
-existente. O ensaio da extração limpa nesta mesma máquina deverá ser registrado
-separadamente; ele não equivale a uma validação em outro computador físico.
+Bases existentes precisam executar as migrações 001 e 002, com backup antes
+da atualização. Divergências financeiras reais abortam a migração e exigem
+reconciliação manual; não se presume reparo de dados adulterados.
 
-## Vídeo
+## Limites
 
-O [vídeo composto](../../output/entrega2/demonstracao-entrega2.mp4) reúne
-contextualização, aplicação funcionando (cadastros, consumo, recebimento e
-estorno), execução real da suíte completa e do BDD e explicação das melhorias.
-É um vídeo sem áudio, com cartões explicativos e capturas reais, produzido
-para revisão local. O [roteiro e a reprodução](video/README.md) identificam
-as fontes e os limites. Nada foi publicado ou enviado a plataformas de vídeo.
-
-## Revisão final ainda necessária
-
-- Conferir os materiais com os integrantes e validar em outro computador.
-- Manter as limitações funcionais explícitas, inclusive módulos não migrados.
+Módulos futuros do legado permanecem fora deste escopo. Os 172 Gherkin
+ignorados não são aprovações. Revisão dos integrantes e execução em outro
+computador físico permanecem necessárias; extração limpa nesta máquina não
+equivale a instalação offline ou em outro computador.

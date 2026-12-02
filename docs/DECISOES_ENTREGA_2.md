@@ -1,5 +1,30 @@
 # Decisões de implementação da Entrega 2
 
+## D-08 - Correções do parecer independente em 02/12/2026
+
+O usuário autorizou as três refatorações do item 4 do
+[parecer do auditor](auditorias/2026-12-02_REVISAO_AGENTE.md), após esclarecer
+o esforço estimado. A [revisão do usuário](auditorias/2026-12-02_REVISAO_USUARIO.md)
+preserva suas mensagens. Aplicar proteção de internos, criação/edição explícitas
+e BigDecimal/numeric com migração e reconciliação; não apenas limitar montantes.
+As correções e regressões estão no [registro de implementação](auditorias/2026-12-02_REFATORACOES_AUDITORIA.md).
+Não mudam o escopo de módulos nem as decisões de estorno da D-06.
+
+## D-07 - Fechamento do núcleo confirmado em 02/12/2026
+
+O usuário esclareceu: “Fechar a Entrega 2 do núcleo, com testes, documentos,
+vídeo e ZIP atualizados”. O escopo desta revisão preserva Clientes, Produtos,
+Consumos e Pagamentos, incluindo inicialização, recebimento e estorno.
+Não inclui migração integral do legado. Implementações e testes versionados
+em 30/11 são reutilizados, sem recriar o que já está concluído.
+
+As políticas de reservas, sauna, vencimentos, multas, rateio, proteção de produtos
+internos e backup discutidas nesta sessão foram aprovadas para uma futura
+evolução. Essa aprovação não significa implementação nesta entrega do núcleo.
+O início de expansão foi retirado antes de aplicar migrações ao banco.
+As limitações e a classificação BDD estão na
+[conferência de fechamento](auditorias/2026-12-02_FECHAMENTO_NUCLEO.md).
+
 Registro iniciado em 26/11/2026. Autorização: preparar a Entrega 2, decidir
 questões técnicas e registrar evidências, consultando somente lacunas de negócio.
 Sem push nem publicação de materiais.

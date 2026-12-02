@@ -1,12 +1,23 @@
 # Documentação do Dante Sauna & Squash
 
-Atualizado em: 26/11/2026.
+Atualizado em: 02/12/2026.
+
+**Após o fechamento inicial:** o [auditor independente](auditorias/2026-12-02_REVISAO_AGENTE.md)
+reproduziu três defeitos. O usuário [autorizou as correções](auditorias/2026-12-02_REVISAO_USUARIO.md);
+as [refatorações e regressões](auditorias/2026-12-02_REFATORACOES_AUDITORIA.md)
+tratam proteção dos internos, criação/edição e dinheiro decimal. O
+[prompt integral](prompts/06_SUBAGENTE_AUDITOR_INDEPENDENTE.md) foi preservado.
+
+**Fechamento do escopo:** o usuário confirmou a Entrega 2 do núcleo de Clientes,
+Produtos, Consumos e Pagamentos. Leia a [conferência de documentos e commits](auditorias/2026-12-02_FECHAMENTO_NUCLEO.md),
+com o que já foi concluído e a classificação dos 172 casos BDD fora do filtro.
+Os materiais atuais estão em [Entrega 2](entrega2/README.md).
 
 **Para continuar o trabalho:** leia [Contexto para retomada](CONTEXTO_PARA_RETOMADA.md),
 com ponto de parada, decisões confirmadas, materiais, ambiente e pendências.
-O ZIP validado antecede esse registro; novas mudanças exigem novo empacotamento.
+O registro preserva a retomada histórica e aponta para o fechamento atual de 02/12.
 
-**Estado atual:** [130 testes aprovados, incluindo 57 BDD](validacao/2026-11-26-validacao-final/README.md),
+**Estado atual:** [145 testes aprovados, incluindo 60 BDD](validacao/2026-12-02-refatoracao/README.md),
 com recebimento e estorno integrados e [gravação do fluxo real](validacao/2026-11-26-fluxo-completo/README.md).
 As decisões de negócio foram resolvidas na D-06. Consulte os
 [materiais da Entrega 2](entrega2/README.md). Os totais e pendências das etapas
@@ -34,7 +45,7 @@ Materiais em preparação: [relatório e ZIP](entrega2/README.md),
 4. [Plano de issues e commits](PLANO_ISSUES_COMMITS.md): tarefas existentes e atualização da prioridade de BDD.
 5. [Evidências de validação](validacao/README.md): como interpretar e reproduzir os testes.
 6. [Complemento da auditoria: exigências da Entrega 2](auditorias/2026-11-18_COMPLEMENTO_ENTREGA_2.md): BDD obrigatório, categorias de testes, métodos estáticos e materiais finais.
-7. [Histórias de usuário e cenários Gherkin](bdd/HISTORIAS_USUARIO_E_CENARIOS.md): 11 histórias locais, critérios por funcionalidade, rastreabilidade e decisões abertas. Arquivos `.feature` em `src/test/resources/features`, ainda sem passos ou execução BDD.
+7. [Histórias de usuário e cenários Gherkin](bdd/HISTORIAS_USUARIO_E_CENARIOS.md): 11 histórias locais, critérios por funcionalidade e rastreabilidade. Há 57 casos executáveis; o restante é catálogo adicional/histórico ou evolução futura.
 8. [Correções e justificativas perante a Entrega 1](CORRECOES_JUSTIFICATIVAS_ENTREGA_1.md): registro CJ-01 a CJ-13, com base documental, mudança, justificativa, situação e critérios de validação.
 
 ## Histórico e instruções

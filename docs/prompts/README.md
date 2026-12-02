@@ -7,6 +7,7 @@ Prompts enviados pelo usuário, preservados como referência para próximas etap
 3. [Auditoria de documentação, status e coerência](03_AUDITORIA_DOCUMENTACAO_STATUS_COERENCIA.md).
 4. [Organização de artefatos, lacuna BDD e complementação de contexto](04_ORGANIZACAO_ARTEFATOS_LACUNA_BDD_CONTEXTO.md).
 5. [Criação de histórias de usuário e cenários BDD](05_HISTORIAS_USUARIO_CENARIOS_BDD.md).
+6. [Subagente auditor independente de revisão de código](06_SUBAGENTE_AUDITOR_INDEPENDENTE.md), recebido em 02/12/2026; parecer e revisão do usuário vinculados no documento.
 
 Os textos registram as solicitações originais. O segundo chegou com o template final incompleto; essa limitação está indicada no arquivo.
 

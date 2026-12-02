@@ -1,29 +1,40 @@
-# Demonstração local para revisão
+# Demonstração atual após a refatoração
 
-Arquivo: `output/entrega2/demonstracao-entrega2.mp4`. A composição é silenciosa,
-H.264, 1280 × 900, 10 quadros/s. Cartões explicam o contexto, as categorias
-de teste, as melhorias e os limites. O restante mostra software e processos
-reais, com dados fictícios. A finalidade é revisar e preparar a apresentação
-exigida na Entrega 2; nenhum material foi publicado.
+Arquivo: `output/entrega2/demonstracao-entrega2.mp4`. Atualizado em 02/12/2026
+com novas capturas reais feitas depois das correções da auditoria. Composição
+local, sem áudio nem publicação, H.264, 1280 x 900 e 10 quadros por segundo.
 
-Sequência: contextualização (10 s); gravação integral da aplicação; categorias
-de teste (9 s); gravação integral das duas execuções Maven; melhorias (13 s);
-resultados e limitações (13 s). Os 57 BDD integram os 130 testes aprovados;
-172 casos fora do filtro não são aprovações.
+Sequência: contexto do núcleo; aplicação funcionando; categorias de teste;
+processos Maven reais; melhorias e resultados/limitações. A aplicação mostra
+cadastro de cliente/produto, consumo, recebimento com desconto, cancelamentos
+e estorno. O painel mostra suíte completa e BDD, com resultados lidos dos XML.
 
-Fontes: `docs/validacao/2026-11-26-fluxo-completo/revisao-interface.mp4` e
-`docs/validacao/2026-11-26-validacao-final/execucao-testes-bdd.mp4`, com seus
-XML, logs e resultados preservados. O JSON ao lado do vídeo registra hashes
-das fontes e do resultado. Os diálogos podem abrir fora da janela capturada;
-suas respostas e efeitos são conferidos pelo teste da interface.
+Fontes atuais:
 
-Para recompor no Windows, instale Pillow e FFmpeg e execute:
+- `docs/validacao/2026-12-02-refatoracao/fluxo-interface/revisao-interface.mp4`.
+- `docs/validacao/2026-12-02-refatoracao/execucao-testes-bdd.mp4`.
+
+O JSON ao lado do vídeo registra hashes das fontes e do resultado.
+A suíte completa tem 145 aprovações (85 JUnit e 60 BDD), com 172 ignorados.
+Os 60 BDD da execução separada já integram os 145 e não são somados novamente.
+As gravações de 26/11 são evidências históricas preservadas em suas pastas.
+
+As melhorias apresentadas incluem proteção de produtos internos, criação sem
+sobrescrita, dinheiro decimal, imutabilidade dos consumos e estorno com trilha.
+As bordas monetárias e concorrência são verificadas pelas regressões; o fluxo
+gráfico usa valores usuais e não é prova isolada de todos os casos de borda.
 
 ```powershell
 python scripts/compor-demonstracao.py --ffmpeg C:/caminho/ffmpeg.exe
 ```
 
-Os cartões e segmentos intermediários ficam em `.tools/composicao-demonstracao`;
-o script não modifica as gravações originais. O resultado é decodificado
-integralmente pelo FFmpeg. O grupo pode adicionar narração própria após revisar
-o código, os resultados e as limitações; não foi presumida essa revisão.
+Requer Pillow e FFmpeg. As gravações de entrada devem existir. Para gerar
+novas fontes, usar `scripts/gravar-revisao.ps1` e `scripts/gravar-testes.py`
+com o banco exclusivo de testes. Capturas originais e segmentos intermediários
+ficam em `.tools`/`target`, fora do ZIP; as fontes necessárias são preservadas
+em docs antes de executar clean. O vídeo final é decodificado integralmente
+e quadros são conferidos visualmente.
+
+Diálogos podem abrir fora da janela capturada; as respostas e os efeitos
+são verificados pelos testes. O grupo pode acrescentar narração própria depois
+de revisar e compreender a solução. A gravação não presume essa revisão.

@@ -22,7 +22,11 @@ target/
 !docs/validacao/2026-11-26-validacao-final/*.log
 !docs/validacao/2026-11-26-validacao-final/*/*.log
 !docs/validacao/2026-11-30-versionamento/*.log
+!docs/validacao/2026-12-02-refatoracao/*.log
+!docs/validacao/2026-12-02-refatoracao/*/*.log
+!docs/validacao/2026-12-02-fechamento-anterior/*.log
 !output/entrega2/validacao-pacote-final/maven.log
+!output/entrega2/validacao-pacote-2026-12-02/*.log
 
 # VS Code
 .vscode/

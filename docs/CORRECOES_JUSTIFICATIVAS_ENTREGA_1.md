@@ -1,5 +1,21 @@
 # Correções e justificativas perante a Entrega 1
 
+> **Correções posteriores ao parecer independente:** A-01/A-02/A-03 foram
+> tratadas com regressões. A validação atual tem 145 aprovações, incluindo
+> 60 BDD; as evidências e a autorização estão no
+> [registro das refatorações](auditorias/2026-12-02_REFATORACOES_AUDITORIA.md).
+> Os registros abaixo preservam as etapas anteriores.
+
+> **Fechamento de 02/12/2026:** a [conferência atual](auditorias/2026-12-02_FECHAMENTO_NUCLEO.md)
+> confronta os commits e evidencia o núcleo concluído. CJ-01/02/05/06/07/09/10
+> têm implementação e testes; CJ-03 tem XML e logs completos. CJ-04 mantém
+> 57 BDD executáveis e cobertura adicional conhecida; CJ-08 cobre total parcial
+> e fluxo principal, sem equivalência a todos os detalhes de foco do legado.
+> CJ-11 foi delimitada ao núcleo pelo usuário. CJ-12/13 possuem materiais,
+> com atualização e validação do novo pacote registradas fora do ZIP.
+> Revisão humana e execução em outro computador permanecem sob responsabilidade
+> do grupo. O quadro de 18/11 abaixo preserva a situação histórica.
+
 > Decisão funcional posterior de 26/11/2026: o usuário optou por implementar
 > estorno de recebimentos, na ordem inversa de confirmação, e rejeitar
 > excedentes sem alterar dados. A justificativa e os critérios estão em

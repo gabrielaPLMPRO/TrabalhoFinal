@@ -1,5 +1,9 @@
 # Evidências de validação
 
+**Após a auditoria independente:** [02/12: 145 aprovações, incluindo 60 BDD](2026-12-02-refatoracao/README.md),
+com migração decimal, proteção dos internos e criação/edição separadas.
+Os totais de 130 abaixo preservam o estado anterior às correções.
+
 **Execução mais recente:** [30/11: 130 aprovações, incluindo 57 BDD](2026-11-30-versionamento/README.md).
 A [validação de 26/11](2026-11-26-validacao-final/README.md) preserva o fluxo
 gráfico com recebimento e estorno e PostgreSQL real.

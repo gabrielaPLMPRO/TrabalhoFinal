@@ -1,5 +1,15 @@
 # 1. Detalhamento das Issues do Projeto
 
+> **Após auditoria independente de 02/12:** usuário autorizou proteção dos
+> internos, separação INSERT/UPDATE e dinheiro decimal com migração. Código,
+> regressões e materiais foram atualizados, ainda sem novos commits ou push.
+> Consulte [parecer, revisão do usuário e correções](auditorias/2026-12-02_REFATORACOES_AUDITORIA.md).
+
+> **Revisão de 02/12/2026:** os 20 commits locais foram conferidos. O usuário
+> confirmou fechar a entrega do núcleo, preservando módulos futuros como
+> evolução. Banco, finanças e testes já estão nos commits de 30/11; não repetir
+> os comandos históricos. Consulte a [conferência](auditorias/2026-12-02_FECHAMENTO_NUCLEO.md).
+
 > **Rodada atual de 30/11/2026:** consulte a seção 4 ao final para o
 > agrupamento das alterações da Entrega 2. Os comandos e estados das rodadas
 > anteriores abaixo são históricos; não devem ser repetidos automaticamente.

@@ -1,5 +1,20 @@
 # Dante Sauna & Squash
 
+**Correções da auditoria independente (02/12):** produtos internos protegidos,
+criação e edição distintas e dinheiro em BigDecimal/numeric.
+[Parecer, revisão do usuário e implementação](docs/auditorias/2026-12-02_REFATORACOES_AUDITORIA.md).
+Validação atual: [145 aprovações, incluindo 60 BDD](docs/validacao/2026-12-02-refatoracao/README.md).
+Bases anteriores precisam executar `scripts/atualizar-banco.ps1` para aplicar
+também a migração 002; faça uma cópia de segurança antes de atualizar dados reais.
+
+**Entrega 2 - fechamento do núcleo (02/12/2026):** Clientes, Produtos, Consumos
+e Pagamentos, com recebimento e estorno. [Materiais finais](docs/entrega2/README.md)
+e [conferência dos documentos e commits](docs/auditorias/2026-12-02_FECHAMENTO_NUCLEO.md).
+O ZIP atualizado está em `output/entrega2/TrabalhoFinal-Entrega2.zip`;
+o registro externo do teste desse pacote fica em
+`output/entrega2/validacao-pacote-2026-12-02/`. A revisão dos integrantes e
+a execução em outro computador físico permanecem necessárias.
+
 Reconstrução parcial do sistema legado em JavaFX/FXML, com serviços e
 repositórios JDBC/PostgreSQL. Requer JDK 21 ou superior, Maven 3.9 e PostgreSQL.
 O Maven local em `.tools/apache-maven-3.9.16` pode substituir `mvn` nos comandos.
@@ -73,7 +88,7 @@ mvn '-Dtest=*ServiceTest,DatabaseConnectionTest,InicializacaoTest,TelaLoaderTest
 
 Surefire grava os resultados em `target/surefire-reports`. O BDD gera HTML,
 JSON e XML em `target/bdd`. O runner seleciona explicitamente `@automatizado`:
-57 casos de clientes, produtos, preservação de consumos, recebimento e estorno. Os outros 172 casos
+60 casos de clientes, produtos, preservação de consumos, recebimento, estorno e regressões da auditoria. Os outros 172 casos
 do catálogo permanecem sem automação e não são considerados aprovados.
 Todos os cenários selecionados usam PostgreSQL real. Há testes de arquitetura
 com ArchUnit, cinco testes técnicos de JavaFX com substituto JDBC e um teste
