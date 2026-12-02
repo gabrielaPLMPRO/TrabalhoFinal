@@ -2,6 +2,10 @@
 # Maven
 target/
 .tools/
+.hyperframes/
+.transcode-cache/
+docs/entrega2/video/hyperframes/renders/
+node_modules/
 
 # Java
 *.class
@@ -27,6 +31,7 @@ target/
 !docs/validacao/2026-12-02-fechamento-anterior/*.log
 !output/entrega2/validacao-pacote-final/maven.log
 !output/entrega2/validacao-pacote-2026-12-02/*.log
+!docs/entrega2/video/evidencias/*.log
 
 # VS Code
 .vscode/

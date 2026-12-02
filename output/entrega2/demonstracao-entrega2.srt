@@ -1,0 +1,227 @@
+1
+00:00:00,256 --> 00:00:05,461
+O Dante Sauna e Squash organiza clientes produtos consumos e pagamentos
+
+2
+00:00:05,461 --> 00:00:09,359
+de um estabelecimento esportivo Esta é a demonstração da Entrega Dois
+
+3
+00:00:09,643 --> 00:00:14,555
+da equipe Gabriela Procopio e Guilherme Barea A reconstrução utiliza JavaFX
+
+4
+00:00:14,583 --> 00:00:20,044
+na interface e PostgreSQL para persistência O escopo concluído corresponde ao
+
+5
+00:00:20,044 --> 00:00:25,484
+núcleo definido na Entrega Um Sauna reservas e mensalidades permanecem como
+
+6
+00:00:25,484 --> 00:00:30,426
+continuidade e não são apresentados como módulos concluídos Os requisitos são
+
+7
+00:00:30,426 --> 00:00:35,802
+demonstrados em quatro etapas cadastrar e consultar clientes cadastrar produtos com
+
+8
+00:00:35,802 --> 00:00:40,733
+unidade e preço lançar consumos vinculados ao cliente e registrar pagamentos
+
+9
+00:00:40,733 --> 00:00:44,445
+com atualização da dívida A gravação a seguir mostra a aplicação
+
+10
+00:00:44,445 --> 00:00:48,541
+real operada por um teste de interface com dados temporários em
+
+11
+00:00:48,541 --> 00:00:53,170
+uma base exclusiva As ações usam os mesmos controladores e repositórios
+
+12
+00:00:53,170 --> 00:00:57,138
+da aplicação Os requisitos e seus cenários de aceitação podem ser
+
+13
+00:00:57,138 --> 00:01:01,689
+consultados na documentação do repositório O fluxo começa pelo cadastro de
+
+14
+00:01:01,689 --> 00:01:04,633
+um cliente e de um produto com preço de doze reais
+
+15
+00:01:04,633 --> 00:01:09,612
+e cinquenta centavos O consumo registra duas unidades desse produto formando
+
+16
+00:01:09,612 --> 00:01:13,036
+uma dívida de vinte e cinco reais Na tela de pagamentos
+
+17
+00:01:13,192 --> 00:01:16,450
+um recebimento de vinte reais e um desconto de cinco reais
+
+18
+00:01:16,520 --> 00:01:20,546
+quitam essa dívida A confirmação atualiza os consumos e o saldo
+
+19
+00:01:21,031 --> 00:01:24,701
+A demonstração também percorre o cancelamento da operação de estorno e
+
+20
+00:01:24,701 --> 00:01:28,571
+depois confirma um estorno com motivo O pagamento original permanece no
+
+21
+00:01:28,571 --> 00:01:32,070
+histórico os consumos voltam a ficar em aberto e a dívida
+
+22
+00:01:32,070 --> 00:01:36,065
+retorna a vinte e cinco reais Assim a gravação evidencia os
+
+23
+00:01:36,065 --> 00:01:40,460
+quatro módulos do núcleo e uma evolução funcional aprovada corrigir um
+
+24
+00:01:40,460 --> 00:01:44,641
+recebimento sem apagar o histórico A execução dos testes também foi
+
+25
+00:01:44,641 --> 00:01:48,559
+gravada de verdade O painel acompanha o processo Maven e mostra
+
+26
+00:01:48,559 --> 00:01:52,781
+sua saída sem simular um terminal A suíte completa verifica regras
+
+27
+00:01:52,781 --> 00:02:00,077
+de negócio repositórios transações arquitetura inicialização e interface gráfica Os resultados
+
+28
+00:02:00,077 --> 00:02:04,104
+são lidos dos arquivos XML produzidos nessa execução São cento e
+
+29
+00:02:04,104 --> 00:02:07,944
+quarenta e cinco testes executados e aprovados oitenta e cinco testes
+
+30
+00:02:07,944 --> 00:02:12,167
+JUnit e sessenta cenários BDD Outros cento e setenta e dois
+
+31
+00:02:12,195 --> 00:02:16,846
+casos permanecem ignorados pelo filtro e não contam como aprovação Os
+
+32
+00:02:16,846 --> 00:02:21,157
+logs e os relatórios permitem conferir esses números Na execução separada
+
+33
+00:02:21,185 --> 00:02:25,623
+de BDD o Cucumber transforma cenários escritos em Dado Quando e
+
+34
+00:02:25,623 --> 00:02:32,027
+Então em verificações automatizadas Os sessenta cenários selecionados abrangem clientes produtos
+
+35
+00:02:32,226 --> 00:02:37,159
+consumos e pagamentos incluindo validações e falhas Entre os exemplos estão
+
+36
+00:02:37,159 --> 00:02:41,725
+impedir a exclusão de produtos internos rejeitar um cadastro conflitante e
+
+37
+00:02:41,725 --> 00:02:46,403
+preservar os centavos em recebimentos e estornos O resultado separado confirma
+
+38
+00:02:46,403 --> 00:02:49,874
+os mesmos sessenta cenários que já fazem parte da suíte completa
+
+39
+00:02:50,201 --> 00:02:53,273
+Eles não são somados novamente ao total de cento e quarenta
+
+40
+00:02:53,273 --> 00:02:57,263
+e cinco Em relação ao sistema original a solução centraliza a
+
+41
+00:02:57,263 --> 00:03:03,815
+navegação e organiza responsabilidades entre controladores serviços e repositórios Recebimento e
+
+42
+00:03:03,815 --> 00:03:08,082
+estorno executam seus efeitos em uma única transação uma falha provoca
+
+43
+00:03:08,082 --> 00:03:11,868
+a reversão da operação inteira O dinheiro passou a usar BigDecimal
+
+44
+00:03:11,868 --> 00:03:15,680
+no Java e tipos decimais no banco evitando perdas de precisão
+
+45
+00:03:16,122 --> 00:03:19,962
+A criação e a edição de cadastros possuem operações distintas e
+
+46
+00:03:19,962 --> 00:03:25,335
+produtos internos são protegidos contra exclusão O estorno preserva motivo instante
+
+47
+00:03:25,534 --> 00:03:29,630
+e os efeitos do recebimento exige desfazer primeiro os pagamentos mais
+
+48
+00:03:29,630 --> 00:03:34,478
+recentes e impede repetição O sistema também rejeita recebimento mais desconto
+
+49
+00:03:34,478 --> 00:03:38,419
+acima da dívida Descontos e saldo parcial já existiam no legado
+
+50
+00:03:38,702 --> 00:03:43,980
+o estorno rastreável e essas proteções representam evoluções da reconstrução Guilherme
+
+51
+00:03:43,980 --> 00:03:48,119
+Barea conduziu os prompts o contexto as decisões de negócio e
+
+52
+00:03:48,119 --> 00:03:52,667
+a revisão do trabalho com Codex Também utilizou o NotebookLM com
+
+53
+00:03:52,667 --> 00:03:57,445
+artigos sobre inteligência artificial e engenharia de prompts para preparar instruções
+
+54
+00:03:57,445 --> 00:04:04,037
+especializadas A auditoria independente orientou correções verificadas por regressões Código cenários
+
+55
+00:04:04,037 --> 00:04:09,214
+BDD instruções de execução relatório técnico e evidências acompanham a entrega
+
+56
+00:04:09,641 --> 00:04:14,036
+Esta demonstração cobre o núcleo implementado e explicita seus limites de
+
+57
+00:04:14,036 --> 00:04:14,520
+escopo

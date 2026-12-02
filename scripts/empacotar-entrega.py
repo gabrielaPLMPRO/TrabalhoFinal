@@ -22,7 +22,10 @@ def arquivos_pacote():
         fontes.extend((ROOT / pasta).rglob('*'))
     fontes.extend((ROOT / 'output/pdf').glob('*'))
     fontes.extend(ROOT / nome for nome in ('output/entrega2/demonstracao-entrega2.mp4',
-                                          'output/entrega2/demonstracao-entrega2.json'))
+                                          'output/entrega2/demonstracao-entrega2.json',
+                                          'output/entrega2/demonstracao-entrega2.srt',
+                                          'output/entrega2/demonstracao-entrega2.mp4.sha256',
+                                          'output/entrega2/demonstracao-entrega2-capa.jpg'))
     resultado = []
     for fonte in fontes:
         if not fonte.is_file():
@@ -30,7 +33,9 @@ def arquivos_pacote():
         if fonte.is_symlink() or not fonte.resolve().is_relative_to(ROOT):
             raise ValueError(f'Arquivo fora da raiz permitida: {fonte}')
         relativo = fonte.relative_to(ROOT)
-        if any(p in {'.tools', '.git', 'target', '__pycache__'} for p in relativo.parts):
+        if any(p in {'.tools', '.git', 'target', '__pycache__', '.hyperframes', '.transcode-cache', 'node_modules'} for p in relativo.parts):
+            continue
+        if relativo.as_posix().startswith('docs/entrega2/video/hyperframes/renders/'):
             continue
         if fonte.name.startswith('.env') or '.local' in fonte.name or fonte.suffix == '.pyc':
             continue

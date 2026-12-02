@@ -1,30 +1,65 @@
 {
-  "video": "output/entrega2/demonstracao-entrega2.mp4",
-  "audio": false,
-  "revisao": "2026-12-02",
-  "capturas_originais": "2026-12-02",
-  "validacao_posterior": "docs/validacao/2026-12-02-refatoracao/README.md",
-  "criterio_reuso": "Novas capturas reais após correções da auditoria independente.",
-  "sha256": "1e419db728f53f0c4c435efe0c31fb983b67d68e1e5eb3f60be92b3657cf98f6",
-  "fontes_reais": [
+  "arquivo": "output/entrega2/demonstracao-entrega2.mp4",
+  "data_gravacoes": "2026-12-02",
+  "sha256": "9f33d102ed08485976767a0ddf99b6576dd142f134738e0a0e39f616181c18b3",
+  "bytes": 38906839,
+  "duracao_segundos": 256.416667,
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "fps": "24/1",
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "narracao": {
+    "servico": "HeyGen",
+    "voz": "Murilo - Bright & Articulate",
+    "idioma": "pt-BR",
+    "sinteses": 1,
+    "modelo": "escolhido pelo servidor; nome não informado",
+    "palavras": 617,
+    "alteracao_velocidade": false
+  },
+  "montagem": {
+    "ferramenta": "HyperFrames",
+    "versao": "0.10.10",
+    "fonte": "docs/entrega2/video/hyperframes/index.html"
+  },
+  "fontes": [
     {
-      "arquivo": "docs/validacao/2026-12-02-refatoracao/fluxo-interface/revisao-interface.mp4",
-      "sha256": "df69f65dd2a2078955fcc1ee5605c6edd75e58b8f47f6ca88fc6e298736e4ec7"
+      "arquivo": "docs/entrega2/video/roteiro-narracao.json",
+      "sha256": "7ea8ece9489bf957f7441cbe509ffb6ddbbe7abb9de5a5219813c7179c9953f2"
     },
     {
-      "arquivo": "docs/validacao/2026-12-02-refatoracao/execucao-testes-bdd.mp4",
-      "sha256": "4654de4e11e63def28870c2898c18bcfdccf7da391fb07cdc539192a8f0a3e36"
+      "arquivo": "docs/entrega2/video/hyperframes/index.html",
+      "sha256": "0761d6d2e4760aa29cb59b33c35104f22b4d0fd1e884d72dc379c6b8418ee881"
+    },
+    {
+      "arquivo": "docs/entrega2/video/hyperframes/DESIGN.md",
+      "sha256": "02f7cc3e1b7dbc6092db713f922663b2a90d34e67ce365271ecca243edfb3378"
+    },
+    {
+      "arquivo": "docs/entrega2/video/hyperframes/narracao-heygen.json",
+      "sha256": "bfb85254a45932bca7c121df355d48ba3e9bb8cb047f5306122d4c89016d3a84"
+    },
+    {
+      "arquivo": "docs/entrega2/video/hyperframes/assets/aplicacao.mp4",
+      "sha256": "f1831d600a9c01f903be633405c0352ca9333c591c572898574a4783d1ab0b82"
+    },
+    {
+      "arquivo": "docs/entrega2/video/hyperframes/assets/testes-bdd.mp4",
+      "sha256": "fda26f67ffd5a0c39d05fa1c91edd10f0973469c3d476aec6888b171794b42c8"
+    },
+    {
+      "arquivo": "docs/entrega2/video/hyperframes/assets/narracao.wav",
+      "sha256": "f4b6843b4aa7776409912e6ac4f47fe4088b7177a9e030a145c756e3ccce61b9"
+    },
+    {
+      "arquivo": "output/entrega2/demonstracao-entrega2.srt",
+      "sha256": "119d2c28921e1dd298cd1b3025915acd3bd1e2775c07564edadb70b02327e95d"
     }
   ],
-  "composicao": [
-    "01-contexto.mp4",
-    "02-aplicacao.mp4",
-    "03-testes.mp4",
-    "04-execucoes.mp4",
-    "05-melhorias.mp4",
-    "06-resultados.mp4"
-  ],
-  "resultados": [
+  "resultados_reais": [
     {
       "descobertos": 317,
       "executados": 145,
@@ -39,5 +74,58 @@
       "falhas_erros": 0,
       "fase": "bdd"
     }
+  ],
+  "teste_interface": {
+    "executados": 1,
+    "falhas_erros": 0
+  },
+  "verificacoes": {
+    "decodificacao_integral_video_audio": "aprovada",
+    "quadros_chave": "conferidos visualmente em todos os oito capítulos",
+    "legendas": "617 palavras conferidas contra o roteiro e tempos retornados pelo HeyGen",
+    "revisao_auditiva_humana": false,
+    "check_hyperframes": "aprovado; relatório preservado nas evidências"
+  },
+  "observacoes": [
+    "172 ignorados não são aprovações.",
+    "Os 60 BDD separados já integram os 145 da suíte.",
+    "Interface operada por teste automatizado; capturas reais a 1×.",
+    "Trechos dos testes são recortes identificados na imagem.",
+    "URL de áudio original substituída por arquivo local preservado no projeto.",
+    "Vídeo produzido após o ZIP anterior; esse ZIP ainda contém a demonstração sem narração."
+  ],
+  "capitulos": [
+    [
+      "contexto",
+      0
+    ],
+    [
+      "requisitos",
+      29.572
+    ],
+    [
+      "aplicacao",
+      59.754999999999995
+    ],
+    [
+      "testes",
+      102.977
+    ],
+    [
+      "bdd",
+      140.033
+    ],
+    [
+      "arquitetura",
+      174.149
+    ],
+    [
+      "financeiro",
+      190.033
+    ],
+    [
+      "autoria",
+      223.596
+    ]
   ]
 }

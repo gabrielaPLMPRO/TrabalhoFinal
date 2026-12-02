@@ -1,0 +1,251 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 4,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 103.227,
+        "selector": "#aplicacao > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 48,
+          "top": 30,
+          "right": 390.73,
+          "bottom": 67,
+          "width": 342.73,
+          "height": 37
+        },
+        "containerSelector": "#testes > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "DANTE / ENTREGA 2",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 48,
+          "y": 30,
+          "width": 342.73,
+          "height": 37
+        },
+        "firstSeen": 103.227,
+        "lastSeen": 103.227,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          103.227
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 140.418,
+        "selector": "#testes > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 48,
+          "top": 30,
+          "right": 390.73,
+          "bottom": 67,
+          "width": 342.73,
+          "height": 37
+        },
+        "containerSelector": "#bdd > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "DANTE / ENTREGA 2",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 48,
+          "y": 30,
+          "width": 342.73,
+          "height": 37
+        },
+        "firstSeen": 140.418,
+        "lastSeen": 140.418,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          140.418
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 140.418,
+        "selector": "#testes > div:nth-of-type(1) > h1:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 48,
+          "top": 78,
+          "right": 941.41,
+          "bottom": 136,
+          "width": 893.41,
+          "height": 58
+        },
+        "containerSelector": "#bdd > div:nth-of-type(1) > h1:nth-of-type(1)",
+        "text": "Testes automatizados: execução e resultado",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 48,
+          "y": 78,
+          "width": 893.41,
+          "height": 58
+        },
+        "firstSeen": 140.418,
+        "lastSeen": 140.418,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          140.418
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 223.846,
+        "selector": "#financeiro > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 64,
+          "top": 55,
+          "right": 406.73,
+          "bottom": 92,
+          "width": 342.73,
+          "height": 37
+        },
+        "containerSelector": "#autoria > div:nth-of-type(1) > div:nth-of-type(1)",
+        "text": "DANTE / ENTREGA 2",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 64,
+          "y": 55,
+          "width": 342.73,
+          "height": 37
+        },
+        "firstSeen": 223.846,
+        "lastSeen": 223.846,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          223.846
+        ]
+      }
+    ],
+    "duration": 256.415,
+    "samples": [
+      14.245,
+      42.736,
+      71.226,
+      99.717,
+      128.208,
+      156.698,
+      185.189,
+      213.679,
+      242.17
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 4,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      14.245,
+      71.226,
+      128.208,
+      185.189,
+      242.17
+    ],
+    "checked": 62,
+    "passed": 62
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 shows only the background, and the first frame is the thumbnail on social players: have the title or key image already on screen at 0 s instead of entering from nothing; see references/review.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ],
+    "enabled": true,
+    "step": 0.42799999999999727,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
