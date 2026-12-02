@@ -1,0 +1,58 @@
+{
+  "data_validacao": "2026-12-02",
+  "concluido_maven": "2026-12-02T18:57:30-03:00",
+  "escopo": "Entrega 2 do núcleo após refatorações A-01/A-02/A-03",
+  "pacote": "output/entrega2/TrabalhoFinal-Entrega2.zip",
+  "sha256": "76c2fd7ad3e784dc887590f4c3f03c5f30ab1e2a7688bca3a9fce2ec0a3c23cc",
+  "arquivos_manifesto": 541,
+  "crc_e_hashes": "aprovados",
+  "comparacao_workspace_zip_extracao": "todos os membros iguais",
+  "extracao": ".tools/validacao-refatorada-2026-12-02/TrabalhoFinal",
+  "comando": "mvn -B clean test",
+  "codigo_saida": 0,
+  "resultado": "BUILD SUCCESS",
+  "relatorios_surefire": 19,
+  "descobertos": 317,
+  "executados_aprovados": 145,
+  "junit": 85,
+  "bdd_incluidos": 60,
+  "ignorados": 172,
+  "falhas": 0,
+  "erros": 0,
+  "user_dir_xml_verificado": true,
+  "regressoes": [
+    "produtos internos protegidos",
+    "INSERT/UPDATE distintos, conflito concorrente rejeitado",
+    "dinheiro decimal exato e estorno de montante alto",
+    "migração reconciliada, idempotente e com rollback",
+    "entrada com limites de representação"
+  ],
+  "migrações_locais": [
+    "dante_squash_test",
+    "dante_squash"
+  ],
+  "backup_aplicacao": "local em .tools, criado antes da migração e catálogo conferido; fora do ZIP",
+  "commit_base": "c8f4a3f",
+  "codigo": "refatorado em alterações locais, sem novo commit ou push",
+  "revisao_pdf": "onze páginas renderizadas e conferidas; práticas de condução do Codex atribuídas a Guilherme Barea, com fontes locais citadas; NotebookLM e acervo de artigos de engenharia de prompts registrados na seção 2",
+  "revisao_video": "novas capturas reais após correções, composição decodificada e quadros conferidos",
+  "limites": [
+    "não constitui nova aprovação independente",
+    "172 BDD fora do filtro",
+    "módulos futuros fora do escopo",
+    "revisão dos integrantes e outra máquina física não presumidas"
+  ],
+  "sha256_pacote_testado_antes_reempacotamento": "22d1307595c18cd9947c42ee68aac23cc54ca37ebe84b531b65008a9f2487dde",
+  "reempacotamento": "Revisão documental do PDF/HTML, gerador e documentação de autoria. Código, testes, SQL e scripts de execução conferidos iguais à extração já compilada; não houve nova execução Maven.",
+  "extracao_conferida_revisao_documental": ".tools/validacao-relatorio-notebooklm-2026-12-02/TrabalhoFinal",
+  "revisao_documental": {
+    "data": "2026-12-02",
+    "autor_da_conducao_codex": "Guilherme Barea",
+    "fonte_da_atribuicao": "docs/entrega2/AUTORIA_E_USO_CODEX.md, confirmação do próprio integrante",
+    "conteudo": "práticas de prompts/contexto/planejamento/BDD/decisões/auditoria/revisão e evidências, com referências em docs",
+    "arquivos_de_execucao_identicos_aos_testados": 197,
+    "codigo_testes_sql_alterados": false,
+    "nova_execucao_de_testes": false,
+    "zip_crc_manifesto_e_hashes": "aprovados; todos os membros iguais ao workspace e à nova extração"
+  }
+}

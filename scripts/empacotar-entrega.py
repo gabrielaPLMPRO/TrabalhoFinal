@@ -11,7 +11,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PASTAS = ('src', 'database', 'scripts', 'docs', '.github')
-ARQUIVOS = ('pom.xml', 'README.md', '.gitignore', 'iniciar.cmd', 'iniciar.ps1')
+ARQUIVOS = ('pom.xml', 'README.md', '.gitignore', '.gitattributes', 'iniciar.cmd', 'iniciar.ps1')
 
 def hash_bytes(dados):
     return hashlib.sha256(dados).hexdigest()

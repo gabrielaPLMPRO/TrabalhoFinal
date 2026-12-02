@@ -1,15 +1,19 @@
 {
   "video": "output/entrega2/demonstracao-entrega2.mp4",
   "audio": false,
-  "sha256": "ed0528c6741cd186e9bfb8f74493cb67a804d6d85409a0accb8065457bc64b25",
+  "revisao": "2026-12-02",
+  "capturas_originais": "2026-12-02",
+  "validacao_posterior": "docs/validacao/2026-12-02-refatoracao/README.md",
+  "criterio_reuso": "Novas capturas reais após correções da auditoria independente.",
+  "sha256": "1e419db728f53f0c4c435efe0c31fb983b67d68e1e5eb3f60be92b3657cf98f6",
   "fontes_reais": [
     {
-      "arquivo": "docs/validacao/2026-11-26-fluxo-completo/revisao-interface.mp4",
-      "sha256": "4ed54e4810e5cdca8c7d0bcaa19ac9b5c3bcfb4a22b04fad7cde34551b2063ff"
+      "arquivo": "docs/validacao/2026-12-02-refatoracao/fluxo-interface/revisao-interface.mp4",
+      "sha256": "df69f65dd2a2078955fcc1ee5605c6edd75e58b8f47f6ca88fc6e298736e4ec7"
     },
     {
-      "arquivo": "docs/validacao/2026-11-26-validacao-final/execucao-testes-bdd.mp4",
-      "sha256": "9bc2182dc6c9b616b8bc2e3983fca33c38d0cd8f3029beae94a7c4bf0d732c1d"
+      "arquivo": "docs/validacao/2026-12-02-refatoracao/execucao-testes-bdd.mp4",
+      "sha256": "4654de4e11e63def28870c2898c18bcfdccf7da391fb07cdc539192a8f0a3e36"
     }
   ],
   "composicao": [
@@ -22,15 +26,15 @@
   ],
   "resultados": [
     {
-      "descobertos": 302,
-      "executados": 130,
+      "descobertos": 317,
+      "executados": 145,
       "ignorados": 172,
       "falhas_erros": 0,
       "fase": "suite-completa"
     },
     {
-      "descobertos": 229,
-      "executados": 57,
+      "descobertos": 232,
+      "executados": 60,
       "ignorados": 172,
       "falhas_erros": 0,
       "fase": "bdd"

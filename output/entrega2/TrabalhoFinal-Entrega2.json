@@ -1,9 +1,9 @@
 {
   "estado": "preparado_para_revisao_dos_integrantes",
-  "gerado_em_utc": "2026-11-27T01:27:29.053275+00:00",
+  "gerado_em_utc": "2026-12-02T22:42:14.618174+00:00",
   "pacote": "output/entrega2/TrabalhoFinal-Entrega2.zip",
-  "arquivos_com_hash": 439,
-  "sha256": "ed724c084977a4fcc7eb4086f79cb47da9a40370eb7910e90304511693702800",
+  "arquivos_com_hash": 541,
+  "sha256": "76c2fd7ad3e784dc887590f4c3f03c5f30ab1e2a7688bca3a9fce2ec0a3c23cc",
   "excluidos": [
     ".git",
     ".tools",

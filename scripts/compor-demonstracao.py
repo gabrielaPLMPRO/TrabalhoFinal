@@ -20,7 +20,7 @@ def compor(ffmpeg):
     trabalho.mkdir(parents=True, exist_ok=True)
     destino = ROOT / 'output/entrega2/demonstracao-entrega2.mp4'
     destino.parent.mkdir(parents=True, exist_ok=True)
-    evidencias = ROOT / 'docs/validacao/2026-11-26-validacao-final'
+    evidencias = ROOT / 'docs/validacao/2026-12-02-refatoracao'
     resultados = json.loads((evidencias / 'resultados.json').read_text(encoding='utf-8'))
     total = resultados[0]['executados']
     bdd = resultados[1]['executados']
@@ -43,7 +43,7 @@ def compor(ffmpeg):
         desenho.text((80, 210), cabecalho, font=titulo, fill='white')
         for indice, linha in enumerate(linhas):
             desenho.text((80, 325 + indice * 67), linha, font=normal, fill='#e5edf8')
-        desenho.text((80, 810), 'Demonstração local • sem áudio • dados fictícios', font=normal, fill='#a9bfd6')
+        desenho.text((80, 810), 'Correções auditadas e capturas reais: 02/12/2026 • sem áudio', font=normal, fill='#a9bfd6')
         png = trabalho / (nome + '.png')
         tela.save(png)
         saida = trabalho / (nome + '.mp4')
@@ -62,10 +62,10 @@ def compor(ffmpeg):
     cartao('01-contexto', 'Reconstrução do sistema legado', [
         'Dante Sauna & Squash • JavaFX e PostgreSQL',
         'Núcleo: clientes, produtos, consumos e pagamentos.',
-        'Requisitos da Entrega 1 e decisão aprovada de estorno.',
+        'Escopo confirmado: Entrega 2 do núcleo, sem novos módulos.',
         'A seguir: aplicação e testes executados de verdade.',
     ], 10)
-    gravacao('02-aplicacao', ROOT / 'docs/validacao/2026-11-26-fluxo-completo/revisao-interface.mp4')
+    gravacao('02-aplicacao', ROOT / 'docs/validacao/2026-12-02-refatoracao/fluxo-interface/revisao-interface.mp4')
     cartao('03-testes', 'Validação automatizada', [
         'Fluxo principal, banco, arquitetura e interface gráfica.',
         'Primeiro: suíte completa com JUnit e Cucumber.',
@@ -74,8 +74,8 @@ def compor(ffmpeg):
     ], 9)
     gravacao('04-execucoes', evidencias / 'execucao-testes-bdd.mp4')
     cartao('05-melhorias', 'Melhorias e decisões', [
-        'Inicialização e navegação centralizadas; sem main próprio.',
-        'Consumos imutáveis; valor unitário e total explícitos.',
+        'Produtos internos protegidos; criação sem sobrescrita.',
+        'Dinheiro decimal do formulário ao banco e ao estorno.',
         'Recebimento e estorno atômicos, com histórico e motivo.',
         'Estorno do mais recente primeiro; excedente rejeitado.',
         'Código e testes com apoio de ChatGPT / Codex.',
@@ -83,7 +83,7 @@ def compor(ffmpeg):
     cartao('06-resultados', 'Resultados e limites', [
         f'{total} testes executados: zero falhas ou erros.',
         f'{bdd} casos BDD incluídos nesse total; 172 fora do filtro.',
-        'Demais módulos do legado seguem como continuidade.',
+        'Escopo do núcleo confirmado; demais módulos são evolução.',
         'Relatório, fontes e evidências acompanham o projeto.',
         'Revisão e compreensão pelos integrantes necessárias.',
     ], 13)
@@ -92,6 +92,9 @@ def compor(ffmpeg):
     executar(['-f', 'concat', '-safe', '1', '-i', str(lista), '-c', 'copy', '-movflags', '+faststart', str(destino)])
     executar(['-i', str(destino), '-f', 'null', '-'])
     manifesto = {'video': destino.relative_to(ROOT).as_posix(), 'audio': False,
+                 'revisao': '2026-12-02', 'capturas_originais': '2026-12-02',
+                 'validacao_posterior': 'docs/validacao/2026-12-02-refatoracao/README.md',
+                 'criterio_reuso': 'Novas capturas reais após correções da auditoria independente.',
                  'sha256': hashlib.sha256(destino.read_bytes()).hexdigest(), 'fontes_reais': fontes,
                  'composicao': [p.name for p in segmentos], 'resultados': resultados}
     (destino.with_suffix('.json')).write_text(json.dumps(manifesto, ensure_ascii=False, indent=2), encoding='utf-8')
