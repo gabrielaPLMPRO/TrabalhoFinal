@@ -1,4 +1,12 @@
-> **Decisão vigente — D-10, 03/12/2026:** o usuário determinou registrar a
+> **Inicializacao — D-11, 03/12/2026:** a abertura por `iniciar.cmd` agora
+> prepara/inicia PostgreSQL antes da interface. O cluster existente foi
+> preservado e recebeu metadados locais para inicio automatico. Instalacoes
+> novas usam cluster proprio em `.tools/pg-app-data`, porta 55432.
+> Consulte [decisao e limites](DECISOES_ENTREGA_2.md) e
+> [validacao](validacao/2026-12-03-inicializacao/README.md). Os materiais
+> empacotados antecedem essa correcao.
+
+> **Auditoria — D-10, 03/12/2026:** o usuário determinou registrar a
 > revisão do subagente e deixar os três defeitos como evoluções futuras.
 > [Decisão e pendências EF-01 a EF-03](DECISOES_ENTREGA_2.md).
 > O [parecer independente](auditorias/2026-12-03_REVISAO_INDEPENDENTE_EXPANSAO.md)

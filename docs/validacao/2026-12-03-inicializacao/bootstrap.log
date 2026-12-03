@@ -1,0 +1,16 @@
+﻿Preparando os binarios locais do PostgreSQL...
+Criando PostgreSQL local da aplicacao...
+Iniciando PostgreSQL local...
+PostgreSQL pronto. Banco da aplicacao verificado.
+PostgreSQL pronto. Banco da aplicacao verificado.
+Iniciando PostgreSQL local...
+PostgreSQL pronto. Banco da aplicacao verificado.
+OK: Instalacao dos binarios portateis a partir do ZIP com SHA-256 oficial.
+OK: Primeira abertura: cluster isolado, senha protegida, banco e esquema criados.
+OK: Segunda abertura reutiliza processo ativo.
+OK: Ausencia de registro interno impede abrir a interface sem recriar dados.
+OK: Reabertura com servidor parado inicia automaticamente e preserva dados.
+OK: Senha incorreta interrompe abertura, sem recriar banco.
+OK: Configuracao parcial e rejeitada sem trocar de destino.
+OK: Porta ocupada por outro processo interrompe abertura sem trocar de instancia.
+Evidencias locais: C:\Users\guiba\Documents\TrabalhoFinal\.tools\validacao-inicio-banco-f182893c270f4b22bdbd6bc28d4b8f4a

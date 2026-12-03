@@ -1,5 +1,34 @@
 # Decisões de implementação da Entrega 2
 
+## D-11 - Iniciar PostgreSQL junto com a aplicacao em 03/12/2026
+
+Guilherme relatou que o banco nao funcionava a cada abertura e determinou que
+funcione ao abrir o programa, autorizando PostgreSQL instalado no projeto.
+O inicializador anterior apenas carregava a credencial; o cluster local estava
+parado. `iniciar.cmd` / `iniciar.ps1` agora preparam e verificam o PostgreSQL
+antes de abrir JavaFX, usando `scripts/iniciar-banco-aplicacao.ps1`.
+
+- Nesta maquina, preservar o cluster existente e as bases separadas. A
+  configuracao DPAPI recebeu os caminhos de binarios/dados e `CriarBanco=false`;
+  nao foram aplicadas migracoes nem recriadas tabelas/dados da aplicacao.
+- Sem configuracao, instalar binarios oficiais portateis PostgreSQL 17.12-2
+  em `.tools`, verificar SHA-256, criar cluster proprio na porta 55432 e preparar
+  apenas o banco novo. A senha aleatoria fica protegida por DPAPI. O arquivo
+  temporario usado por initdb tem ACL exclusiva e e removido ao final.
+- Aguardar inicio, autenticar e conferir estrutura antes de abrir a interface;
+  reutilizar processo ativo e dados persistidos. Nao parar o servidor ao fechar
+  uma tela; nao substituir destino configurado, ignorar senha incorreta ou
+  ocupar porta de outra instancia. Aberturas simultaneas usam trava de arquivo.
+- Servidores externos continuam administrados externamente. O lancamento
+  direto por Maven/IDE requer banco e ambiente preparados; a automacao de
+  abertura no Windows pertence a `iniciar.cmd` / `iniciar.ps1`.
+
+As [evidencias de verificacao](validacao/2026-12-03-inicializacao/README.md)
+distinguem instalacao em cluster descartavel da verificacao somente de leitura
+da base existente. Os defeitos EF-01 a EF-03 continuam adiados conforme D-10;
+esta correcao de inicializacao nao representa nova aprovacao da expansao.
+O ZIP/PDF/video existentes antecedem esta alteracao e nao foram regenerados.
+
 ## D-10 - Registrar a revisão e adiar correções em 03/12/2026
 
 Guilherme Barea determinou: “vamos apenas registrar a revisao do subagente e

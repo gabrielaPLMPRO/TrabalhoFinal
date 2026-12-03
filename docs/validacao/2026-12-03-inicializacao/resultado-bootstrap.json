@@ -1,0 +1,10 @@
+﻿[
+    "Instalacao dos binarios portateis a partir do ZIP com SHA-256 oficial.",
+    "Primeira abertura: cluster isolado, senha protegida, banco e esquema criados.",
+    "Segunda abertura reutiliza processo ativo.",
+    "Ausencia de registro interno impede abrir a interface sem recriar dados.",
+    "Reabertura com servidor parado inicia automaticamente e preserva dados.",
+    "Senha incorreta interrompe abertura, sem recriar banco.",
+    "Configuracao parcial e rejeitada sem trocar de destino.",
+    "Porta ocupada por outro processo interrompe abertura sem trocar de instancia."
+]

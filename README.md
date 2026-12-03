@@ -19,7 +19,27 @@ O Maven local em `.tools/apache-maven-3.9.16` pode substituir `mvn` nos comandos
 
 ## Compilar e executar
 
-Configure `JAVA_HOME` e adicione Java e Maven ao PATH. Na raiz:
+No Windows, abra `iniciar.cmd` com duplo clique. O inicializador prepara e
+inicia o PostgreSQL local antes de abrir a aplicacao. Na primeira abertura
+sem configuracao, instala os binarios portateis em `.tools` (download oficial
+de aproximadamente 370 MB se ainda nao estiverem disponiveis), cria uma
+instancia exclusiva em `.tools/pg-app-data`, na porta 55432, e prepara o esquema.
+Nao requer instalar um servico Windows ou executar como administrador.
+JDK 21+ e Maven 3.9+ continuam necessarios.
+
+Os dados persistem entre aberturas; nao exclua `.tools`. A senha e gerada e
+protegida pelo Windows em `.tools/banco-aplicacao.local.xml`, para o usuario e
+computador atuais. Depois da primeira preparacao, o banco funciona sem download.
+O servidor permanece ativo ao fechar a tela e e reutilizado na proxima abertura.
+
+Para conferir o banco sem abrir a interface:
+
+```powershell
+./iniciar.ps1 -VerificarBanco
+```
+
+Para usar um PostgreSQL externo ou ja configurado, configure `JAVA_HOME` e
+adicione Java e Maven ao PATH. Na raiz:
 
 ```powershell
 mvn clean compile
@@ -43,7 +63,17 @@ New-Item -ItemType Directory -Force .tools | Out-Null
 Essa configuração é usada apenas quando nenhuma das três variáveis de conexão
 está definida. A senha é protegida pelo Windows para o usuário e computador que
 criaram o arquivo. `.tools` não é versionada nem incluída no ZIP; em outro
-computador, configure novamente. O PostgreSQL precisa estar em execução.
+computador, configure novamente. Para iniciar automaticamente uma instancia
+local existente, inclua `PostgresBin` (pasta dos executaveis) e `PostgresData`
+(pasta que contem `PG_VERSION`) no objeto salvo acima, com `CriarBanco = $false`.
+O inicializador preserva o banco configurado e nao o substitui por uma base vazia.
+Instancias externas continuam sob administracao do servidor correspondente.
+Uma configuracao parcial de ambiente e rejeitada; informe as tres variaveis juntas.
+
+Na maquina de desenvolvimento, a configuracao local aponta para o cluster ja
+existente em `.tools/pg-test-data`, porta 5432, que contem bases separadas de
+aplicacao e testes. Ele tambem passa a ser iniciado automaticamente, sem mover
+ou recriar dados. O nome historico da pasta nao altera essa separacao.
 
 Sem configuração/conexão, tabelas/colunas obrigatórias ou registros internos
 básicos, a tela inicial abre com aviso e os cadastros ficam bloqueados.
@@ -56,6 +86,12 @@ aplicação, configure PGUSER/PGPASSWORD e execute:
 
 O comando cria `dante_squash` e recusa uma base existente. Os testes usam outra
 base, descrita abaixo. Não use a base da aplicação para executar testes.
+
+A verificacao de instalacao e reabertura do inicializador pode ser reproduzida
+com `scripts/verificar-inicio-banco.ps1 -PostgresBin 'C:/caminho/PostgreSQL/bin'`.
+Ela cria um cluster descartavel em pasta UUID e porta livre, verifica persistencia,
+falhas de configuracao e conflito de porta, e para somente essa instancia ao terminar.
+Nao utiliza dados da aplicacao ou da base regular de testes.
 
 ## Preparar PostgreSQL de testes no Windows
 

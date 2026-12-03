@@ -1,4 +1,9 @@
-> **Atualização — D-10, 03/12/2026:** a
+> **Inicializacao — D-11, 03/12/2026:** `iniciar.cmd` passa a iniciar e verificar
+> PostgreSQL antes da interface, preservando o banco existente. Instalacoes
+> novas podem preparar PostgreSQL portatil dentro do projeto.
+> [Correcao, evidencias e limites](validacao/2026-12-03-inicializacao/README.md).
+
+> **Auditoria — D-10, 03/12/2026:** a
 > [revisão independente da expansão](auditorias/2026-12-03_REVISAO_INDEPENDENTE_EXPANSAO.md)
 > foi registrada com veredito **REPROVADO**. Por decisão de Guilherme, seus três
 > defeitos permanecem como [correções futuras EF-01 a EF-03](DECISOES_ENTREGA_2.md),
