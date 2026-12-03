@@ -1,0 +1,22 @@
+{
+  "pacote_final_sha256": "0b906cf8b5966dbe4da5ee35c196f9559db60095eff2d462416701e85fd3dccf",
+  "pacote_executado_sha256": "d0a5fdfc624d68c9760b35b78c41d3ad76e1bf1ac6f6cdc7495ee2fb98cb4880",
+  "finalizacao_maven": "2026-12-02T21:25:08-03:00",
+  "comando": "mvn -B clean test",
+  "executado_em": "C:\\Users\\guiba\\Documents\\TrabalhoFinal\\.tools\\expansao-pacote-final-2026-12-02\\TrabalhoFinal",
+  "resultados": {
+    "tests": 331,
+    "skipped": 126,
+    "failures": 0,
+    "errors": 0,
+    "aprovados": 205,
+    "junit_aprovados": 99,
+    "bdd_aprovados": 106
+  },
+  "xml": 21,
+  "alteracoes_apos_execucao": [
+    "README.md"
+  ],
+  "comparacao": "Todos os 676 outros arquivos do pacote final são idênticos à extração testada; somente o README foi atualizado nas contagens e no comando sem PostgreSQL.",
+  "limites": "Execução nesta máquina em pasta extraída. Não comprova outro computador físico. Os 126 ignorados não são aprovações."
+}

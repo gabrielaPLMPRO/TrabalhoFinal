@@ -1,15 +1,15 @@
 [
   {
-    "descobertos": 317,
-    "executados": 145,
-    "ignorados": 172,
+    "descobertos": 331,
+    "executados": 205,
+    "ignorados": 126,
     "falhas_erros": 0,
     "fase": "suite-completa"
   },
   {
     "descobertos": 232,
-    "executados": 60,
-    "ignorados": 172,
+    "executados": 106,
+    "ignorados": 126,
     "falhas_erros": 0,
     "fase": "bdd"
   }

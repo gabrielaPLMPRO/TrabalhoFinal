@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.ucs.dante.repository.ClienteRepositoryTest" time="1.004" tests="3" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.ucs.dante.repository.ClienteRepositoryTest" time="0.932" tests="3" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="25"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -69,7 +69,7 @@
     <property name="library.jansi.path" value="C:\Users\guiba\Documents\TrabalhoFinal\.tools\apache-maven-3.9.16\lib\jansi-native"/>
     <property name="java.class.version" value="69.0"/>
   </properties>
-  <testcase name="deveImpedirExclusaoDeClienteComPagamentoConformeRN02" classname="br.ucs.dante.repository.ClienteRepositoryTest" time="0.3"/>
-  <testcase name="deveCadastrarConsultarAtualizarEExcluirCliente" classname="br.ucs.dante.repository.ClienteRepositoryTest" time="0.309"/>
-  <testcase name="deveImpedirExclusaoDeClienteComConsumo" classname="br.ucs.dante.repository.ClienteRepositoryTest" time="0.393"/>
+  <testcase name="deveImpedirExclusaoDeClienteComPagamentoConformeRN02" classname="br.ucs.dante.repository.ClienteRepositoryTest" time="0.267"/>
+  <testcase name="deveCadastrarConsultarAtualizarEExcluirCliente" classname="br.ucs.dante.repository.ClienteRepositoryTest" time="0.297"/>
+  <testcase name="deveImpedirExclusaoDeClienteComConsumo" classname="br.ucs.dante.repository.ClienteRepositoryTest" time="0.366"/>
 </testsuite>

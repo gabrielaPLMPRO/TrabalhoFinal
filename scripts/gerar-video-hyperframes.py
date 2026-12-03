@@ -32,25 +32,36 @@ scenes = []
 scenes.append(scene('contexto',0,'Do legado ao núcleo reconstruído',
     '<p class="lead">Gestão de clientes, produtos, consumos e pagamentos.</p>' +
     cards([('JavaFX','Interface reconstruída em Java/FXML.'),('PostgreSQL','Dados persistidos em banco relacional.'),('Entrega 1 → Entrega 2','Núcleo implementado e validado.')]) +
-    '<p class="note">Equipe: Gabriela Procopio e Guilherme Barea. Sauna, reservas e mensalidades permanecem como continuidade.</p>'))
+    '<p class="note">Equipe: Gabriela Procopio e Guilherme Barea. Implementação ampliada: histórias US01–US11.</p>'))
 scenes.append(scene('requisitos',starts['requisitos'],'Requisitos demonstrados no fluxo',cards([
     ('US01 · Clientes','Cadastrar e consultar o cliente que receberá os lançamentos.'),
     ('US02 · Produtos','Cadastrar descrição, unidade e preço do produto.'),
     ('US03 · Consumos','Vincular produto, quantidade e valor ao cliente.'),
     ('US04 · Pagamentos','Receber, quitar e consultar a dívida resultante.')]) +
-    '<p class="note">Próxima cena: gravação real da aplicação, operada por automação de interface em base exclusiva de testes.</p>'))
+    '<p class="note">Valores, Sauna, Reservas, Mensalidades/Multas, Relatórios e Administração complementam o núcleo. A seguir: aplicação real em base exclusiva de testes.</p>'))
 
 app_start = starts['aplicacao'] - .1
-app_end = starts['testes']
+app_end = starts['evolucao']
 scenes.append(scene('aplicacao',app_start,'Fluxo real do sistema',
     '<div class="app-layout"><div class="media-box"><video id="app-video" class="clip" '
     f'data-start="{app_start}" data-duration="{app_end-app_start:.3f}" data-media-start="1.3" data-track-index="1" '
     'src="assets/aplicacao.mp4" muted playsinline></video></div>'
-    '<aside><span class="badge">CAPTURA REAL · 1×</span><h2>Do cadastro ao estorno</h2>'
+    '<aside><span class="badge">CAPTURA REAL · RECORTES A 1×</span><h2>Do cadastro ao estorno</h2>'
     '<p>Cliente → produto → consumo → pagamento</p><div class="calculation">2 × R$ 12,50 = R$ 25,00</div>'
     '<p>Recebimento: R$ 20,00<br/>Desconto: R$ 5,00</p><div class="calculation">Dívida quitada: R$ 0,00</div>'
     '<p>Estorno com motivo:<br/>dívida restaurada em R$ 25,00 e histórico preservado.</p>'
     '<small>Fluxo executado por TelaLoaderTest, com os controladores reais.</small></aside></div>','footage'))
+
+evo_start=starts['evolucao']
+evo_hold=evo_start+20.2
+scenes.append(scene('evolucao',evo_start,'Módulos complementares em funcionamento',
+    '<div class="app-layout"><div class="media-box">'
+    f'<video id="evolucao-video" class="clip" data-start="{evo_start}" data-duration="20.2" data-media-start="0" data-track-index="1" src="assets/evolucao.mp4" muted playsinline></video>'
+    f'<img id="evolucao-final" class="clip" data-start="{evo_hold}" data-duration="{starts["testes"]-evo_hold:.3f}" data-track-index="1" src="assets/evolucao-final.png"/>'
+    '</div><aside><span class="badge">GRAVAÇÃO E CAPTURA REAIS</span><h2>Do preço à recuperação</h2>'
+    '<p>Valores: preços e vencimentos</p><p>Reservas: participantes e intervalos</p><p>Mensalidades: rateio e multas</p>'
+    '<p>Sauna: conta, consumo e pagamento</p><p>Relatórios: ficha, caixa e mês</p><p>Administração: backup e restauração</p>'
+    '<small>Quadro final mantido para leitura. Recuperação efetiva também validada pelo BDD.</small></aside></div>','footage'))
 
 tests_start=starts['testes']
 bdd_start=starts['bdd']
@@ -58,20 +69,20 @@ cut=tests_start+12
 scenes.append(scene('testes',tests_start,'Testes automatizados: execução e resultado',
     '<div class="test-layout"><div class="media-box">'
     f'<video id="test-init" class="clip" data-start="{tests_start}" data-duration="12" data-media-start="1.5" data-track-index="1" src="assets/testes-bdd.mp4" muted playsinline></video>'
-    f'<video id="test-result" class="clip" data-start="{cut}" data-duration="{bdd_start-cut:.3f}" data-media-start="50" data-track-index="1" src="assets/testes-bdd.mp4" muted playsinline></video>'
-    '</div><aside><span class="badge">GRAVAÇÃO REAL · RECORTES</span><div class="stat">145</div><h2>aprovados</h2>'
-    '<p>85 JUnit + 60 BDD</p><p>0 falhas e 0 erros</p><p class="muted">317 descobertos<br/>172 ignorados pelo filtro</p>'
-    '<code>mvn -B clean test</code><small>Resultado conferido nos 19 XML Surefire desta execução.</small></aside></div>','footage'))
+    f'<video id="test-result" class="clip" data-start="{cut}" data-duration="{bdd_start-cut:.3f}" data-media-start="107" data-track-index="1" src="assets/testes-bdd.mp4" muted playsinline></video>'
+    '</div><aside><span class="badge">GRAVAÇÃO REAL · RECORTES</span><div class="stat">205</div><h2>aprovados</h2>'
+    '<p>99 JUnit + 106 BDD</p><p>0 falhas e 0 erros</p><p class="muted">331 descobertos<br/>126 ignorados pelo filtro</p>'
+    '<code>mvn -B clean test</code><small>Resultado conferido nos 21 XML Surefire desta execução.</small></aside></div>','footage'))
 
 scenes.append(scene('bdd',bdd_start,'BDD: Dado, Quando e Então em execução',
     '<div class="test-layout"><div class="media-box">'
-    f'<video id="bdd-run" class="clip" data-start="{bdd_start}" data-duration="{starts["melhorias"]-bdd_start:.3f}" data-media-start="85" data-track-index="1" src="assets/testes-bdd.mp4" muted playsinline></video>'
-    '</div><aside><span class="badge">GRAVAÇÃO REAL · RECORTE</span><div class="stat">60</div><h2>cenários aprovados</h2>'
-    '<p>Clientes · Produtos<br/>Consumos · Pagamentos</p><p>Dados válidos, exceções, conflitos e centavos.</p>'
-    '<code>mvn -B -Dtest=RunCucumberTest test</code><small>Os 60 já integram os 145 da suíte completa. Não somar novamente.</small></aside></div>','footage'))
+    f'<video id="bdd-run" class="clip" data-start="{bdd_start}" data-duration="{starts["melhorias"]-bdd_start:.3f}" data-media-start="{202.4-(starts["melhorias"]-bdd_start):.3f}" data-track-index="1" src="assets/testes-bdd.mp4" muted playsinline></video>'
+    '</div><aside><span class="badge">GRAVAÇÃO REAL · RECORTE</span><div class="stat">106</div><h2>cenários aprovados</h2>'
+    '<p>Histórias US01–US11</p><p>Incluem os 46 cenários dos módulos complementares.</p>'
+    '<code>mvn -B -Dtest=RunCucumberTest test</code><small>Os 106 já integram os 205 da suíte completa. Não somar novamente.</small></aside></div>','footage'))
 
 arch_start=starts['melhorias']
-money_start=next(w['start_time'] for i,w in enumerate(words) if i>431 and w['text']=='O' and words[i+1]['text']=='dinheiro')
+money_start=next(w['start_time'] for w in words if w['text']=='BigDecimal')
 scenes.append(scene('arquitetura',arch_start,'Melhorias no código e na consistência',cards([
     ('Responsabilidades claras','Interface → controladores → serviços → repositórios JDBC.'),
     ('Transações financeiras','Recebimento e estorno confirmam todos os efeitos juntos.'),
@@ -115,6 +126,7 @@ css='''*{box-sizing:border-box}body{margin:0;width:1920px;height:1080px;overflow
 .footage .scene-content{padding:30px 48px 98px;gap:14px}.footage h1{font-size:48px}.footage .eyebrow{font-size:20px}.app-layout,.test-layout{display:flex;gap:54px;flex:1;min-height:0;align-items:center}.media-box{position:relative;flex:none;background:#0d1929;border:1px solid #b8c9df}.app-layout .media-box{width:1015px;height:830px}.test-layout .media-box{width:1300px;height:824px}.media-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}aside{flex:1;display:flex;flex-direction:column;gap:26px;min-width:0}aside h2{font-size:40px;margin:0}aside p{font-size:28px}aside small{font-size:23px;color:#b8c9df;line-height:1.4}.badge{font:21px Consolas,monospace;color:#8fe3b0}.calculation{padding:16px;background:#243c59;font:29px Consolas,monospace}.stat{font:800 108px "Segoe UI",sans-serif;color:#8fe3b0;line-height:1}.muted{color:#b8c9df}code{font:23px Consolas,monospace;background:#243c59;padding:16px;overflow-wrap:anywhere;line-height:1.45}
 .caption{position:absolute;left:90px;bottom:18px;width:1740px;padding:10px 22px;background:#0d1929;text-align:center;font-size:30px;line-height:1.2;color:white;z-index:90}.progress{position:absolute;bottom:0;left:0;height:5px;width:1920px;background:#8fe3b0;transform-origin:left;z-index:100}
 '''
+css=css.replace('.media-box video{','.media-box video,.media-box img{')
 animations=[]
 css=css.replace('font-size:27px','font-size:28px').replace('font-size:20px','font-size:28px').replace('font-size:23px','font-size:28px').replace('font:21px','font:28px').replace('font:23px','font:28px').replace('font:24px','font:28px')
 for i,(id,start) in enumerate(sections):

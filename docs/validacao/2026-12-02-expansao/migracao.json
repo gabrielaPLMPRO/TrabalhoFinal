@@ -1,0 +1,7 @@
+{
+  "banco": "dante_squash",
+  "backup": "C:\\Users\\guiba\\Documents\\TrabalhoFinal\\.tools\\backup-antes-expansao-9b09f245b34041b5b0474b558f477be9.dump",
+  "sha256": "3dbeef0f8b7939e09f66c33e57d89eecf0ab2dc58d3b77ec7428b59b444197d1",
+  "migracao": "003-modulos-complementares.sql",
+  "resultado": "commit confirmado; dados anteriores preservados"
+}

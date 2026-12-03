@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.ucs.dante.repository.ProdutoRepositoryTest" time="0.505" tests="2" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.ucs.dante.repository.ProdutoRepositoryTest" time="0.767" tests="2" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="25"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -69,6 +69,6 @@
     <property name="library.jansi.path" value="C:\Users\guiba\Documents\TrabalhoFinal\.tools\apache-maven-3.9.16\lib\jansi-native"/>
     <property name="java.class.version" value="69.0"/>
   </properties>
-  <testcase name="deveImpedirExclusaoDeProdutoComConsumo" classname="br.ucs.dante.repository.ProdutoRepositoryTest" time="0.244"/>
-  <testcase name="deveCadastrarConsultarAtualizarEExcluirProduto" classname="br.ucs.dante.repository.ProdutoRepositoryTest" time="0.26"/>
+  <testcase name="deveImpedirExclusaoDeProdutoComConsumo" classname="br.ucs.dante.repository.ProdutoRepositoryTest" time="0.391"/>
+  <testcase name="deveCadastrarConsultarAtualizarEExcluirProduto" classname="br.ucs.dante.repository.ProdutoRepositoryTest" time="0.374"/>
 </testsuite>

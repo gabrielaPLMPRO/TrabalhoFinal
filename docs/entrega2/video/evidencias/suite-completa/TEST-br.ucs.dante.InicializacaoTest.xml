@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.ucs.dante.InicializacaoTest" time="0.014" tests="6" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.ucs.dante.InicializacaoTest" time="0.008" tests="6" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="25"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -73,6 +73,6 @@
   <testcase name="deveVerificarBancoUmaUnicaVez" classname="br.ucs.dante.InicializacaoTest" time="0.001"/>
   <testcase name="deveTratarFalhaDeConexaoSemExporCredenciais" classname="br.ucs.dante.InicializacaoTest" time="0.001"/>
   <testcase name="deveTratarBancoSemResultado" classname="br.ucs.dante.InicializacaoTest" time="0.001"/>
-  <testcase name="deveRejeitarConfiguracaoParcialAntesDeVerificarBanco" classname="br.ucs.dante.InicializacaoTest" time="0.002"/>
+  <testcase name="deveRejeitarConfiguracaoParcialAntesDeVerificarBanco" classname="br.ucs.dante.InicializacaoTest" time="0.001"/>
   <testcase name="devePermitirInicioSemBancoEInformarConfiguracao" classname="br.ucs.dante.InicializacaoTest" time="0.001"/>
 </testsuite>

@@ -1,45 +1,29 @@
-# Revisão da demonstração
+# Revisão da demonstração ampliada D-09
 
-## Direção e conteúdo
+Roteiro técnico com capturas reais do núcleo e dos seis módulos complementares.
+O visual preserva as cores e fontes do relatório, conforme a preferência de
+Guilherme. A narrativa liga requisitos, operação, provas e melhorias; não
+representa módulos antigos como novidades nem uma nova aprovação do auditor.
 
-Vídeo técnico acadêmico com as cores do relatório, conforme confirmação de
-Guilherme Barea. A narrativa liga os requisitos da Entrega 1 ao fluxo real da
-aplicação, às execuções verificáveis e às melhorias da reconstrução.
-Não foram usados avatar, telas artificiais, música ou imagens promocionais;
-a narração e as capturas são o foco desta demonstração.
+Check HyperFrames aprovado sem erros de lint, execução, layout, movimento ou
+áudio; 60/60 verificações de texto passaram no contraste WCAG AA. Foram
+conferidas as folhas de contato e os quadros aos 3, 30, 60, 78, 90, 115, 135,
+162, 175, 190 e 210 segundos, cobrindo os nove capítulos. O quadro aos 78 s
+mostra efetivamente o estorno e a dívida restaurada; não apenas sua explicação.
 
-## Verificações realizadas
+Avisos mantidos conscientemente: primeiro quadro com fundo durante a entrada
+inicial (capa fornecida separadamente), e uma legenda de 11 palavras por
+2,74 s, ligeiramente abaixo do limiar de 2,85 s. Ela preserva o sincronismo
+da fala e os totais estão repetidos em texto grande no painel lateral.
 
-- HyperFrames check aprovado: sem erros de lint, execução, layout, movimento
-  ou áudio; 62 de 62 verificações de texto passaram no contraste WCAG AA.
-- Quadros conferidos visualmente aos 3, 38, 70, 100, 133, 170, 181, 212 e
-  240 segundos, abrangendo todos os oito capítulos.
-- Novas execuções reais: 145 testes aprovados na suíte, 60 BDD aprovados na
-  execução separada e um teste gráfico aprovado. Ignorados não são aprovações.
-- 617 palavras retornadas pelo HeyGen comparadas ao roteiro, com tempos
-  preservados e sem alteração de velocidade. Conferência técnica da duração,
-  presença e níveis do WAV; **o som foi medido, não ouvido por esta revisão**.
-- A integridade do MP4 final é registrada pelo script validar-video-entrega.py
-  depois da renderização, incluindo decodificação completa de vídeo e áudio.
+A captura da interface é a cena mais densa e deve ser vista em computador
+para ler todos os campos. Totais e regras centrais são repetidos ao lado, e
+as legendas não cobrem os formulários. O núcleo contém recortes identificados
+a 1×; a expansão usa gravação e um quadro final mantido para leitura. As
+fontes completas permanecem preservadas nas evidências.
 
-## Decisões de revisão
-
-O aviso de primeiro quadro vazio foi mantido: o título entra nos primeiros
-0,8 s, junto ao início da fala. A entrega terá uma imagem de capa extraída
-depois dessa entrada. Os quatro avisos informativos de sobreposição se
-limitam às dissoluções de 0,5 s entre cenas, não a sobreposição permanente.
-
-A captura da interface é a cena mais densa. Os valores principais são
-repetidos em um painel lateral, as legendas ficam abaixo da captura e o
-arquivo é Full HD. A avaliação detalhada dos campos e do log deve ser feita
-em tela de computador; a demonstração não foi concebida para leitura
-integral dos logs em um celular. O painel lateral do BDD deixa seus totais
-legíveis sem depender dessa leitura.
-
-O fluxo de interface é guiado por automação, explicitamente identificado.
-Diálogos podem abrir fora da janela capturada; os efeitos e cancelamentos
-são conferidos pelas asserções e pela mudança efetiva da dívida. Os testes
-são mostrados em recortes identificados, com as fontes completas preservadas.
-
-Não há nova aprovação do auditor independente: o parecer original e as
-correções posteriores continuam registrados nos documentos do projeto.
+Os 547 termos da narração foram comparados ao roteiro e os tempos fornecidos
+pelo HeyGen foram preservados. O som é medido tecnicamente, não ouvido por
+esta revisão. A validação do MP4 final inclui decodificação completa, duração,
+resolução, codecs e hash. Resultados e procedência ficam no JSON ao lado do
+vídeo. A revisão e a compreensão pelos integrantes continuam humanas.

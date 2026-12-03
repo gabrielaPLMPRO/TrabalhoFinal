@@ -32,6 +32,9 @@ node_modules/
 !output/entrega2/validacao-pacote-final/maven.log
 !output/entrega2/validacao-pacote-2026-12-02/*.log
 !docs/entrega2/video/evidencias/*.log
+!docs/validacao/2026-12-02-expansao/*.log
+!docs/validacao/2026-12-02-expansao/*/*.log
+!docs/validacao/2026-12-02-expansao/*/*/*.log
 
 # VS Code
 .vscode/

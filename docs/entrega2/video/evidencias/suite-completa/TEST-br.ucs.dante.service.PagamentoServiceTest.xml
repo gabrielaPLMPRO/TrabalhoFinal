@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.ucs.dante.service.PagamentoServiceTest" time="0.016" tests="8" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.ucs.dante.service.PagamentoServiceTest" time="0.005" tests="8" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="25"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -69,12 +69,12 @@
     <property name="library.jansi.path" value="C:\Users\guiba\Documents\TrabalhoFinal\.tools\apache-maven-3.9.16\lib\jansi-native"/>
     <property name="java.class.version" value="69.0"/>
   </properties>
-  <testcase name="deveImpedirValorInvalido" classname="br.ucs.dante.service.PagamentoServiceTest" time="0.001"/>
+  <testcase name="deveImpedirValorInvalido" classname="br.ucs.dante.service.PagamentoServiceTest" time="0.0"/>
   <testcase name="deveImpedirSituacaoNaoInformada" classname="br.ucs.dante.service.PagamentoServiceTest" time="0.001"/>
-  <testcase name="deveImpedirValorNegativo" classname="br.ucs.dante.service.PagamentoServiceTest" time="0.001"/>
-  <testcase name="deveAceitarPagamentoValido" classname="br.ucs.dante.service.PagamentoServiceTest" time="0.001"/>
-  <testcase name="deveImpedirDataVazia" classname="br.ucs.dante.service.PagamentoServiceTest" time="0.001"/>
-  <testcase name="deveImpedirClienteInvalido" classname="br.ucs.dante.service.PagamentoServiceTest" time="0.002"/>
-  <testcase name="deveImpedirSequenciaNegativa" classname="br.ucs.dante.service.PagamentoServiceTest" time="0.002"/>
-  <testcase name="deveAceitarPagamentoTotal" classname="br.ucs.dante.service.PagamentoServiceTest" time="0.002"/>
+  <testcase name="deveImpedirValorNegativo" classname="br.ucs.dante.service.PagamentoServiceTest" time="0.0"/>
+  <testcase name="deveAceitarPagamentoValido" classname="br.ucs.dante.service.PagamentoServiceTest" time="0.0"/>
+  <testcase name="deveImpedirDataVazia" classname="br.ucs.dante.service.PagamentoServiceTest" time="0.0"/>
+  <testcase name="deveImpedirClienteInvalido" classname="br.ucs.dante.service.PagamentoServiceTest" time="0.001"/>
+  <testcase name="deveImpedirSequenciaNegativa" classname="br.ucs.dante.service.PagamentoServiceTest" time="0.0"/>
+  <testcase name="deveAceitarPagamentoTotal" classname="br.ucs.dante.service.PagamentoServiceTest" time="0.001"/>
 </testsuite>

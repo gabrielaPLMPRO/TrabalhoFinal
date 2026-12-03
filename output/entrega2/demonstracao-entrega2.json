@@ -1,9 +1,9 @@
 {
   "arquivo": "output/entrega2/demonstracao-entrega2.mp4",
   "data_gravacoes": "2026-12-02",
-  "sha256": "9f33d102ed08485976767a0ddf99b6576dd142f134738e0a0e39f616181c18b3",
-  "bytes": 38906839,
-  "duracao_segundos": 256.416667,
+  "sha256": "1ee540d8309a8d103c71394c0c31fe04e6b345585001dd8f8a2d72c13d169065",
+  "bytes": 29380978,
+  "duracao_segundos": 226.041667,
   "resolucao": [
     1920,
     1080
@@ -15,9 +15,9 @@
     "servico": "HeyGen",
     "voz": "Murilo - Bright & Articulate",
     "idioma": "pt-BR",
-    "sinteses": 1,
+    "sinteses_do_roteiro_atual": 1,
     "modelo": "escolhido pelo servidor; nome não informado",
-    "palavras": 617,
+    "palavras": 547,
     "alteracao_velocidade": false
   },
   "montagem": {
@@ -28,11 +28,11 @@
   "fontes": [
     {
       "arquivo": "docs/entrega2/video/roteiro-narracao.json",
-      "sha256": "7ea8ece9489bf957f7441cbe509ffb6ddbbe7abb9de5a5219813c7179c9953f2"
+      "sha256": "9b7ff7bb074a5d6a5fc4cc8ea3256a65c9bede005236b5840f04a8a7fc0da858"
     },
     {
       "arquivo": "docs/entrega2/video/hyperframes/index.html",
-      "sha256": "0761d6d2e4760aa29cb59b33c35104f22b4d0fd1e884d72dc379c6b8418ee881"
+      "sha256": "1b19fa7aff6b0b151748509c7df1ba27f7bde314650ac63f348258c3de521bf7"
     },
     {
       "arquivo": "docs/entrega2/video/hyperframes/DESIGN.md",
@@ -40,37 +40,53 @@
     },
     {
       "arquivo": "docs/entrega2/video/hyperframes/narracao-heygen.json",
-      "sha256": "bfb85254a45932bca7c121df355d48ba3e9bb8cb047f5306122d4c89016d3a84"
+      "sha256": "f193ac280d99e23b0997f84370d6217ef72e2d1df3681bc2a338eaba91e32821"
     },
     {
       "arquivo": "docs/entrega2/video/hyperframes/assets/aplicacao.mp4",
-      "sha256": "f1831d600a9c01f903be633405c0352ca9333c591c572898574a4783d1ab0b82"
+      "sha256": "ade35f50b85c84fbb069c1224b8ca5819da8857e6f63d462086eff47e0a2f349"
     },
     {
       "arquivo": "docs/entrega2/video/hyperframes/assets/testes-bdd.mp4",
-      "sha256": "fda26f67ffd5a0c39d05fa1c91edd10f0973469c3d476aec6888b171794b42c8"
+      "sha256": "c23e5647539387ad9f07a7772a88b73fabbdb71b3ab0ec32c3cc287a7cc20c97"
+    },
+    {
+      "arquivo": "docs/entrega2/video/hyperframes/assets/evolucao.mp4",
+      "sha256": "d81a91d7eed8429f791413ee3a902fdf2595a11a61a049d391e1c56ab58f0d69"
+    },
+    {
+      "arquivo": "docs/entrega2/video/hyperframes/assets/evolucao-final.png",
+      "sha256": "42e0b63b68b8f37fc568171e29e22695a04d111f85d48144f02e9203a4349ce6"
+    },
+    {
+      "arquivo": "docs/validacao/2026-12-02-expansao/nucleo/revisao-interface.mp4",
+      "sha256": "137b915792b985664cbc0cbaaa8a260756562acda7bfd63364dda2a1699ca30e"
+    },
+    {
+      "arquivo": "docs/validacao/2026-12-02-expansao/interface/expansao/revisao-interface.mp4",
+      "sha256": "d81a91d7eed8429f791413ee3a902fdf2595a11a61a049d391e1c56ab58f0d69"
     },
     {
       "arquivo": "docs/entrega2/video/hyperframes/assets/narracao.wav",
-      "sha256": "f4b6843b4aa7776409912e6ac4f47fe4088b7177a9e030a145c756e3ccce61b9"
+      "sha256": "109dd9d577bfe05a889c308042e400d4171ad45ee30ca7dba616e404b91c4ab3"
     },
     {
       "arquivo": "output/entrega2/demonstracao-entrega2.srt",
-      "sha256": "119d2c28921e1dd298cd1b3025915acd3bd1e2775c07564edadb70b02327e95d"
+      "sha256": "b9bb7d8b9c0090649a2b3eaf59cf3683e7d10aa27630b8bd5ace9bee1251511d"
     }
   ],
   "resultados_reais": [
     {
-      "descobertos": 317,
-      "executados": 145,
-      "ignorados": 172,
+      "descobertos": 331,
+      "executados": 205,
+      "ignorados": 126,
       "falhas_erros": 0,
       "fase": "suite-completa"
     },
     {
       "descobertos": 232,
-      "executados": 60,
-      "ignorados": 172,
+      "executados": 106,
+      "ignorados": 126,
       "falhas_erros": 0,
       "fase": "bdd"
     }
@@ -81,18 +97,20 @@
   },
   "verificacoes": {
     "decodificacao_integral_video_audio": "aprovada",
-    "quadros_chave": "conferidos visualmente em todos os oito capítulos",
-    "legendas": "617 palavras conferidas contra o roteiro e tempos retornados pelo HeyGen",
+    "quadros_chave": "conferidos visualmente nos nove capítulos",
+    "legendas": "palavras conferidas contra o roteiro e tempos retornados pelo HeyGen",
     "revisao_auditiva_humana": false,
     "check_hyperframes": "aprovado; relatório preservado nas evidências"
   },
   "observacoes": [
-    "172 ignorados não são aprovações.",
-    "Os 60 BDD separados já integram os 145 da suíte.",
-    "Interface operada por teste automatizado; capturas reais a 1×.",
+    "126 ignorados não são aprovações.",
+    "Os 106 BDD separados já integram os 205 da suíte.",
+    "Interface operada por testes automatizados; capturas reais e recortes a 1×.",
+    "Núcleo: trechos [0,34.5] e [40.5,46] segundos, com corte de pausas, sem acelerar ações.",
+    "Módulos complementares: 20.2 segundos reais, seguidos de captura final identificada.",
     "Trechos dos testes são recortes identificados na imagem.",
     "URL de áudio original substituída por arquivo local preservado no projeto.",
-    "Vídeo produzido após o ZIP anterior; esse ZIP ainda contém a demonstração sem narração."
+    "O arquivo demonstracao-guilherme.mp4 renomeado pelo usuário é preservado."
   ],
   "capitulos": [
     [
@@ -101,31 +119,35 @@
     ],
     [
       "requisitos",
-      29.572
+      23.409
     ],
     [
       "aplicacao",
-      59.754999999999995
+      41.87
+    ],
+    [
+      "evolucao",
+      79.278
     ],
     [
       "testes",
-      102.977
+      116.93
     ],
     [
       "bdd",
-      140.033
+      143.413
     ],
     [
       "arquitetura",
-      174.149
+      168.896
     ],
     [
       "financeiro",
-      190.033
+      180.266
     ],
     [
       "autoria",
-      223.596
+      200.521
     ]
   ]
 }

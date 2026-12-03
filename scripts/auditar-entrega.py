@@ -19,7 +19,8 @@ def git(*args):
 
 
 def auditar(pacote=None, extracao=None):
-    arquivos = sorted(p for p in (ROOT / 'docs').rglob('*') if p.is_file())
+    arquivos = sorted(p for p in (ROOT / 'docs').rglob('*') if p.is_file()
+                      and not any(d in {'.hyperframes','.transcode-cache','node_modules','renders'} for d in p.parts))
     resumo = {'documentos_por_extensao': dict(Counter(p.suffix for p in arquivos))}
     suites = defaultdict(Counter)
     for p in arquivos:
@@ -45,7 +46,7 @@ def auditar(pacote=None, extracao=None):
     resumo['commits'] = commits
     resumo['arvores_distintas'] = len({c['arvore'] for c in commits})
     grupos = defaultdict(lambda: {'executados': 0, 'ignorados': 0})
-    ultimo = ROOT / 'docs/validacao/2026-12-02-refatoracao/suite-completa/TEST-br.ucs.dante.bdd.RunCucumberTest.xml'
+    ultimo = ROOT / 'docs/validacao/2026-12-02-expansao/suite-completa/TEST-br.ucs.dante.bdd.RunCucumberTest.xml'
     for caso in ET.parse(ultimo).getroot().iter('testcase'):
         nome = caso.get('classname', '').split(' - ')[0]
         grupos[nome]['ignorados' if caso.find('skipped') is not None else 'executados'] += 1

@@ -1,0 +1,33 @@
+[gdigrab @ 00000173d86957c0] Found window Dante - Modulos completos, capturing 1280x1000x32 at (0,0)
+[gdigrab @ 00000173d86957c0] Stream #0: not enough frames to estimate rate; consider increasing probesize
+Input #0, gdigrab, from 'title=Dante - Modulos completos':
+  Duration: N/A, start: 1796255844.915530, bitrate: 409604 kb/s
+  Stream #0:0: Video: bmp, bgra, 1280x1000, 409604 kb/s, 10 fps, 1000k tbr, 1000k tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (bmp (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[libx264 @ 00000173d8695fc0] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 00000173d8695fc0] profile Constrained Baseline, level 3.2, 4:2:0, 8-bit
+[libx264 @ 00000173d8695fc0] 264 - core 164 r3192 c24e06c - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=0 ref=1 deblock=0:0:0 analyse=0:0 me=dia subme=0 psy=1 psy_rd=1.00:0.00 mixed_ref=0 me_range=16 chroma_me=1 trellis=0 8x8dct=0 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=0 threads=24 lookahead_threads=4 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=0 weightp=0 keyint=250 keyint_min=10 scenecut=0 intra_refresh=0 rc=crf mbtree=0 crf=22.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=0
+Output #0, mp4, to '.tools\expansao-final\interface\expansao\revisao-interface.mp4':
+  Metadata:
+    encoder         : Lavf61.7.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(tv, progressive), 1280x1000, q=2-31, 10 fps, 10240 tbn
+      Metadata:
+        encoder         : Lavc61.19.100 libx264
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A    frame=    0 fps=0.0 q=0.0 size=       0KiB time=N/A bitrate=N/A speed=N/A    frame=    1 fps=0.4 q=8.0 size=       0KiB time=00:00:00.10 bitrate=   3.8kbits/s speed=0.0388x    frame=    6 fps=1.9 q=8.0 size=       0KiB time=00:00:00.50 bitrate=   0.8kbits/s speed=0.162x    frame=   12 fps=3.3 q=8.0 size=       0KiB time=00:00:01.10 bitrate=   0.3kbits/s speed=0.304x    frame=   17 fps=4.1 q=8.0 size=       0KiB time=00:00:01.60 bitrate=   0.2kbits/s speed=0.387x    frame=   22 fps=4.7 q=12.0 size=       0KiB time=00:00:02.10 bitrate=   0.2kbits/s speed=0.453x    frame=   27 fps=5.2 q=8.0 size=       0KiB time=00:00:02.60 bitrate=   0.1kbits/s speed=0.504x    frame=   32 fps=5.6 q=8.0 size=       0KiB time=00:00:03.10 bitrate=   0.1kbits/s speed=0.546x    frame=   37 fps=6.0 q=8.0 size=       0KiB time=00:00:03.60 bitrate=   0.1kbits/s speed=0.582x    frame=   42 fps=6.3 q=15.0 size=       0KiB time=00:00:04.10 bitrate=   0.1kbits/s speed=0.611x    frame=   48 fps=6.6 q=9.0 size=       0KiB time=00:00:04.70 bitrate=   0.1kbits/s speed=0.651x    frame=   53 fps=6.8 q=8.0 size=       0KiB time=00:00:05.20 bitrate=   0.1kbits/s speed=0.672x    frame=   58 fps=7.0 q=8.0 size=       0KiB time=00:00:05.70 bitrate=   0.1kbits/s speed=0.69x    frame=   63 fps=7.2 q=8.0 size=       0KiB time=00:00:06.20 bitrate=   0.1kbits/s speed=0.707x    frame=   68 fps=7.3 q=8.0 size=       0KiB time=00:00:06.70 bitrate=   0.1kbits/s speed=0.722x    frame=   73 fps=7.4 q=8.0 size=       0KiB time=00:00:07.20 bitrate=   0.1kbits/s speed=0.735x    frame=   79 fps=7.7 q=9.0 size=       0KiB time=00:00:07.80 bitrate=   0.0kbits/s speed=0.756x    frame=   84 fps=7.8 q=8.0 size=       0KiB time=00:00:08.30 bitrate=   0.0kbits/s speed=0.767x    frame=   89 fps=7.8 q=8.0 size=       0KiB time=00:00:08.80 bitrate=   0.0kbits/s speed=0.776x    frame=   94 fps=7.9 q=8.0 size=       0KiB time=00:00:09.30 bitrate=   0.0kbits/s speed=0.784x    frame=   99 fps=8.0 q=9.0 size=     256KiB time=00:00:09.80 bitrate= 214.0kbits/s speed=0.792x    frame=  104 fps=8.1 q=8.0 size=     256KiB time=00:00:10.30 bitrate= 203.6kbits/s speed=0.799x    frame=  110 fps=8.2 q=8.0 size=     256KiB time=00:00:10.90 bitrate= 192.4kbits/s speed=0.813x    frame=  115 fps=8.3 q=8.0 size=     256KiB time=00:00:11.40 bitrate= 184.0kbits/s speed=0.819x    frame=  120 fps=8.3 q=15.0 size=     256KiB time=00:00:11.90 bitrate= 176.3kbits/s speed=0.824x    frame=  125 fps=8.4 q=9.0 size=     256KiB time=00:00:12.40 bitrate= 169.2kbits/s speed=0.829x    frame=  130 fps=8.4 q=8.0 size=     256KiB time=00:00:12.90 bitrate= 162.6kbits/s speed=0.833x    frame=  135 fps=8.4 q=8.0 size=     256KiB time=00:00:13.40 bitrate= 156.5kbits/s speed=0.838x    frame=  140 fps=8.5 q=8.0 size=     256KiB time=00:00:13.90 bitrate= 150.9kbits/s speed=0.842x    frame=  146 fps=8.6 q=9.0 size=     256KiB time=00:00:14.50 bitrate= 144.7kbits/s speed=0.852x    frame=  151 fps=8.6 q=8.0 size=     256KiB time=00:00:15.00 bitrate= 139.8kbits/s speed=0.855x    frame=  156 fps=8.6 q=8.0 size=     256KiB time=00:00:15.50 bitrate= 135.3kbits/s speed=0.859x    frame=  161 fps=8.7 q=8.0 size=     256KiB time=00:00:16.00 bitrate= 131.1kbits/s speed=0.862x    frame=  166 fps=8.7 q=9.0 size=     256KiB time=00:00:16.50 bitrate= 127.1kbits/s speed=0.864x    frame=  172 fps=8.8 q=8.0 size=     256KiB time=00:00:17.10 bitrate= 122.7kbits/s speed=0.872x    frame=  177 fps=8.8 q=8.0 size=     256KiB time=00:00:17.60 bitrate= 119.2kbits/s speed=0.874x    
+
+[q] command received. Exiting.
+
+[out#0/mp4 @ 00000173d8690840] video:466KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.348342%
+frame=  207 fps= 10 q=-1.0 Lsize=     468KiB time=00:00:20.60 bitrate= 186.0kbits/s speed=0.994x    
+[libx264 @ 00000173d8695fc0] frame I:1     Avg QP:19.00  size: 28239
+[libx264 @ 00000173d8695fc0] frame P:206   Avg QP: 8.85  size:  2178
+[libx264 @ 00000173d8695fc0] mb I  I16..4: 100.0%  0.0%  0.0%
+[libx264 @ 00000173d8695fc0] mb P  I16..4:  1.6%  0.0%  0.0%  P16..4:  1.5%  0.0%  0.0%  0.0%  0.0%    skip:96.9%
+[libx264 @ 00000173d8695fc0] coded y,uvDC,uvAC intra: 7.5% 5.8% 5.7% inter: 0.6% 0.8% 0.7%
+[libx264 @ 00000173d8695fc0] i16 v,h,dc,p: 70% 29%  0%  0%
+[libx264 @ 00000173d8695fc0] i8c dc,h,v,p: 88%  6%  6%  0%
+[libx264 @ 00000173d8695fc0] kb/s:184.27

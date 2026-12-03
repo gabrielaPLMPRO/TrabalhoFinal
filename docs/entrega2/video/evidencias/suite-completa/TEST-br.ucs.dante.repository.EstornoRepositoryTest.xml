@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.ucs.dante.repository.EstornoRepositoryTest" time="6.659" tests="10" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.ucs.dante.repository.EstornoRepositoryTest" time="7.159" tests="10" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="25"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -69,14 +69,14 @@
     <property name="library.jansi.path" value="C:\Users\guiba\Documents\TrabalhoFinal\.tools\apache-maven-3.9.16\lib\jansi-native"/>
     <property name="java.class.version" value="69.0"/>
   </properties>
-  <testcase name="devePermitirSomenteUmEstornoEmDuasTentativasConcorrentes" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="0.856"/>
-  <testcase name="deveRejeitarTrilhaSemUmEfeitoMesmoQuandoOutrosAindaExistem" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="0.535"/>
-  <testcase name="deveExigirOrdemInversaDeConfirmacaoMesmoComDataRetroativa" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="0.917"/>
-  <testcase name="deveEstornarIntegralPreservandoHistoricoOutrosClientesENovosConsumos" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="0.849"/>
-  <testcase name="deveImpedirExclusaoManualDeSaldoGeradoPorRecebimentoAtivo" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="0.644"/>
-  <testcase name="deveRejeitarExcedenteInclusiveDescontoSemAlterarDados" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="0.753"/>
-  <testcase name="deveRejeitarDivergenciaNaTrilhaSemConfirmarAlteracoesParciais" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="0.405"/>
-  <testcase name="deveReverterTodaTentativaDeEstornoSeCommitFalhar" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="0.488"/>
-  <testcase name="deveRejeitarTrilhaQueApontaConsumoDeOutroCliente" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="0.733"/>
-  <testcase name="deveRetirarDescontoESaldoAtivosMasPreservarSeusSnapshots" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="0.472"/>
+  <testcase name="devePermitirSomenteUmEstornoEmDuasTentativasConcorrentes" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="0.551"/>
+  <testcase name="deveRejeitarTrilhaSemUmEfeitoMesmoQuandoOutrosAindaExistem" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="0.479"/>
+  <testcase name="deveExigirOrdemInversaDeConfirmacaoMesmoComDataRetroativa" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="0.827"/>
+  <testcase name="deveEstornarIntegralPreservandoHistoricoOutrosClientesENovosConsumos" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="1.104"/>
+  <testcase name="deveImpedirExclusaoManualDeSaldoGeradoPorRecebimentoAtivo" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="0.863"/>
+  <testcase name="deveRejeitarExcedenteInclusiveDescontoSemAlterarDados" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="0.593"/>
+  <testcase name="deveRejeitarDivergenciaNaTrilhaSemConfirmarAlteracoesParciais" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="0.755"/>
+  <testcase name="deveReverterTodaTentativaDeEstornoSeCommitFalhar" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="0.462"/>
+  <testcase name="deveRejeitarTrilhaQueApontaConsumoDeOutroCliente" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="1.02"/>
+  <testcase name="deveRetirarDescontoESaldoAtivosMasPreservarSeusSnapshots" classname="br.ucs.dante.repository.EstornoRepositoryTest" time="0.499"/>
 </testsuite>

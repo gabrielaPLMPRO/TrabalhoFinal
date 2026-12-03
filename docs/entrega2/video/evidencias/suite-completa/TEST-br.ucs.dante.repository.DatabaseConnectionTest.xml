@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.ucs.dante.repository.DatabaseConnectionTest" time="0.006" tests="6" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.ucs.dante.repository.DatabaseConnectionTest" time="0.005" tests="6" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="25"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -70,8 +70,8 @@
     <property name="java.class.version" value="69.0"/>
   </properties>
   <testcase name="deveRejeitarSenhaNaoConfigurada" classname="br.ucs.dante.repository.DatabaseConnectionTest" time="0.001"/>
-  <testcase name="deveRejeitarUrlAusenteAntesDeAbrirUmaTela" classname="br.ucs.dante.repository.DatabaseConnectionTest" time="0.0"/>
-  <testcase name="deveRejeitarOutroTipoDeBanco" classname="br.ucs.dante.repository.DatabaseConnectionTest" time="0.001"/>
+  <testcase name="deveRejeitarUrlAusenteAntesDeAbrirUmaTela" classname="br.ucs.dante.repository.DatabaseConnectionTest" time="0.001"/>
+  <testcase name="deveRejeitarOutroTipoDeBanco" classname="br.ucs.dante.repository.DatabaseConnectionTest" time="0.0"/>
   <testcase name="devePreservarSenhaVaziaQuandoExplicitamenteConfigurada" classname="br.ucs.dante.repository.DatabaseConnectionTest" time="0.001"/>
   <testcase name="deveRejeitarUsuarioEmBranco" classname="br.ucs.dante.repository.DatabaseConnectionTest" time="0.0"/>
   <testcase name="deveRejeitarUrlVazia" classname="br.ucs.dante.repository.DatabaseConnectionTest" time="0.001"/>

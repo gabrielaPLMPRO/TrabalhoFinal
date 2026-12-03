@@ -1,15 +1,17 @@
 {
   "estado": "preparado_para_revisao_dos_integrantes",
-  "gerado_em_utc": "2026-12-02T22:42:14.618174+00:00",
+  "gerado_em_utc": "2026-12-03T00:24:52.296756+00:00",
   "pacote": "output/entrega2/TrabalhoFinal-Entrega2.zip",
-  "arquivos_com_hash": 541,
-  "sha256": "76c2fd7ad3e784dc887590f4c3f03c5f30ab1e2a7688bca3a9fce2ec0a3c23cc",
+  "arquivos_com_hash": 677,
+  "sha256": "0b906cf8b5966dbe4da5ee35c196f9559db60095eff2d462416701e85fd3dccf",
   "excluidos": [
     ".git",
     ".tools",
     "target",
     "credenciais locais",
-    "caches Python"
+    "caches Python/HyperFrames",
+    "mídias auxiliares/históricas em docs (o vídeo final está incluído)"
   ],
-  "limite": "Núcleo de quatro módulos. Revisão dos integrantes e teste em outro computador físico não presumidos."
+  "escopo": "US01–US11; núcleo e Valores, Sauna, Reservas, Mensalidades/Multas, Relatórios e Administração.",
+  "limite": "Revisão dos integrantes, cobertura integral do catálogo e teste em outro computador físico não presumidos."
 }

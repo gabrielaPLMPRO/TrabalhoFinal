@@ -37,6 +37,10 @@ def arquivos_pacote():
             continue
         if relativo.as_posix().startswith('docs/entrega2/video/hyperframes/renders/'):
             continue
+        # O ZIP de execução inclui o MP4 final. Capturas históricas e matrizes
+        # de edição permanecem no repositório; não são dependências da aplicação.
+        if relativo.parts[0] == 'docs' and fonte.suffix.lower() in {'.mp4','.wav','.mp3','.webm','.mov'}:
+            continue
         if fonte.name.startswith('.env') or '.local' in fonte.name or fonte.suffix == '.pyc':
             continue
         resultado.append((fonte, relativo.as_posix()))
@@ -89,8 +93,10 @@ def empacotar(destino, extrair):
         'pacote': destino.relative_to(ROOT).as_posix(),
         'arquivos_com_hash': quantidade,
         'sha256': sha,
-        'excluidos': ['.git', '.tools', 'target', 'credenciais locais', 'caches Python'],
-        'limite': 'Núcleo de quatro módulos. Revisão dos integrantes e teste em outro computador físico não presumidos.',
+        'excluidos': ['.git', '.tools', 'target', 'credenciais locais', 'caches Python/HyperFrames',
+                     'mídias auxiliares/históricas em docs (o vídeo final está incluído)'],
+        'escopo': 'US01–US11; núcleo e Valores, Sauna, Reservas, Mensalidades/Multas, Relatórios e Administração.',
+        'limite': 'Revisão dos integrantes, cobertura integral do catálogo e teste em outro computador físico não presumidos.',
     }
     destino.with_suffix('.json').write_text(json.dumps(registro, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f'ZIP criado e verificado: {quantidade} arquivos; SHA-256 {sha}')

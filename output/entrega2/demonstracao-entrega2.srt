@@ -1,227 +1,199 @@
 1
-00:00:00,256 --> 00:00:05,461
-O Dante Sauna e Squash organiza clientes produtos consumos e pagamentos
+00:00:00,299 --> 00:00:04,181
+O Dante Sauna e Squash gerencia o atendimento de um estabelecimento
 
 2
-00:00:05,461 --> 00:00:09,359
-de um estabelecimento esportivo Esta é a demonstração da Entrega Dois
+00:00:04,181 --> 00:00:11,154
+esportivo A reconstrução agora reúne clientes produtos consumos pagamentos valores sauna
 
 3
-00:00:09,643 --> 00:00:14,555
-da equipe Gabriela Procopio e Guilherme Barea A reconstrução utiliza JavaFX
+00:00:11,353 --> 00:00:16,711
+reservas mensalidades relatórios e administração Esta é a Entrega Dois da
 
 4
-00:00:14,583 --> 00:00:20,044
-na interface e PostgreSQL para persistência O escopo concluído corresponde ao
+00:00:16,711 --> 00:00:21,873
+equipe Gabriela Procopio e Guilherme Barea com interface JavaFX e persistência
 
 5
-00:00:20,044 --> 00:00:25,484
-núcleo definido na Entrega Um Sauna reservas e mensalidades permanecem como
+00:00:21,873 --> 00:00:25,969
+em PostgreSQL Os requisitos da Entrega Um orientaram o núcleo e
 
 6
-00:00:25,484 --> 00:00:30,426
-continuidade e não são apresentados como módulos concluídos Os requisitos são
+00:00:25,969 --> 00:00:30,552
+as melhorias O catálogo funcional foi complementado e agora possui implementação
 
 7
-00:00:30,426 --> 00:00:35,802
-demonstrados em quatro etapas cadastrar e consultar clientes cadastrar produtos com
+00:00:30,552 --> 00:00:34,702
+das onze histórias de usuário As próximas imagens são gravações reais
 
 8
-00:00:35,802 --> 00:00:40,733
-unidade e preço lançar consumos vinculados ao cliente e registrar pagamentos
+00:00:34,730 --> 00:00:38,755
+da aplicação operada por testes de interface em uma base exclusiva
 
 9
-00:00:40,733 --> 00:00:44,445
-com atualização da dívida A gravação a seguir mostra a aplicação
+00:00:38,868 --> 00:00:43,378
+usando os controladores e repositórios do sistema O fluxo principal começa
 
 10
-00:00:44,445 --> 00:00:48,541
-real operada por um teste de interface com dados temporários em
+00:00:43,378 --> 00:00:46,237
+com um cliente e um produto de doze reais e cinquenta
 
 11
-00:00:48,541 --> 00:00:53,170
-uma base exclusiva As ações usam os mesmos controladores e repositórios
+00:00:46,237 --> 00:00:50,006
+centavos Duas unidades geram uma dívida de vinte e cinco reais
 
 12
-00:00:53,170 --> 00:00:57,138
-da aplicação Os requisitos e seus cenários de aceitação podem ser
+00:00:50,575 --> 00:00:53,732
+Na tela de pagamentos o recebimento de vinte reais e o
 
 13
-00:00:57,138 --> 00:01:01,689
-consultados na documentação do repositório O fluxo começa pelo cadastro de
+00:00:53,732 --> 00:00:57,715
+desconto de cinco reais quitam os consumos e atualizam o saldo
 
 14
-00:01:01,689 --> 00:01:04,633
-um cliente e de um produto com preço de doze reais
+00:00:58,255 --> 00:01:01,455
+A operação de estorno pode ser cancelada ou confirmada com um
 
 15
-00:01:04,633 --> 00:01:09,612
-e cinquenta centavos O consumo registra duas unidades desse produto formando
+00:01:01,455 --> 00:01:06,444
+motivo Quando confirmada preserva o pagamento no histórico reabre os consumos
 
 16
-00:01:09,612 --> 00:01:13,036
-uma dívida de vinte e cinco reais Na tela de pagamentos
+00:01:06,472 --> 00:01:09,611
+e restaura os vinte e cinco reais de dívida O sistema
 
 17
-00:01:13,192 --> 00:01:16,450
-um recebimento de vinte reais e um desconto de cinco reais
+00:01:09,611 --> 00:01:13,792
+exige desfazer primeiro os recebimentos mais recentes e rejeita pagamento mais
 
 18
-00:01:16,520 --> 00:01:20,546
-quitam essa dívida A confirmação atualiza os consumos e o saldo
+00:01:13,792 --> 00:01:17,931
+desconto acima da dívida Esses controles evitam corrigir valores apagando o
 
 19
-00:01:21,031 --> 00:01:24,701
-A demonstração também percorre o cancelamento da operação de estorno e
+00:01:17,931 --> 00:01:23,844
+histórico financeiro Nos módulos complementares Valores configura preços e vencimentos Reservas
 
 20
-00:01:24,701 --> 00:01:28,571
-depois confirma um estorno com motivo O pagamento original permanece no
+00:01:23,844 --> 00:01:28,944
+organiza jogos e aulas participantes e intervalos sem sobreposição A geração
 
 21
-00:01:28,571 --> 00:01:32,070
-histórico os consumos voltam a ficar em aberto e a dívida
+00:01:28,944 --> 00:01:33,424
+mensal distribui os centavos entre participantes e não duplica cobranças As
 
 22
-00:01:32,070 --> 00:01:36,065
-retorna a vinte e cinco reais Assim a gravação evidencia os
+00:01:33,424 --> 00:01:37,937
+multas consideram somente jogos com dívida elegível Na sauna a conta
 
 23
-00:01:36,065 --> 00:01:40,460
-quatro módulos do núcleo e uma evolução funcional aprovada corrigir um
+00:01:37,937 --> 00:01:41,777
+avulsa recebe a entrada e seus próprios produtos com pagamento isolado
 
 24
-00:01:40,460 --> 00:01:44,641
-recebimento sem apagar o histórico A execução dos testes também foi
+00:01:41,777 --> 00:01:45,873
+das outras contas Os relatórios mostram ficha do cliente caixa e
 
 25
-00:01:44,641 --> 00:01:48,559
-gravada de verdade O painel acompanha o processo Maven e mostra
+00:01:45,873 --> 00:01:50,462
+resumo mensal Administração gera backup local e restaura somente em uma
 
 26
-00:01:48,559 --> 00:01:52,781
-sua saída sem simular um terminal A suíte completa verifica regras
+00:01:50,462 --> 00:01:54,857
+base nova preservando a atual As telas e os resultados apresentados
 
 27
-00:01:52,781 --> 00:02:00,077
-de negócio repositórios transações arquitetura inicialização e interface gráfica Os resultados
+00:01:54,857 --> 00:01:59,832
+pertencem à execução atual O painel acompanha processos Maven reais A
 
 28
-00:02:00,077 --> 00:02:04,104
-são lidos dos arquivos XML produzidos nessa execução São cento e
+00:01:59,832 --> 00:02:03,714
+suíte completa terminou com duzentos e cinco testes aprovados noventa e
 
 29
-00:02:04,104 --> 00:02:07,944
-quarenta e cinco testes executados e aprovados oitenta e cinco testes
+00:02:03,714 --> 00:02:08,002
+nove testes JUnit e cento e seis cenários BDD Foram verificadas
 
 30
-00:02:07,944 --> 00:02:12,167
-JUnit e sessenta cenários BDD Outros cento e setenta e dois
+00:02:08,002 --> 00:02:14,075
+regras banco arquitetura interface concorrência e reversão em falhas de gravação
 
 31
-00:02:12,195 --> 00:02:16,846
-casos permanecem ignorados pelo filtro e não contam como aprovação Os
+00:02:14,472 --> 00:02:17,245
+Os cento e vinte e seis casos ignorados são adicionais ou
 
 32
-00:02:16,846 --> 00:02:21,157
-logs e os relatórios permitem conferir esses números Na execução separada
+00:02:17,245 --> 00:02:21,170
+históricos e não contam como aprovação Os totais são lidos dos
 
 33
-00:02:21,185 --> 00:02:25,623
-de BDD o Cucumber transforma cenários escritos em Dado Quando e
+00:02:21,170 --> 00:02:25,845
+XML produzidos nessa execução O Cucumber executa separadamente os cento e
 
 34
-00:02:25,623 --> 00:02:32,027
-Então em verificações automatizadas Os sessenta cenários selecionados abrangem clientes produtos
+00:02:25,845 --> 00:02:30,141
+seis cenários selecionados em Dado Quando e Então Os quarenta e
 
 35
-00:02:32,226 --> 00:02:37,159
-consumos e pagamentos incluindo validações e falhas Entre os exemplos estão
+00:02:30,141 --> 00:02:35,806
+seis cenários dos módulos complementares antes excluídos agora estão automatizados Há
 
 36
-00:02:37,159 --> 00:02:41,725
-impedir a exclusão de produtos internos rejeitar um cadastro conflitante e
+00:02:35,806 --> 00:02:41,566
+verificações de conflitos faixas contas da sauna multas e recuperação efetiva
 
 37
-00:02:41,725 --> 00:02:46,403
-preservar os centavos em recebimentos e estornos O resultado separado confirma
+00:02:41,566 --> 00:02:45,071
+dos dados de backup Esses cento e seis casos já integram
 
 38
-00:02:46,403 --> 00:02:49,874
-os mesmos sessenta cenários que já fazem parte da suíte completa
+00:02:45,099 --> 00:02:48,570
+os duzentos e cinco da suíte completa não são somados novamente
 
 39
-00:02:50,201 --> 00:02:53,273
-Eles não são somados novamente ao total de cento e quarenta
+00:02:48,896 --> 00:02:55,360
+A organização separa controladores serviços e repositórios Transações preservam a consistência
 
 40
-00:02:53,273 --> 00:02:57,263
-e cinco Em relação ao sistema original a solução centraliza a
+00:02:55,360 --> 00:02:59,897
+de recebimentos contas e cobranças uma falha desfaz a operação inteira
 
 41
-00:02:57,263 --> 00:03:03,815
-navegação e organiza responsabilidades entre controladores serviços e repositórios Recebimento e
+00:03:00,266 --> 00:03:04,206
+BigDecimal no Java e tipos decimais no banco preservam os centavos
 
 42
-00:03:03,815 --> 00:03:08,082
-estorno executam seus efeitos em uma única transação uma falha provoca
+00:03:04,640 --> 00:03:08,950
+Criação e edição são distintas produtos internos são protegidos e o
 
 43
-00:03:08,082 --> 00:03:11,868
-a reversão da operação inteira O dinheiro passou a usar BigDecimal
+00:03:08,950 --> 00:03:13,771
+rateio distribui o restante de forma determinística Os relatórios distinguem consumo
 
 44
-00:03:11,868 --> 00:03:15,680
-no Java e tipos decimais no banco evitando perdas de precisão
+00:03:13,771 --> 00:03:17,758
+quitado de dinheiro recebido As decisões e as diferenças em relação
 
 45
-00:03:16,122 --> 00:03:19,962
-A criação e a edição de cadastros possuem operações distintas e
+00:03:17,758 --> 00:03:22,456
+ao legado estão justificadas na documentação Guilherme Barea conduziu os prompts
 
 46
-00:03:19,962 --> 00:03:25,335
-produtos internos são protegidos contra exclusão O estorno preserva motivo instante
+00:03:22,569 --> 00:03:26,793
+o contexto as decisões de negócio a solicitação da auditoria e
 
 47
-00:03:25,534 --> 00:03:29,630
-e os efeitos do recebimento exige desfazer primeiro os pagamentos mais
+00:03:26,793 --> 00:03:31,251
+a avaliação das correções com Codex Também utilizou o NotebookLM e
 
 48
-00:03:29,630 --> 00:03:34,478
-recentes e impede repetição O sistema também rejeita recebimento mais desconto
+00:03:31,251 --> 00:03:36,855
+seu acervo de artigos para elaborar prompts especializados Código testes BDD
 
 49
-00:03:34,478 --> 00:03:38,419
-acima da dívida Descontos e saldo parcial já existiam no legado
+00:03:37,054 --> 00:03:41,041
+relatório e evidências acompanham a entrega A narração foi gerada no
 
 50
-00:03:38,702 --> 00:03:43,980
-o estorno rastreável e essas proteções representam evoluções da reconstrução Guilherme
-
-51
-00:03:43,980 --> 00:03:48,119
-Barea conduziu os prompts o contexto as decisões de negócio e
-
-52
-00:03:48,119 --> 00:03:52,667
-a revisão do trabalho com Codex Também utilizou o NotebookLM com
-
-53
-00:03:52,667 --> 00:03:57,445
-artigos sobre inteligência artificial e engenharia de prompts para preparar instruções
-
-54
-00:03:57,445 --> 00:04:04,037
-especializadas A auditoria independente orientou correções verificadas por regressões Código cenários
-
-55
-00:04:04,037 --> 00:04:09,214
-BDD instruções de execução relatório técnico e evidências acompanham a entrega
-
-56
-00:04:09,641 --> 00:04:14,036
-Esta demonstração cobre o núcleo implementado e explicita seus limites de
-
-57
-00:04:14,036 --> 00:04:14,520
-escopo
+00:03:41,041 --> 00:03:43,915
+HeyGen e a montagem foi realizada no HyperFrames
