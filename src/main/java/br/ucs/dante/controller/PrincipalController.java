@@ -76,9 +76,9 @@ public final class PrincipalController {
     @FXML private void abrirValores() { abrirModulo("valores", "Valores"); }
     @FXML private void abrirAdministracao() { abrirModulo("administracao", "Administração"); }
     @FXML private void abrirConfiguracoes() {
-        mensagem("Configurações", "Configure DANTE_DB_URL (jdbc:postgresql://servidor:5432/banco), "
-            + "DANTE_DB_USER e DANTE_DB_PASSWORD no ambiente antes de iniciar. "
-            + "O banco e as tabelas devem existir. Após alterar a configuração, reinicie o programa. "
+        mensagem("Configurações", "No Windows, abra o programa pelo iniciar.cmd para preparar e iniciar o banco local automaticamente. "
+            + "Para usar outro servidor, configure DANTE_DB_URL, DANTE_DB_USER e DANTE_DB_PASSWORD antes de iniciar. "
+            + "Após alterar a configuração, reinicie o programa. "
             + "Situação atual: " + telas.status());
     }
 }
