@@ -1,5 +1,5 @@
 # language: pt
-@US11 @administracao @a_desenvolver @proposta @pendente_regra
+@US11 @administracao @automatizado @politica_aprovada @politica_aprovada
 Funcionalidade: Recuperar os dados a partir de uma cópia de segurança
   Como responsável pela manutenção
   Eu quero gerar e restaurar cópias de segurança

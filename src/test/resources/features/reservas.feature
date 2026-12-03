@@ -1,5 +1,5 @@
 # language: pt
-@US08 @reservas @a_desenvolver
+@US08 @reservas @automatizado
 Funcionalidade: Reservar quadras e aulas de squash
   Como atendente
   Eu quero organizar reservas de quadras e aulas
@@ -49,7 +49,7 @@ Funcionalidade: Reservar quadras e aulas de squash
 
   Cenário: Excluir reserva com confirmação
     Dado que existe uma reserva consultada
-    Quando confirmo sua exclusão
+    Quando confirmo a exclusão da reserva consultada
     Então ela deve deixar de aparecer na grade e nas consultas de reservas
 
   Cenário: Cancelar exclusão de reserva

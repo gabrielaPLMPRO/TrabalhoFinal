@@ -77,7 +77,7 @@ public final class BancoTeste implements AutoCloseable {
             connection.setAutoCommit(false);
             try {
                 for (Integer cliente : clientes) {
-                    for (String tabela : List.of("recebimento_efeitos", "recebimentos", "consumossauna", "horariossquash", "pagamentos", "consumos", "clientes")) {
+                    for (String tabela : List.of("recebimento_efeitos", "recebimentos", "mensalidade_cobrancas", "mensalidades", "consumossauna", "horariossquash", "pagamentos", "consumos", "clientes")) {
                         String coluna = tabela.equals("clientes") ? "codigo" : (tabela.equals("recebimento_efeitos") ? "pagamento_cliente" : "codigo_cliente");
                         try (var ps = connection.prepareStatement("DELETE FROM " + tabela + " WHERE " + coluna + " = ?")) {
                             ps.setInt(1, cliente); ps.executeUpdate();

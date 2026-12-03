@@ -142,8 +142,72 @@ class TelaLoaderTest {
     }
 
     private Button botao(Parent raiz, String texto) {
+        if(raiz.getScene()==null)new Scene(raiz,1100,900);
+        raiz.applyCss();raiz.layout();
         return raiz.lookupAll(".button").stream().filter(Button.class::isInstance)
             .map(Button.class::cast).filter(b -> texto.equals(b.getText())).findFirst().orElseThrow();
+    }
+
+    @Test
+    @Tag("postgresql")
+    void deveExecutarOsModulosComplementaresPelaInterface() throws Exception {
+        try(var ambiente=new br.ucs.dante.support.AmbienteEvolucao()){
+            Cliente ana=ambiente.cliente("Ana da interface"),bruno=ambiente.cliente("Bruno da interface");
+            ambiente.produto("5");
+            naInterface(()->{
+                String pastaAnterior=System.getProperty("dante.evidenciasInterface");
+                Stage janela=new Stage();
+                try{
+                    System.setProperty("dante.evidenciasInterface",(pastaAnterior==null?"target/validacao-interface":pastaAnterior)+"/expansao");
+                    Parent raiz=new TelaLoader(new Inicializacao.Resultado(ambiente.db(),"Módulos completos em base isolada")).carregar("principal");
+                    Scene cena=new Scene(raiz,1280,1000);cena.getStylesheets().add(getClass().getResource("/css/styles.css").toExternalForm());
+                    janela.setScene(cena);janela.setTitle("Dante - Modulos completos");
+                    if(System.getProperty("dante.ffmpeg")!=null)janela.show();
+                    try(var revisao=new GravacaoRevisao(janela.getTitle())){
+                        var captura=new CapturaInterface();
+                        botao(raiz,"Valores").fire();raiz.applyCss();raiz.layout();
+                        for(var campo:java.util.Map.of("valorSauna","30","valorAula","25","vencimento1","10","valorMensal1","200","vencimento2","20","valorMensal2","240","vencimento3","28","valorMensal3","280").entrySet())
+                            ((TextField)raiz.lookup("#"+campo.getKey())).setText(campo.getValue());
+                        botao(raiz,"Salvar valores").fire();assertNotNull(new br.ucs.dante.repository.ValoresRepository(ambiente.db()).consultar());
+                        captura.salvar(raiz,"01-valores-configurados");revisao.pausar(2);
+
+                        botao(raiz,"Reservas de Squash").fire();raiz.applyCss();raiz.layout();
+                        @SuppressWarnings("unchecked") var participantes=(javafx.scene.control.ListView<Cliente>)raiz.lookup("#participantesReserva");
+                        participantes.getSelectionModel().selectAll();botao(raiz,"Reservar").fire();
+                        assertEquals(1,new br.ucs.dante.repository.ReservaRepository(ambiente.db()).listar(1).size());
+                        captura.salvar(raiz,"02-reserva-compartilhada");revisao.pausar(2);
+                        @SuppressWarnings("unchecked") var grade=(javafx.scene.control.ListView<br.ucs.dante.model.Reserva>)raiz.lookup("#gradeReservas");
+                        grade.getSelectionModel().selectFirst();AtomicReference<Throwable> falha=new AtomicReference<>();
+                        responderDialogo(d->((Button)d.lookupButton(javafx.scene.control.ButtonType.NO)).fire(),falha);
+                        botao(raiz,"Excluir reserva").fire();assertNull(falha.get());assertEquals(1,grade.getItems().size());
+
+                        botao(raiz,"Mensalidades").fire();
+                        responderDialogo(d->((Button)d.lookupButton(javafx.scene.control.ButtonType.YES)).fire(),falha);
+                        botao(raiz,"Gerar mensalidades").fire();assertNull(falha.get());assertEquals(2,ambiente.contar("mensalidades"));
+                        captura.salvar(raiz,"03-mensalidades-geradas");revisao.pausar(2);
+
+                        botao(raiz,"Sauna").fire();raiz.applyCss();raiz.layout();((TextField)raiz.lookup("#nomeSauna")).setText("Cliente avulso da interface");botao(raiz,"Abrir conta").fire();
+                        @SuppressWarnings("unchecked") var contas=(javafx.scene.control.ListView<br.ucs.dante.model.ContaSauna>)raiz.lookup("#contasSauna");
+                        contas.getSelectionModel().selectFirst();
+                        @SuppressWarnings("unchecked") var produtos=(ComboBox<Produto>)raiz.lookup("#produtoSauna");produtos.getSelectionModel().selectFirst();
+                        ((TextField)raiz.lookup("#quantidadeSauna")).setText("2");botao(raiz,"Adicionar consumo").fire();
+                        assertEquals(0,new java.math.BigDecimal("40").compareTo(contas.getSelectionModel().getSelectedItem().total()));
+                        captura.salvar(raiz,"04-sauna-consumos");revisao.pausar(2);
+                        responderDialogo(d->((Button)d.lookupButton(javafx.scene.control.ButtonType.YES)).fire(),falha);
+                        botao(raiz,"Receber conta").fire();assertNull(falha.get());assertTrue(contas.getSelectionModel().getSelectedItem().paga());
+                        captura.salvar(raiz,"05-sauna-paga");revisao.pausar(2);
+
+                        botao(raiz,"Relatórios").fire();raiz.applyCss();raiz.layout();((TextField)raiz.lookup("#clienteRelatorio")).setText(ana.getCodigo().toString());botao(raiz,"Ficha do cliente").fire();
+                        var relatorio=(javafx.scene.control.TextArea)raiz.lookup("#textoRelatorio");assertTrue(relatorio.getText().contains(ana.getNome()));assertFalse(relatorio.getText().contains(bruno.getNome()));
+                        captura.salvar(raiz,"06-ficha-cliente");revisao.pausar(2);botao(raiz,"Resumo mensal").fire();
+                        assertTrue(relatorio.getText().contains("Recebimentos ativos"));captura.salvar(raiz,"07-resumo-mensal");revisao.pausar(2);
+                        botao(raiz,"Administração").fire();raiz.applyCss();raiz.layout();assertNotNull(raiz.lookup("#postgresBin"));
+                        captura.salvar(raiz,"08-administracao");revisao.pausar(2);
+                    }
+                }catch(Exception e){throw new AssertionError(e);}
+                finally{janela.hide();if(pastaAnterior==null)System.clearProperty("dante.evidenciasInterface");else System.setProperty("dante.evidenciasInterface",pastaAnterior);}
+            });
+        }
     }
 
     @Test

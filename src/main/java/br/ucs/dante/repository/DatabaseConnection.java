@@ -39,4 +39,9 @@ public class DatabaseConnection {
         propriedades.setProperty("socketTimeout", "10");
         return DriverManager.getConnection(url, propriedades);
     }
+
+    // Uso restrito às ferramentas PostgreSQL do mesmo pacote; não expor na interface.
+    String urlBackup() { return url; }
+    String usuarioBackup() { return usuario; }
+    String senhaBackup() { return senha; }
 }

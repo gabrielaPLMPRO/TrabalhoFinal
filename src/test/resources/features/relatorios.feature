@@ -1,5 +1,5 @@
 # language: pt
-@US10 @relatorios @a_desenvolver
+@US10 @relatorios @automatizado
 Funcionalidade: Consultar a situação dos clientes e do caixa
   Como gestor
   Eu quero consultar reservas, consumos e totais financeiros

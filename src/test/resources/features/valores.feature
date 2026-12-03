@@ -1,5 +1,5 @@
 # language: pt
-@US06 @valores @a_desenvolver
+@US06 @valores @automatizado
 Funcionalidade: Configurar valores e vencimentos
   Como gestor
   Eu quero configurar os preços dos serviços e os vencimentos

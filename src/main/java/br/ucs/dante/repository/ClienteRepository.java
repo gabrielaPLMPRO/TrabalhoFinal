@@ -85,10 +85,12 @@ public class ClienteRepository {
                           WHERE codigo_cliente = ?)
                 OR EXISTS(SELECT 1 FROM horariossquash
                           WHERE codigo_cliente = ?)
+                OR EXISTS(SELECT 1 FROM mensalidades
+                          WHERE codigo_cliente = ?)
             """;
 
         try (PreparedStatement ps = conexao.prepareStatement(sql)) {
-            for (int i = 1; i <= 4; i++) {
+            for (int i = 1; i <= 5; i++) {
                 ps.setInt(i, codigo);
             }
 

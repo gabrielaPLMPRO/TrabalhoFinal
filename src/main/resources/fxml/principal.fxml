@@ -10,6 +10,8 @@
             styleClass="root-container">
 
     <left>
+        <ScrollPane prefWidth="240" fitToWidth="true" hbarPolicy="NEVER">
+        <content>
         <VBox prefWidth="240" styleClass="sidebar" spacing="8">
 
             <Label text="DANTE" styleClass="logo"/>
@@ -26,9 +28,13 @@
             <Button text="Sauna" onAction="#abrirSauna" styleClass="menu-button"/>
             <Button text="Mensalidades" onAction="#abrirMensalidades" styleClass="menu-button"/>
             <Button text="Relatórios" onAction="#abrirRelatorios" styleClass="menu-button"/>
+            <Button text="Valores" onAction="#abrirValores" styleClass="menu-button"/>
+            <Button text="Administração" onAction="#abrirAdministracao" styleClass="menu-button"/>
             <Button text="Configurações" onAction="#abrirConfiguracoes" styleClass="menu-button"/>
 
         </VBox>
+        </content>
+        </ScrollPane>
     </left>
 
     <center>

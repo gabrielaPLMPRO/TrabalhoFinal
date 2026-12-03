@@ -11,7 +11,8 @@ import javafx.scene.Parent;
 
 /** Centraliza recursos e injeção de dependências para FXML, inclusive na navegação. */
 public final class TelaLoader {
-    private static final Set<String> MODULOS = Set.of("clientes", "produtos", "consumos", "pagamentos");
+    private static final Set<String> MODULOS = Set.of("clientes", "produtos", "consumos", "pagamentos",
+        "valores", "reservas", "sauna", "mensalidades", "relatorios", "administracao");
     private final Inicializacao.Resultado inicializacao;
 
     public TelaLoader(Inicializacao.Resultado inicializacao) {
@@ -43,6 +44,12 @@ public final class TelaLoader {
         if (tipo == ProdutoController.class) { return new ProdutoController(database); }
         if (tipo == ConsumoController.class) { return new ConsumoController(database); }
         if (tipo == PagamentoController.class) { return new PagamentoController(database); }
+        if (tipo == ValoresController.class) { return new ValoresController(database); }
+        if (tipo == ReservaController.class) { return new ReservaController(database); }
+        if (tipo == SaunaController.class) { return new SaunaController(database); }
+        if (tipo == MensalidadeController.class) { return new MensalidadeController(database); }
+        if (tipo == RelatorioController.class) { return new RelatorioController(database); }
+        if (tipo == AdministracaoController.class) { return new AdministracaoController(database); }
         throw new IllegalArgumentException("Controlador não registrado: " + tipo.getSimpleName());
     }
 }

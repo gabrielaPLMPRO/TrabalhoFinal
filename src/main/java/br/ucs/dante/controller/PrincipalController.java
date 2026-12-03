@@ -60,9 +60,6 @@ public final class PrincipalController {
         }
     }
 
-    private void pendente(String modulo) {
-        mensagem(modulo, "Este módulo permanece pendente na reconstrução JavaFX, conforme a seção 7.2 do relatório.");
-    }
 
     @FXML private void abrirInicio() {
         mensagem("Visão Geral", "Selecione um módulo no menu lateral para começar.");
@@ -72,10 +69,12 @@ public final class PrincipalController {
     @FXML private void abrirProdutos() { abrirModulo("produtos", "Produtos"); }
     @FXML private void abrirConsumos() { abrirModulo("consumos", "Consumos"); }
     @FXML private void abrirPagamentos() { abrirModulo("pagamentos", "Pagamentos"); }
-    @FXML private void abrirReservas() { pendente("Reservas de Squash"); }
-    @FXML private void abrirSauna() { pendente("Sauna"); }
-    @FXML private void abrirMensalidades() { pendente("Mensalidades"); }
-    @FXML private void abrirRelatorios() { pendente("Relatórios"); }
+    @FXML private void abrirReservas() { abrirModulo("reservas", "Reservas de Squash"); }
+    @FXML private void abrirSauna() { abrirModulo("sauna", "Sauna"); }
+    @FXML private void abrirMensalidades() { abrirModulo("mensalidades", "Mensalidades"); }
+    @FXML private void abrirRelatorios() { abrirModulo("relatorios", "Relatórios"); }
+    @FXML private void abrirValores() { abrirModulo("valores", "Valores"); }
+    @FXML private void abrirAdministracao() { abrirModulo("administracao", "Administração"); }
     @FXML private void abrirConfiguracoes() {
         mensagem("Configurações", "Configure DANTE_DB_URL (jdbc:postgresql://servidor:5432/banco), "
             + "DANTE_DB_USER e DANTE_DB_PASSWORD no ambiente antes de iniciar. "

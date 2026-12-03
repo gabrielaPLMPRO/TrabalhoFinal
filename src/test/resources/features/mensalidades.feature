@@ -1,5 +1,5 @@
 # language: pt
-@US09 @mensalidades @a_desenvolver
+@US09 @mensalidades @automatizado
 Funcionalidade: Gerar mensalidades e multas de squash
   Como gestor
   Eu quero gerar as cobranças mensais das reservas
@@ -27,7 +27,7 @@ Funcionalidade: Gerar mensalidades e multas de squash
     Quando solicito novamente a geração para novembro de 2026
     Então nenhum consumo de mensalidade deve ser duplicado
 
-  @pendente_regra
+  @politica_aprovada
   Cenário: Gerar primeira multa para jogo em atraso
     Dado que uma mensalidade de jogo com 2 participantes permanece não paga após o primeiro vencimento
     E que os valores do primeiro e segundo vencimentos são 200,00 e 240,00 reais
@@ -47,7 +47,7 @@ Funcionalidade: Gerar mensalidades e multas de squash
       | mensalidade de jogo já paga           |
       | mensalidade de aula em atraso         |
 
-  @pendente_regra
+  @politica_aprovada
   Cenário: Calcular segunda multa a partir das duas últimas faixas
     Dado que os valores do segundo e terceiro vencimentos são 240,00 e 280,00 reais
     E que existe reserva de jogo com 2 participantes devedores após o segundo vencimento

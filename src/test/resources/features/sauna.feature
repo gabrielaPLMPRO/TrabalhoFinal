@@ -1,5 +1,5 @@
 # language: pt
-@US07 @sauna @a_desenvolver
+@US07 @sauna @automatizado
 Funcionalidade: Atender clientes avulsos da sauna
   Como atendente
   Eu quero manter as contas dos clientes da sauna
@@ -34,7 +34,7 @@ Funcionalidade: Atender clientes avulsos da sauna
 
   Cenário: Excluir conta ainda não paga
     Dado que existe uma conta da sauna de hoje ainda não paga
-    Quando confirmo sua exclusão
+    Quando confirmo a exclusão da conta da sauna
     Então a conta e seus consumos associados devem ser removidos
     E as demais contas devem permanecer inalteradas
 
