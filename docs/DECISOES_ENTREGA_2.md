@@ -1,5 +1,59 @@
 # Decisões de implementação da Entrega 2
 
+## D-10 - Registrar a revisão e adiar correções em 03/12/2026
+
+Guilherme Barea determinou: “vamos apenas registrar a revisao do subagente e
+deixar esses problemas como evolucoes futuras”. Os três defeitos comprovados
+no [parecer independente](auditorias/2026-12-03_REVISAO_INDEPENDENTE_EXPANSAO.md)
+ficam registrados como correções futuras, sem implementação nesta etapa:
+
+| Pendência | Prioridade | Evolução prevista e critério de validação futuro |
+|---|---|---|
+| EF-01 — Conta legada mista da sauna | Alta | Proteger consumos pagos contra exclusão e evitar nova cobrança de parcelas pagas; reproduzir a migração com consumos pagos e abertos na mesma conta. |
+| EF-02 — Fração de centavo na sauna | Média | Unificar cálculo, apresentação e quitação em centavos, preservando preços unitários; testar entrada de 30 e produto de 0,001. |
+| EF-03 — Participantes e cobranças históricas | Média | Congelar o grupo por reserva/competência ou definir identidade e vigência; testar geração com Ana e posterior recriação com Ana e Bruno, incluindo multas e cobranças pagas. |
+
+São defeitos conhecidos adiados, não funcionalidades ausentes nem problemas
+resolvidos. As lacunas de regressão e de cancelamento BDD apontadas pelo auditor
+também permanecem para a etapa futura. Não há prazo definido.
+
+O parecer original permanece íntegro, com veredito **REPROVADO — necessita
+reajuste**. A decisão de adiar não equivale a aprovação técnica. A execução
+histórica de 205 testes aprovados e 126 ignorados não cobre os três defeitos.
+Não houve nova execução de testes nem nova revisão nesta etapa documental.
+
+Esta decisão substitui a orientação de corrigir imediatamente esses achados
+na retomada de 03/12, preservando a expansão D-09 já implementada. Código,
+banco, PDF, vídeo e ZIP não são alterados por este registro; os materiais
+empacotados antecedem o parecer e esta decisão. Nenhum commit/push foi realizado
+na etapa de registro. Posteriormente, em 03/12/2026, Guilherme autorizou
+explicitamente os commits e o push das alterações pendentes. Essa autorização
+de versionamento não altera a decisão de adiar os três defeitos.
+
+## D-09 - Concluir a expansão funcional em 02/12/2026
+
+Guilherme Barea determinou implementar e finalizar todas as funcionalidades
+restantes, sem novas solicitações de permissão. Esta decisão substitui a
+limitação de escopo da D-07; o histórico anterior permanece preservado.
+São incluídos Valores, Sauna, Reservas, Mensalidades/Multas, Relatórios e
+Administração. Reutilizar o núcleo e as políticas já aprovadas: horários sem
+sobreposição na mesma quadra, nomes de sauna únicos por dia, vencimentos e
+valores crescentes, geração única por reserva/competência, dívidas elegíveis,
+rateio em centavos, internos protegidos, backup local e restauração somente
+em base nova. Preservar a renomeação local do vídeo feita por Guilherme.
+
+Reservas são semanais (1=segunda, 7=domingo), com início/fim explícitos e
+intervalos adjacentes permitidos; reservas históricas recebem duração de
+60 minutos, sem alterar seus participantes. A mensalidade da aula usa quatro
+aulas, conforme o requisito escrito. Faixa 2 inicia após o vencimento 1 e
+faixa 3 após o vencimento 2; multas são incrementos entre valores das faixas,
+somente para jogo com dívida vinculada remanescente. A geração atrasada
+aplica cada incremento elegível uma única vez. Pagamentos parciais são
+atribuídos aos consumos por data/sequência para rastrear a dívida original.
+O caixa distingue consumo quitado de dinheiro recebido e exibe ajustes
+separadamente. Restauração usa pg_restore transacional em banco novo e
+nunca substitui o atual.
+
 ## D-08 - Correções do parecer independente em 02/12/2026
 
 O usuário autorizou as três refatorações do item 4 do

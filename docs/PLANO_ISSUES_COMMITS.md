@@ -1,3 +1,17 @@
+> **Planejamento vigente — D-10, 03/12/2026:** os três defeitos do
+> [parecer independente](auditorias/2026-12-03_REVISAO_INDEPENDENTE_EXPANSAO.md)
+> ficam como evoluções futuras, sem prazo definido ou implementação nesta etapa.
+> As pendências EF-01 (alta), EF-02 e EF-03 (médias), com critérios futuros,
+> estão na [decisão D-10](DECISOES_ENTREGA_2.md). O parecer continua reprovado.
+> Este registro é local; não foram criadas ou alteradas issues remotas.
+
+> **Estado da implementação — D-09, 02/12/2026:** Valores, Sauna, Reservas,
+> Mensalidades/Multas, Relatórios e Administração foram implementados e ligados
+> ao núcleo. Validação: **205 aprovações (99 JUnit + 106 BDD)**, zero falhas/erros,
+> 126 ignorados. Os 46 cenários de evolução agora são executáveis.
+> [Fechamento atual](auditorias/2026-12-02_EXPANSAO_FUNCIONAL.md) substitui as limitações de escopo anteriores;
+> os registros abaixo preservam a evolução histórica.
+
 # 1. Detalhamento das Issues do Projeto
 
 > **Após auditoria independente de 02/12:** usuário autorizou proteção dos

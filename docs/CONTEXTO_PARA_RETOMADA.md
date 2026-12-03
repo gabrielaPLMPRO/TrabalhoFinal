@@ -1,3 +1,29 @@
+> **Decisão vigente — D-10, 03/12/2026:** o usuário determinou registrar a
+> revisão do subagente e deixar os três defeitos como evoluções futuras.
+> [Decisão e pendências EF-01 a EF-03](DECISOES_ENTREGA_2.md).
+> O [parecer independente](auditorias/2026-12-03_REVISAO_INDEPENDENTE_EXPANSAO.md)
+> permanece **REPROVADO**, sem correções aplicadas ou aprovação posterior.
+> Não retomar automaticamente a implementação desses ajustes. PDF, vídeo e ZIP
+> antecedem este registro e não foram regenerados nesta etapa documental.
+>
+> **Ponto de parada anterior à D-10 — 03/12/2026:** trabalho interrompido a pedido de
+> Guilherme Barea para continuar na próxima sessão. Leia primeiro
+> [o contexto completo salvo](RETOMADA_2026-12-03.md) e
+> [o novo parecer independente](auditorias/2026-12-03_REVISAO_INDEPENDENTE_EXPANSAO.md).
+> **Parecer atual: REPROVADO**, com três defeitos novos comprovados, ainda sem
+> correção. A suíte independente passou em 205 testes, mas não cobre essas
+> falhas. A expansão está no workspace, ainda sem novo commit/push; HEAD
+> `34b66c4`. Não declarar o projeto aprovado ou o ZIP atual corrigido.
+> Este ponto de retomada prevalece sobre restrições de escopo e estados de
+> validação históricos abaixo. Não iniciar correções nesta sessão de salvamento.
+
+> **Estado da implementação — D-09, 02/12/2026:** Valores, Sauna, Reservas,
+> Mensalidades/Multas, Relatórios e Administração foram implementados e ligados
+> ao núcleo. Validação: **205 aprovações (99 JUnit + 106 BDD)**, zero falhas/erros,
+> 126 ignorados. Os 46 cenários de evolução agora são executáveis.
+> [Fechamento atual](auditorias/2026-12-02_EXPANSAO_FUNCIONAL.md) substitui as limitações de escopo anteriores;
+> os registros abaixo preservam a evolução histórica.
+
 # Contexto para retomar a Entrega 2
 
 > **Etapa posterior à auditoria independente, ainda em 02/12:** o usuário

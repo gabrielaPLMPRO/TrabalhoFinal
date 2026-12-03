@@ -1,21 +1,19 @@
 # Dante Sauna & Squash
 
-**Correções da auditoria independente (02/12):** produtos internos protegidos,
-criação e edição distintas e dinheiro em BigDecimal/numeric.
-[Parecer, revisão do usuário e implementação](docs/auditorias/2026-12-02_REFATORACOES_AUDITORIA.md).
-Validação atual: [145 aprovações, incluindo 60 BDD](docs/validacao/2026-12-02-refatoracao/README.md).
-Bases anteriores precisam executar `scripts/atualizar-banco.ps1` para aplicar
-também a migração 002; faça uma cópia de segurança antes de atualizar dados reais.
+**Entrega 2 — escopo ampliado (02/12/2026, decisão D-09):** Clientes, Produtos,
+Consumos, Pagamentos/Estorno, Valores, Sauna, Reservas, Mensalidades/Multas,
+Relatórios e Administração (backup/restauração). Os módulos têm telas e operações reais.
+Validação atual: [205 aprovações — 99 JUnit e 106 BDD](docs/validacao/2026-12-02-expansao/README.md),
+zero falhas/erros e 126 casos adicionais/históricos fora do filtro.
 
-**Entrega 2 - fechamento do núcleo (02/12/2026):** Clientes, Produtos, Consumos
-e Pagamentos, com recebimento e estorno. [Materiais finais](docs/entrega2/README.md)
-e [conferência dos documentos e commits](docs/auditorias/2026-12-02_FECHAMENTO_NUCLEO.md).
-O ZIP atualizado está em `output/entrega2/TrabalhoFinal-Entrega2.zip`;
-o registro externo do teste desse pacote fica em
-`output/entrega2/validacao-pacote-2026-12-02/`. A revisão dos integrantes e
-a execução em outro computador físico permanecem necessárias.
+Consulte os [materiais da entrega](docs/entrega2/README.md), a
+[expansão e políticas](docs/auditorias/2026-12-02_EXPANSAO_FUNCIONAL.md) e as
+[decisões de negócio](docs/DECISOES_ENTREGA_2.md). Bases anteriores precisam
+das migrações 001, 002 e 003, executadas por `scripts/atualizar-banco.ps1`.
+Faça backup antes de atualizar dados reais. O ZIP atual está em
+`output/entrega2/TrabalhoFinal-Entrega2.zip`.
 
-Reconstrução parcial do sistema legado em JavaFX/FXML, com serviços e
+Reconstrução do sistema legado em JavaFX/FXML, com serviços e
 repositórios JDBC/PostgreSQL. Requer JDK 21 ou superior, Maven 3.9 e PostgreSQL.
 O Maven local em `.tools/apache-maven-3.9.16` pode substituir `mvn` nos comandos.
 
@@ -88,6 +86,18 @@ próprios registros.
 
 ## Executar testes e BDD
 
+Os testes de backup/restauração também precisam dos executáveis oficiais do
+PostgreSQL. Configure a pasta bin (o usuário do banco de testes precisa poder
+criar bases descartáveis):
+
+```powershell
+$env:DANTE_POSTGRES_BIN = 'C:/caminho/PostgreSQL/bin'
+```
+
+Os cenários de expansão usam esquemas temporários dentro de `dante_squash_test`.
+A restauração automatizada cria uma base nova com prefixo `dante_restore_bdd_`
+e a remove ao final. A base de aplicação não é usada para testes.
+
 Na mesma sessão PowerShell, com `JAVA_HOME` e as três variáveis de testes:
 
 ```powershell
@@ -99,17 +109,19 @@ Equivalentes com Maven: `mvn clean test` e `mvn -Dtest=RunCucumberTest test`.
 Sem PostgreSQL, somente os testes técnicos independentes podem ser executados:
 
 ```powershell
-mvn '-Dtest=*ServiceTest,DatabaseConnectionTest,InicializacaoTest,TelaLoaderTest,ArquiteturaTest' '-DexcludedGroups=postgresql' test
+mvn '-Dtest=ClienteServiceTest,ProdutoServiceTest,ConsumoServiceTest,PagamentoServiceTest,DinheiroTest,DatabaseConnectionTest,InicializacaoTest,TelaLoaderTest,ArquiteturaTest' '-DexcludedGroups=postgresql' test
 ```
 
 Surefire grava os resultados em `target/surefire-reports`. O BDD gera HTML,
 JSON e XML em `target/bdd`. O runner seleciona explicitamente `@automatizado`:
-60 casos de clientes, produtos, preservação de consumos, recebimento, estorno e regressões da auditoria. Os outros 172 casos
-do catálogo permanecem sem automação e não são considerados aprovados.
+106 casos do núcleo e dos módulos complementares. Os outros 126 casos
+adicionais/históricos do catálogo ficam fora do filtro e não são considerados aprovados.
 Todos os cenários selecionados usam PostgreSQL real. Há testes de arquitetura
-com ArchUnit, cinco testes técnicos de JavaFX com substituto JDBC e um teste
-do fluxo de cadastro/consumo/recebimento/estorno pela interface com PostgreSQL real, marcado
-`@Tag("postgresql")`. A cobertura é explícita e ainda não abrange todo o legado.
+com ArchUnit, cinco testes técnicos de JavaFX com substituto JDBC e dois testes
+de fluxo pela interface com PostgreSQL real: núcleo e módulos complementares,
+marcados `@Tag("postgresql")`. A suíte completa executou 205 testes (99 JUnit
+e os mesmos 106 BDD), sem falhas ou erros. Isso não representa cobertura
+integral de todos os ramos ou aprovação dos casos ignorados.
 
 Para gravar a revisão desse fluxo no Windows, com FFmpeg instalado:
 
@@ -129,8 +141,11 @@ Para parar a instância portátil após o uso:
 
 ## Situação e documentação
 
-Clientes, Produtos, Consumos e Pagamentos têm telas implementadas. Reservas,
-Sauna, Mensalidades e Relatórios ainda apresentam avisos de pendência no menu.
+Clientes, Produtos, Consumos, Pagamentos, Valores, Reservas, Sauna,
+Mensalidades, Relatórios e Administração têm telas implementadas. Para iniciar
+os serviços, configure primeiro os preços na tela Valores; depois registre
+reservas/contas e use as respectivas operações. Não há mais avisos de módulo
+pendente no menu.
 Os consumos registrados não admitem edição manual nem exclusão quando pagos;
 o valor armazenado é unitário e a tela mostra o total parcial calculado.
 Recebimentos integrais/parciais, desconto e saldo são transacionais e integrados

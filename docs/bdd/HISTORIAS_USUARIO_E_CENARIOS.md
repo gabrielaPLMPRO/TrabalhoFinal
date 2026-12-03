@@ -1,3 +1,10 @@
+> **Estado atual — D-09, 02/12/2026:** Valores, Sauna, Reservas,
+> Mensalidades/Multas, Relatórios e Administração foram implementados e ligados
+> ao núcleo. Validação: **205 aprovações (99 JUnit + 106 BDD)**, zero falhas/erros,
+> 126 ignorados. Os 46 cenários de evolução agora são executáveis.
+> [Fechamento atual](../auditorias/2026-12-02_EXPANSAO_FUNCIONAL.md) substitui as limitações de escopo anteriores;
+> os registros abaixo preservam a evolução histórica.
+
 # Histórias de usuário e critérios de aceite BDD
 
 > **Após correções da auditoria em 02/12:** 13 features, 232 casos expandidos,

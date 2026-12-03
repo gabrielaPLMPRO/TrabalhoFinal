@@ -14,3 +14,5 @@ Os textos registram as solicitações originais. O segundo chegou com o template
 Os prompts 03 e 04 foram recebidos em 18/11/2026 e organizados em Markdown, preservando suas instruções. Resultados: [auditoria consolidada](../auditorias/2026-11-18_AUDITORIA_DOCUMENTACAO.md) e [diagnóstico de BDD e contexto](../bdd/2026-11-18_LACUNA_BDD_E_CONTEXTO.md). Consulte o [índice geral](../README.md) para navegar entre solicitações, fontes e evidências.
 
 Para retomar o projeto, consultar também o [diagnóstico e histórico do processo](../DIAGNOSTICO_REFATORACAO.md) e o [plano de issues e commits](../PLANO_ISSUES_COMMITS.md), além do estado atual do Git e das issues. Os prompts não substituem esses registros de execução.
+
+- [07 — Conclusão funcional integral](07_CONCLUSAO_FUNCIONAL_INTEGRAL.md): instrução de Guilherme que amplia o núcleo pela D-09.

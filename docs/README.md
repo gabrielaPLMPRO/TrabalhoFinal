@@ -1,3 +1,17 @@
+> **Atualização — D-10, 03/12/2026:** a
+> [revisão independente da expansão](auditorias/2026-12-03_REVISAO_INDEPENDENTE_EXPANSAO.md)
+> foi registrada com veredito **REPROVADO**. Por decisão de Guilherme, seus três
+> defeitos permanecem como [correções futuras EF-01 a EF-03](DECISOES_ENTREGA_2.md),
+> sem implementação nesta etapa. As validações abaixo são históricas e não
+> demonstram resolução desses achados.
+
+> **Estado da implementação — D-09, 02/12/2026:** Valores, Sauna, Reservas,
+> Mensalidades/Multas, Relatórios e Administração foram implementados e ligados
+> ao núcleo. Validação: **205 aprovações (99 JUnit + 106 BDD)**, zero falhas/erros,
+> 126 ignorados. Os 46 cenários de evolução agora são executáveis.
+> [Fechamento atual](auditorias/2026-12-02_EXPANSAO_FUNCIONAL.md) substitui as limitações de escopo anteriores;
+> os registros abaixo preservam a evolução histórica.
+
 # Documentação do Dante Sauna & Squash
 
 Atualizado em: 02/12/2026.
