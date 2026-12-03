@@ -1,5 +1,23 @@
 # Decisões de implementação da Entrega 2
 
+## D-12 - Simplificar os arquivos de entrega em 03/12/2026
+
+Guilherme solicitou remover as pastas docs/entrega2 e output, regenerar o
+relatorio tecnico e manter somente o PDF e o ZIP de entrega na raiz, junto
+dos arquivos normais do projeto. Pediu ainda reunir os documentos Markdown
+da antiga entrega2 com os demais em docs. Os READMEs passaram a se chamar
+MATERIAIS_ENTREGA.md e HISTORICO_PRODUCAO_VIDEO.md; autoria e matriz tambem
+foram preservadas em docs, com links atualizados.
+
+Os geradores passam a produzir relatorio-tecnico.pdf e TrabalhoFinal.zip na
+raiz. HTML, imagens de revisao, hashes externos e metadados ficam em .tools.
+O ZIP inclui fontes, testes, BDD, banco/migracoes, documentacao, instrucoes
+e o relatorio, com manifesto interno; nao inclui banco local ou credenciais.
+O video renomeado foi preservado em .tools/arquivo-pessoal, fora do Git,
+como item separado do ZIP. O enunciado continua exigindo video; nao se
+presume atualizacao do escopo do arquivo pessoal. O parecer reprovado e as
+evolucoes futuras D-10 permanecem. Historico Git e pareceres nao sao reescritos.
+
 ## D-11 - Iniciar PostgreSQL junto com a aplicacao em 03/12/2026
 
 Guilherme relatou que o banco nao funcionava a cada abertura e determinou que

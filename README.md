@@ -6,12 +6,12 @@ Relatórios e Administração (backup/restauração). Os módulos têm telas e o
 Validação atual: [205 aprovações — 99 JUnit e 106 BDD](docs/validacao/2026-12-02-expansao/README.md),
 zero falhas/erros e 126 casos adicionais/históricos fora do filtro.
 
-Consulte os [materiais da entrega](docs/entrega2/README.md), a
+Consulte os [materiais da entrega](docs/MATERIAIS_ENTREGA.md), a
 [expansão e políticas](docs/auditorias/2026-12-02_EXPANSAO_FUNCIONAL.md) e as
 [decisões de negócio](docs/DECISOES_ENTREGA_2.md). Bases anteriores precisam
 das migrações 001, 002 e 003, executadas por `scripts/atualizar-banco.ps1`.
 Faça backup antes de atualizar dados reais. O ZIP atual está em
-`output/entrega2/TrabalhoFinal-Entrega2.zip`.
+`TrabalhoFinal.zip`, na raiz, junto do [relatório técnico](relatorio-tecnico.pdf).
 
 Reconstrução do sistema legado em JavaFX/FXML, com serviços e
 repositórios JDBC/PostgreSQL. Requer JDK 21 ou superior, Maven 3.9 e PostgreSQL.
@@ -159,15 +159,10 @@ marcados `@Tag("postgresql")`. A suíte completa executou 205 testes (99 JUnit
 e os mesmos 106 BDD), sem falhas ou erros. Isso não representa cobertura
 integral de todos os ramos ou aprovação dos casos ignorados.
 
-Para gravar a revisão desse fluxo no Windows, com FFmpeg instalado:
-
-```powershell
-./scripts/gravar-revisao.ps1 -Ffmpeg 'C:/caminho/ffmpeg.exe'
-```
-
-O [README da gravação](docs/validacao/2026-11-26-revisao-interface/README.md)
-contém o MP4 preservado, justificativa, resultados e limites. A gravação é
-opcional e não interfere na execução normal dos testes.
+Os scripts e materiais de produção do vídeo de apresentação foram removidos
+a pedido em 03/12/2026. O vídeo renomeado por Guilherme e as evidências
+independentes de testes foram preservados; veja o
+[registro da limpeza](docs/HISTORICO_PRODUCAO_VIDEO.md).
 
 Para parar a instância portátil após o uso:
 
@@ -195,7 +190,7 @@ Bases existentes precisam da migração de rastreabilidade; bases novas já a in
 ```
 
 Pagamentos antigos sem trilha não recebem estorno automático. Consulte a decisão
-D-06 em `docs/DECISOES_ENTREGA_2.md` e os materiais em `docs/entrega2/README.md`.
+D-06 em `docs/DECISOES_ENTREGA_2.md` e os materiais em `docs/MATERIAIS_ENTREGA.md`.
 Métodos estáticos próprios de produção foram removidos e há verificação de
 arquitetura; o lançamento JavaFX real sem `main` foi conferido.
 

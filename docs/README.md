@@ -1,3 +1,10 @@
+> **Organizacao atual — D-12, 03/12/2026:** os arquivos finais sao
+> [relatorio-tecnico.pdf](../relatorio-tecnico.pdf) e
+> [TrabalhoFinal.zip](../TrabalhoFinal.zip), na raiz. Os documentos da antiga
+> entrega2 estao reunidos em docs; veja [materiais da entrega](MATERIAIS_ENTREGA.md).
+> As pastas docs/entrega2 e output foram removidas. Caminhos citados em registros
+> historicos descrevem a estrutura anterior.
+
 > **Inicializacao — D-11, 03/12/2026:** `iniciar.cmd` passa a iniciar e verificar
 > PostgreSQL antes da interface, preservando o banco existente. Instalacoes
 > novas podem preparar PostgreSQL portatil dentro do projeto.
@@ -30,7 +37,7 @@ tratam proteção dos internos, criação/edição e dinheiro decimal. O
 **Fechamento do escopo:** o usuário confirmou a Entrega 2 do núcleo de Clientes,
 Produtos, Consumos e Pagamentos. Leia a [conferência de documentos e commits](auditorias/2026-12-02_FECHAMENTO_NUCLEO.md),
 com o que já foi concluído e a classificação dos 172 casos BDD fora do filtro.
-Os materiais atuais estão em [Entrega 2](entrega2/README.md).
+Os materiais atuais estão em [Entrega 2](MATERIAIS_ENTREGA.md).
 
 **Para continuar o trabalho:** leia [Contexto para retomada](CONTEXTO_PARA_RETOMADA.md),
 com ponto de parada, decisões confirmadas, materiais, ambiente e pendências.
@@ -39,7 +46,7 @@ O registro preserva a retomada histórica e aponta para o fechamento atual de 02
 **Estado atual:** [145 testes aprovados, incluindo 60 BDD](validacao/2026-12-02-refatoracao/README.md),
 com recebimento e estorno integrados e [gravação do fluxo real](validacao/2026-11-26-fluxo-completo/README.md).
 As decisões de negócio foram resolvidas na D-06. Consulte os
-[materiais da Entrega 2](entrega2/README.md). Os totais e pendências das etapas
+[materiais da Entrega 2](MATERIAIS_ENTREGA.md). Os totais e pendências das etapas
 abaixo são históricos e não substituem esta validação.
 
 Retomada de 26/11: preparação de PostgreSQL reproduzível e primeiros passos/runner
@@ -52,7 +59,7 @@ Avanços posteriores de 26/11: [correção de consumos](validacao/2026-11-26-con
 Resultado consolidado mais recente: [104 aprovações no núcleo](validacao/2026-11-26-nucleo/README.md).
 Etapa posterior: [111 aprovações com recebimento transacional](validacao/2026-11-26-recebimento/README.md),
 ainda sem integração financeira final da interface.
-Materiais em preparação: [relatório e ZIP](entrega2/README.md),
+Materiais em preparação: [relatório e ZIP](MATERIAIS_ENTREGA.md),
 [ensaio do pacote extraído](validacao/2026-11-26-pacote/README.md) e
 [gravação das suítes técnicas e BDD](validacao/2026-11-26-revisao-testes/README.md).
 

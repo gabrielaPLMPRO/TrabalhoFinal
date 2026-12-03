@@ -1,3 +1,9 @@
+> **Organizacao vigente — D-12, 03/12/2026:** PDF e ZIP foram regenerados na
+> raiz: relatorio-tecnico.pdf e TrabalhoFinal.zip. Docs de entrega2 foram
+> reunidos em docs, e docs/entrega2 e output removidas. Consulte
+> [materiais atuais](MATERIAIS_ENTREGA.md). O video pessoal foi preservado em
+> .tools/arquivo-pessoal. Caminhos e estados abaixo podem ser historicos.
+
 > **Inicializacao — D-11, 03/12/2026:** a abertura por `iniciar.cmd` agora
 > prepara/inicia PostgreSQL antes da interface. O cluster existente foi
 > preservado e recebeu metadados locais para inicio automatico. Instalacoes
@@ -50,7 +56,7 @@
 > A validação de 30/11 confirmou novamente 130 aprovações. As afirmações abaixo
 > sobre alterações não commitadas e pendências são o retrato histórico de 26/11.
 > Consulte a [conferência atual](auditorias/2026-12-02_FECHAMENTO_NUCLEO.md)
-> e o [índice dos materiais](entrega2/README.md). Não reiniciar implementação
+> e o [índice dos materiais](MATERIAIS_ENTREGA.md). Não reiniciar implementação
 > de módulos futuros nem repetir criação de bancos, quitação ou estorno.
 
 Atualizado em 26/11/2026, após o pedido do usuário para salvar o contexto e
@@ -179,7 +185,7 @@ por totais novos sem identificar a execução correspondente.
   `TRABALHO FINAL.pdf` é a Entrega 1; `o que nao pode faltar.pdf` é a Entrega 2;
   o terceiro PDF contém histórias do legado. O legado em src/dao, src/gui e
   src/model também é fonte de regras.
-- [Matriz atual](entrega2/MATRIZ_DE_ENTREGA.md),
+- [Matriz atual](MATRIZ_DE_ENTREGA.md),
   [correções justificadas](CORRECOES_JUSTIFICATIVAS_ENTREGA_1.md) e
   [decisões](DECISOES_ENTREGA_2.md).
 - [Catálogo BDD](bdd/HISTORIAS_USUARIO_E_CENARIOS.md) e
