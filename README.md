@@ -1,5 +1,11 @@
 # Dante Sauna & Squash
 
+## 🎥 Vídeo do sistema
+
+▶️ **[Clique aqui para assistir ao vídeo demonstrativo do sistema](https://youtu.be/5afXb8MJ__c)**
+
+---
+
 **Entrega 2 — escopo ampliado (02/12/2026, decisão D-09):** Clientes, Produtos,
 Consumos, Pagamentos/Estorno, Valores, Sauna, Reservas, Mensalidades/Multas,
 Relatórios e Administração (backup/restauração). Os módulos têm telas e operações reais.
